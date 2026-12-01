@@ -2514,15 +2514,23 @@ footer.site-footer.bx-footer .bx-f-risk { padding-top: 8px; }
 .bx-fees .bx-fee-val { width: 32%; text-align: right; font-weight: 600; color: var(--bx-navy); }
 .bx-fees thead .bx-fee-val { text-align: right; }
 .bx-fees .bx-fee-sec th { padding: 12px 20px; background: var(--bx-navy); color: #fff; font-size: 14px; font-weight: 600; text-align: left; letter-spacing: .01em; text-transform: none; }
+/* subpunctele (1.1, 6.1 …): scutirile pentru cererile depuse până la 31.12.2026 */
+.bx-fees .bx-fee-sub td { background: #FAFBFD; }
+.bx-fees .bx-fee-sub .bx-fee-desc { padding-left: 32px; }
+/* nota despre aprobarea tarifelor, sub tabel */
+.bx-fees-note { margin: 14px 0 0; font-size: 14px; line-height: 1.5; font-style: italic; color: #6A7181; }
 @media (max-width: 700px) {
   .bx-fees thead { display: none; }
   .bx-fees, .bx-fees tbody, .bx-fees tr, .bx-fees td, .bx-fees th { display: block; width: auto; }
   .bx-fees caption { display: block; font-size: 14px; padding: 12px 16px; }
-  .bx-fees tbody tr:not(.bx-fee-sec) { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 4px 8px; padding: 14px 16px; border-bottom: 1px solid #EEF0F5; }
+  .bx-fees tbody tr:not(.bx-fee-sec) { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 8px; padding: 14px 16px; border-bottom: 1px solid #EEF0F5; }
   .bx-fees td { padding: 0; border: 0; }
   .bx-fees .bx-fee-nr { width: auto; text-align: left; }
   .bx-fees .bx-fee-val { grid-column: 2; width: auto; text-align: left; }
   .bx-fees .bx-fee-sec th { padding: 12px 16px; font-size: 13px; }
+  .bx-fees .bx-fee-sub .bx-fee-desc { padding-left: 0; }
+  .bx-fees tbody tr.bx-fee-sub { background: #FAFBFD; }
+  .bx-fees .bx-fee-sub td { background: none; }
 }
 /* meniul pe mobil/tabletă: săgeata cardului „Explorează BIMx Academy” în interiorul cardului (tema pune right: 0 pe ::after) */
 @media (max-width: 1199px) {

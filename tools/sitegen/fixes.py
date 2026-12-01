@@ -23,7 +23,8 @@ IDX = {"ro": 0, "en": 1, "ru": 2, "uk": 3}  # poziția limbii în tuplurile (RO,
 
 UPLOADS = "wp-content/uploads"
 NOMENCLATOR_OLD = f"{UPLOADS}/2026/09/Nomenclatorul_taxelor_si_comisioanelor.pdf"
-NOMENCLATOR = f"{UPLOADS}/2026/09/Nomenclatorul_taxelor_si_comisioanelor-1.pdf"   # versiunea din 17.09.2026
+NOMENCLATOR = f"{UPLOADS}/2026/09/Nomenclatorul_taxelor_si_comisioanelor-1.pdf"   # versiunea din 17.09.2026 (abrogată)
+TARIFE = f"{UPLOADS}/2026/11/Tarifele-Bursei-BIMx.pdf"   # tarifele aprobate de Consiliu la 26.11.2026 (sitegen/tariffs.py)
 LINKEDIN = "https://linkedin.com/company/moldova-international-stock-exchange-bursa-internationala-a-moldovei"
 FACEBOOK = "https://www.facebook.com/BIMx.MD/"
 
@@ -56,7 +57,7 @@ DOWNLOADS = [
     f"{UPLOADS}/2026/09/Regulile-PR-Final.pdf",
     f"{UPLOADS}/2026/09/Regulile-MTF-Final.pdf",
     None, None,                                              # regulamentul și procedura de atestare
-    NOMENCLATOR,
+    TARIFE, NOMENCLATOR,                                     # tarifele în vigoare; nomenclatorul abrogat
     None, None, None, None, None, None, None,                # formulare și contracte
     None, None,                                              # prezentări
 ]
