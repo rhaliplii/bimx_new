@@ -61,6 +61,7 @@ L = {   # eticheta: (RO, EN, RU, UK)
     "consiliu": ("Consiliul și Organul Executiv", "Council and Executive Body", "Совет и исполнительный орган", "Рада та виконавчий орган"),
     "fondatori": ("Fondatorii BIMx", "BIMx Founders", "Учредители BIMx", "Засновники BIMx"),
     "parteneri": ("Parteneri instituționali", "Institutional Partners", "Институциональные партнёры", "Інституційні партнери"),
+    "diaspora": ("Consiliul Diasporei", "Diaspora Council", "Совет диаспоры", "Рада діаспори"),
     "cariere": ("Cariere", "Careers", "Карьера", "Кар’єра"),
     "contacte": ("Contacte", "Contacts", "Контакты", "Контакти"),
     "regulamente": ("Regulamente și acte normative", "Regulations and Legal Acts", "Регламенты и нормативные акты", "Регламенти та нормативні акти"),
@@ -102,7 +103,7 @@ def _l(key, path, pdf=False):
 MENUS = [
     ("despre", "407", "cols", [
         ("g_comp", [_l("identitate", "identitate"), _l("consiliu", "consiliul-si-organul-executiv"), _l("organigrama", "organigrama"), _l("fondatori", "fondatori"),
-                    _l("parteneri", "parteneri-institutionali"), _l("cariere", "cariere"), _l("contacte", "contacte")], (1, 1)),
+                    _l("parteneri", "parteneri-institutionali"), _l("diaspora", "consiliul-diasporei"), _l("cariere", "cariere"), _l("contacte", "contacte")], (1, 1)),
         ("g_dezv", [_l("regulamente", "regulamente-si-acte-normative"), _l("statut", PDF_STATUT, True),
                     _l("situatii", PDF_FIN, True), _l("audit", PDF_AUDIT, True), _l("descarcare", "centru-de-descarcare")], (2, 1)),
     ], "f_despre", ("prezentare", "identitate")),

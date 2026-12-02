@@ -33,6 +33,7 @@ IDX = {"ro": 0, "en": 1, "ru": 2, "uk": 3}
 
 T = {
     "ro": {
+        "ev_title": "Lansarea Consiliului Diasporei", "ev_when": "vineri, 18 decembrie 2026 · online", "ev_cta": "Înregistrare →", "ev_short": "18 dec",
         "prelaunch": "Pre-lansare", "strip_text": "Tranzacționarea începe până la sfârșitul anului 2026", "licence": "Licență CNPF", "register": "vezi în registru", "prelaunch_title": "Tranzacționarea nu a început; platforma ARENA intră în producție la 1 octombrie 2026",
         "lang": "Limba", "close": "Închideți căutarea", "search_hint": "Apăsați Esc pentru a închide",
         "about": "Bursa Internațională a Moldovei (BIMx) — o piață transparentă și reglementată din 2026.",
@@ -71,6 +72,7 @@ T = {
                           "cnpf": "CNPF – Comisia Națională a Pieței Financiare"},
     },
     "en": {
+        "ev_title": "Launch of the Diaspora Council", "ev_when": "Friday, 18 December 2026 · online", "ev_cta": "Register →", "ev_short": "18 Dec",
         "prelaunch": "Pre-launch", "strip_text": "Trading starts by the end of 2026", "licence": "CNPF licence", "register": "see the register", "prelaunch_title": "Trading has not started; the ARENA platform goes live on 1 October 2026",
         "lang": "Language", "close": "Close search", "search_hint": "Press Esc to close",
         "about": "Moldova International Stock Exchange (BIMx) — a transparent, regulated market since 2026.",
@@ -109,6 +111,7 @@ T = {
                           "cnpf": "CNPF – National Commission for Financial Markets"},
     },
     "ru": {
+        "ev_title": "Запуск Совета диаспоры", "ev_when": "пятница, 18 декабря 2026 г. · онлайн", "ev_cta": "Регистрация →", "ev_short": "18 дек.",
         "prelaunch": "Подготовка к запуску", "strip_text": "Торги начнутся до конца 2026 года", "licence": "Лицензия НКФР", "register": "смотреть в реестре", "prelaunch_title": "Торги ещё не начались; платформа ARENA вводится в эксплуатацию 1 октября 2026 г.",
         "lang": "Язык", "close": "Закрыть поиск", "search_hint": "Нажмите Esc, чтобы закрыть",
         "about": "Международная фондовая биржа Молдовы (BIMx) — прозрачный регулируемый рынок с 2026 года.",
@@ -148,6 +151,7 @@ T = {
                           "cnpf": "НКФР — Национальная комиссия по финансовому рынку"},
     },
     "uk": {
+        "ev_title": "Запуск Ради діаспори", "ev_when": "п’ятниця, 18 грудня 2026 р. · онлайн", "ev_cta": "Реєстрація →", "ev_short": "18 груд.",
         "prelaunch": "Підготовка до запуску", "strip_text": "Торги розпочнуться до кінця 2026 року", "licence": "Ліцензія НКФР", "register": "переглянути в реєстрі", "prelaunch_title": "Торги ще не розпочалися; платформа ARENA запрацює 1 жовтня 2026 р.",
         "lang": "Мова", "close": "Закрити пошук", "search_hint": "Натисніть Esc, щоб закрити",
         "about": "Міжнародна фондова біржа Молдови (BIMx) — прозорий регульований ринок із 2026 року.",
@@ -256,7 +260,13 @@ def header(text, pg):
              f'<span class="bx-strip-text">{t["strip_text"]}</span></span></span></span></p>'
              f'<a class="bx-status-right" href="{CNPF_REGISTER}" target="_blank" rel="noopener">{lic} — {t["register"]} ↗</a>'
              f'</div></div>')
-    head = head.replace('<div class="header_mask">', strip + '\n    <div class="header_mask">', 1)
+    # banda evenimentului (Consiliul Diasporei, 18.12.2026), deasupra benzii de stare; după data evenimentului se ascunde singură
+    event = (f'<a class="bx-event-band" href="{pg.link("consiliul-diasporei/index.html")}" data-until="2026-12-18T23:59:59+02:00">'
+             f'<span class="bx-ev-long"><strong>{t["ev_title"]}</strong> · {t["ev_when"]}</span>'
+             f'<span class="bx-ev-short"><strong>{t["ev_short"]}</strong> · {t["ev_title"]}</span><span class="bx-ev-cta">{t["ev_cta"]}</span></a>'
+             '<script>(function(b){if(b&&Date.now()>Date.parse(b.getAttribute("data-until")))b.remove()})'
+             '(document.currentScript.previousElementSibling)</script>')
+    head = head.replace('<div class="header_mask">', event + strip + '\n    <div class="header_mask">', 1)
     # comutatorul RO/EN al temei originale (în meniul mobil) dispare: limba se alege din selectorul nou din antet
     head = re.sub(r'\s*<li id="menu-item-253"[^>]*class="pll-parent-menu-item[\s\S]*?</ul>\s*</li>', "", head, count=1)
     head = re.sub(r'(<li id="menu-item-252"[^>]*>[\s\S]*?</li>)', lambda m: menu_extras(pg, m.group(1)), head, count=1)

@@ -15,7 +15,7 @@ from .legal import LEAD as LEGAL_LEAD, legal_html
 from .tariffs import build_tariffs_page, create_tariffs_pages, rename_cost_links
 from .gallery import build_gallery_page, create_gallery_pages
 from .menu import apply_menu
-from .news import article_photo, build_news_page, create_tab_pages, photo_for
+from .news import article_photo, build_news_page, create_tab_pages, diaspora_news, photo_for
 from .config import CYRILLIC, DIST, LANG_PREFIX, LOCALES, SITE_LANGS, SITE_URL, SRC, lang_of, pick
 from .util import relto
 
@@ -291,7 +291,8 @@ ICON_FACEBOOK = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="currentC
 
 # breadcrumbs care contraziceau meniul: secțiunea corectă (cheile din TXT[...]["section"])
 CRUMB_SECTION = {"regulamente-si-acte-normative": "despre", "parteneri-institutionali": "despre",
-                 "atestarea-brokerilor": "piata", "lista-societatilor": "piata", "tarifele-bursei": "listare"}
+                 "atestarea-brokerilor": "piata", "lista-societatilor": "piata", "tarifele-bursei": "listare",
+                 "consiliul-diasporei": "despre"}
 
 
 # breadcrumbs: fiecare nivel de secțiune duce la pagina principală a secțiunii (etichete în toate limbile, fără majuscule)
@@ -1526,6 +1527,7 @@ def apply_fixes():
         new = fix_ro_text(new, pg)
         new = fix_settlement(new, pg)
         new = build_news_page(new, pg)
+        new = diaspora_news(new, pg)          # Consiliul Diasporei: ultimele comunicate BIMx
         new = article_photo(new, pg)        # fotografia comunicatului, doar în articol
         new = build_gallery_page(new, pg)
         new = build_tariffs_page(new, pg)

@@ -426,3 +426,19 @@ def article_photo(text, pg):
     fig = (f'<figure class="bx-article-photo"><img src="{pg.asset(src)}" alt="{alt}" width="1200" height="705" decoding="async">'
            f'<figcaption>{caption}</figcaption></figure>')
     return text.replace('<div class="ev_description">', '<div class="ev_description">' + fig, 1)
+
+
+def diaspora_news(text, pg):
+    """Pagina „Consiliul Diasporei”: blocul „Noutăți” arată ultimele comunicate BIMx (aceleași ca în Anunțuri BIMx), la build."""
+    box = '<div class="bxd-news bxd-scroll" data-bimx-news="3"></div>'
+    if box not in text:
+        return text
+    from .home import NEWS_EDIT
+    i = IDX[pg.lang]
+    cards = []
+    for path, iso, cat, key, excerpts, photo in sorted(NEWS, key=lambda e: e[1], reverse=True)[:3]:
+        _, full = date_parts(iso, pg.lang)
+        cards.append(f'<a class="bxd-news-i" href="{pg.link(path + "/index.html")}">'
+                     f'<p class="bxd-news-m"><span>{CATS[cat][0][i]}</span> · <time datetime="{iso}">{full}</time></p>'
+                     f'<h3>{NEWS_EDIT[key][i][1]}</h3></a>')
+    return text.replace(box, '<div class="bxd-news bxd-scroll">' + "".join(cards) + '</div>')
