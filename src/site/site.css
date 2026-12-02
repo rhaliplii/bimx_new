@@ -3049,7 +3049,7 @@ main.site-main .regulamente .documents .items_documents .item:not(:has(> a)):hov
   .bxd-agenda { padding: 22px; }
   .bxd-timeline { grid-template-columns: 1fr; }
   .bxd-stats { grid-template-columns: 1fr; }
-  .bxd-news { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; margin: 0 -20px; padding: 0 20px 4px; }
+  .bxd-news { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; margin: 0 -20px; padding: 4px 20px; }
   .bxd-news-i { flex: 0 0 78%; scroll-snap-align: start; padding: 20px; }
   .bxd-head-row { margin-bottom: 20px; }
   .bxd-partners { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 24px; }
@@ -3186,8 +3186,11 @@ header.site-header:has(.bx-event-band) { top: -76px !important; }      /* 40 px 
 @media (prefers-reduced-motion: reduce) { .bxd-datecard { transition: none; } .bxd-datecard:hover { transform: none; } }
 /* Consiliul Diasporei: noutățile sunt comunicatele reale, deci cardurile sunt linkuri */
 a.bxd-news-i { color: var(--d-navy) !important; text-decoration: none; transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
-a.bxd-news-i:hover, a.bxd-news-i:focus-visible { border-color: #1DB0F0; box-shadow: 0 10px 24px -14px rgba(26, 34, 102, .35); transform: translateY(-2px); }
-a.bxd-news-i:hover h3 { color: #1DB0F0; }
+a.bxd-news-i:focus-visible { border-color: #1DB0F0; }
+@media (hover: hover) {
+  a.bxd-news-i:hover { border-color: #1DB0F0; box-shadow: 0 10px 24px -14px rgba(26, 34, 102, .35); transform: translateY(-2px); }
+  a.bxd-news-i:hover h3 { color: #1DB0F0; }
+}
 @media (prefers-reduced-motion: reduce) { a.bxd-news-i { transition: none; } a.bxd-news-i:hover { transform: none; } }
 /* Consiliul Diasporei: filtrele domeniilor — stare la hover (filtrul activ rămâne alb) */
 .bxd-filters button { transition: background-color .15s ease, color .15s ease; }
