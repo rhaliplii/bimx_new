@@ -3151,8 +3151,8 @@ html.bxd-head-hidden header.site-header { transform: translateY(calc(-100% - 4px
 .bxd-subnav-links a.is-active::after { opacity: 1; }
 .bxd-subnav .bxd-btn-sm { min-height: 40px; }
 @media (max-width: 767px) {
-  .bxd-subnav-in { min-height: 0; padding-top: 8px; padding-bottom: 8px; }
-  .bxd-subnav-links { align-self: auto; align-items: center; }
+  .bxd-subnav-in { min-height: 0; padding-top: 6px; padding-bottom: 6px; }
+  .bxd-subnav-links { align-self: auto; align-items: center; padding: 2px 0; }
   .bxd-subnav-links a { padding: 8px 14px; transition: border-color .2s ease, background-color .2s ease; }
   .bxd-subnav-links a::after { content: none; }
   .bxd-subnav-links a.is-active { border-color: #1DB0F0; background: rgba(29, 176, 240, .1); }
