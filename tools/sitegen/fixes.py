@@ -82,7 +82,7 @@ TXT = {
                   "Admiterea brokerilor: din 28 septembrie 2026"],
         "read_more": "Citiți mai mult", "pdf": "PDF", "new_tab": "(se deschide într-o filă nouă)",
         "doc_download": "Descărcați", "in_prep": "Pagina este în pregătire.",
-        "section": {"piata": "Piață", "despre": "Despre noi", "juridic": "Juridic și conformitate", "servicii": "Servicii", "listare": "Listare"},
+        "section": {"piata": "Piață", "despre": "Despre noi", "juridic": "Juridic și conformitate", "servicii": "Servicii", "listare": "Listare", "membri": "Membri"},
     },
     "en": {
         "prelaunch": "Pre-launch", "prelaunch_more": " · The ARENA trading platform goes live on 1 October 2026",
@@ -103,7 +103,7 @@ TXT = {
                   "Admission of brokers: from 28 September 2026"],
         "read_more": "Read more", "pdf": "PDF", "new_tab": "(opens in a new tab)",
         "doc_download": "Download", "in_prep": "This page is being prepared.",
-        "section": {"piata": "Market", "despre": "About us", "juridic": "Legal &amp; Compliance", "servicii": "Services", "listare": "Listing"},
+        "section": {"piata": "Market", "despre": "About us", "juridic": "Legal &amp; Compliance", "servicii": "Services", "listare": "Listing", "membri": "Members"},
     },
     "ru": {
         "prelaunch": "Подготовка к запуску", "prelaunch_more": " · Торговая платформа ARENA вводится в эксплуатацию 1 октября 2026 г.",
@@ -124,7 +124,7 @@ TXT = {
                   "Допуск брокеров: с 28 сентября 2026 г."],
         "read_more": "Подробнее", "pdf": "PDF", "new_tab": "(откроется в новой вкладке)",
         "doc_download": "Скачать", "in_prep": "Страница находится в разработке.",
-        "section": {"piata": "Рынок", "despre": "О нас", "juridic": "Право и комплаенс", "servicii": "Услуги", "listare": "Листинг"},
+        "section": {"piata": "Рынок", "despre": "О нас", "juridic": "Право и комплаенс", "servicii": "Услуги", "listare": "Листинг", "membri": "Участники"},
     },
     "uk": {
         "prelaunch": "Підготовка до запуску", "prelaunch_more": " · Торговельна платформа ARENA запрацює 1 жовтня 2026 р.",
@@ -145,7 +145,7 @@ TXT = {
                   "Допуск брокерів: з 28 вересня 2026 р."],
         "read_more": "Детальніше", "pdf": "PDF", "new_tab": "(відкриється в новій вкладці)",
         "doc_download": "Завантажити", "in_prep": "Сторінка готується.",
-        "section": {"piata": "Ринок", "despre": "Про нас", "juridic": "Право та комплаєнс", "servicii": "Послуги", "listare": "Лістинг"},
+        "section": {"piata": "Ринок", "despre": "Про нас", "juridic": "Право та комплаєнс", "servicii": "Послуги", "listare": "Лістинг", "membri": "Учасники"},
     },
 }
 
@@ -291,7 +291,7 @@ ICON_FACEBOOK = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="currentC
 
 # breadcrumbs care contraziceau meniul: secțiunea corectă (cheile din TXT[...]["section"])
 CRUMB_SECTION = {"regulamente-si-acte-normative": "despre", "parteneri-institutionali": "despre",
-                 "atestarea-brokerilor": "piata", "lista-societatilor": "piata", "tarifele-bursei": "listare",
+                 "atestarea-brokerilor": "membri", "admiterea-participantilor": "membri", "admiterea-emitentilor": "listare", "lista-societatilor": "piata", "tarifele-bursei": "listare",
                  "consiliul-diasporei": "despre"}
 
 
@@ -302,6 +302,7 @@ SECTION_HUBS = {
     "listare": "procesul-de-listare", "listing": "procesul-de-listare",
     "noutăți & comunicate": "noutati", "news & announcements": "noutati",
     "participanți": "lista-societatilor", "participants": "lista-societatilor",
+    "membri": "lista-societatilor", "members": "lista-societatilor",
     "servicii": "servicii-de-listare", "services": "servicii-de-listare",
     "juridic și conformitate": "regulamente-si-acte-normative", "legal & compliance": "regulamente-si-acte-normative",
     # rusă

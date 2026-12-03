@@ -45,6 +45,8 @@ L = {   # eticheta: (RO, EN, RU, UK)
     "procesul": ("Procesul de listare", "Listing Process", "Процедура листинга", "Процедура лістингу"),
     "servicii": ("Servicii de listare", "Listing Services", "Услуги листинга", "Послуги з лістингу"),
     "tarife": ("Tarifele Bursei", "Exchange Fees", "Тарифы биржи", "Тарифи біржі"),
+    "admitere_e": ("Admiterea emitenților", "Issuer Admission", "Допуск эмитентов", "Допуск емітентів"),
+    "admitere_p": ("Admiterea participanților", "Participant Admission", "Допуск Участников", "Допуск Учасників"),
     "atestare": ("Atestarea brokerilor", "Broker Certification", "Аттестация брокеров", "Атестація брокерів"),   # RO: „agenților de bursă” (fixes)
     "lista": ("Lista societăților", "List of Firms", "Список обществ", "Перелік компаній"),
     "resurse": ("Resurse educaționale", "Learning Resources", "Образовательные ресурсы", "Освітні ресурси"),
@@ -115,10 +117,10 @@ MENUS = [
                      _l("compensare", "compensare-si-decontare"), _l("model", "model-operational")], (3, 1)),
     ], "f_piata", ("prezentare", "prezentare-generala")),
     ("listare", "409", "list", [
-        (None, [_l("procesul", "procesul-de-listare"), _l("servicii", "servicii-de-listare"), _l("tarife", "tarifele-bursei")], None),
+        (None, [_l("admitere_e", "admiterea-emitentilor"), _l("procesul", "procesul-de-listare"), _l("servicii", "servicii-de-listare"), _l("tarife", "tarifele-bursei")], None),
     ], "f_listare", ("c_listare", "procesul-de-listare")),
     ("membri", "bx-membri", "list", [
-        (None, [_l("atestare", "atestarea-brokerilor"), _l("lista", "lista-societatilor")], None),
+        (None, [_l("atestare", "atestarea-brokerilor"), _l("admitere_p", "admiterea-participantilor"), _l("lista", "lista-societatilor")], None),
     ], "f_membri", ("c_membri", "atestarea-brokerilor")),
     ("academy", "410", "list", [
         (None, [_l("resurse", "academy/index.html#directii"), _l("glosar", "academy/index.html#glosar"), _l("formare", "academy/index.html#formare"),

@@ -655,8 +655,9 @@ section.market_overview + .container {
   }
   function onScroll() {
     ticking = false;
-    var y = scrollY, dy = y - lastY;
-    if (y < stuckAt()) setHidden(false);
+    var y = scrollY, dy = y - lastY, stuck = y >= stuckAt() - 1;
+    html.classList.toggle('bxd-sub-stuck', stuck);   // bara lipită sub meniu: butonul ei apare doar cât meniul e ascuns
+    if (!stuck) setHidden(false);
     else if (dy > 6 && !menuOpen()) setHidden(true);
     else if (dy < -6) setHidden(false);
     if (Math.abs(dy) > 6) lastY = y;
@@ -665,7 +666,7 @@ section.market_overview + .container {
   if (sub && head) {
     html.classList.add('bxd-autohide');
     place();
-    spy();
+    onScroll();
     addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
     addEventListener('resize', function () { place(); spy(); });
   }
