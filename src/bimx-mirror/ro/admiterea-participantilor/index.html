@@ -713,6 +713,9 @@ section.market_overview + .container {
       if (hide && bar.contains(document.activeElement)) document.activeElement.blur();
     });
     zones.forEach(function (z) { io.observe(z); });
+    // și subsolul (apare în pagină după acest script): la final bara nu mai apare
+    var watchFoot = function () { var ft = document.querySelector('footer.site-footer'); if (ft) { zones.push(ft); seen.push(false); io.observe(ft); } };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchFoot); else watchFoot();
   }
 })();
 </script>

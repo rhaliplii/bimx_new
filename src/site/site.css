@@ -3059,7 +3059,7 @@ main.site-main .regulamente .documents .items_documents .item:not(:has(> a)):hov
   .bxd-logo img { max-height: 34px; max-width: 100%; }
   .bxd-wordmark { font-size: 24px; }
   .bxd-contact { padding: 24px 20px; }
-  .bxd-mcta { display: flex; gap: 8px; position: sticky; bottom: 0; z-index: 30; padding: 10px 20px calc(10px + env(safe-area-inset-bottom));
+  .bxd-mcta { display: flex; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 20px calc(10px + env(safe-area-inset-bottom));
     background: rgba(255,255,255,.96); border-top: 1px solid var(--d-line); box-shadow: 0 -4px 16px rgba(20,26,79,.08); }
   .bxd-mcta .bxd-btn:first-child { flex: 1; }
   .bxd-mcta { transition: transform .3s cubic-bezier(.22, .61, .36, 1), visibility 0s; }

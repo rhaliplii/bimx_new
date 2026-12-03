@@ -690,17 +690,20 @@ section.market_overview + .container {
     });
   });
   // bara fixă de jos (mobil): ascunsă cât se vede hero-ul (are deja butoanele) sau formularul; apare lin în rest
-  var bar = root.querySelector('.bxd-mcta'), hero = root.querySelector('.bxd-hero'), form = root.querySelector('#formular');
+  var bar = root.querySelector('.bxd-mcta'), hero = root.querySelector('.bxd-hero'), form = root.querySelector('#formular'), foot = null;
   if (bar && hero && form && window.IntersectionObserver) {
-    var seen = { hero: true, form: false };
+    var seen = { hero: true, form: false, foot: false };
     bar.classList.add('is-hidden');
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { seen[e.target === hero ? 'hero' : 'form'] = e.isIntersecting; });
-      var hide = seen.hero || seen.form;
+      es.forEach(function (e) { seen[e.target === hero ? 'hero' : e.target === form ? 'form' : 'foot'] = e.isIntersecting; });
+      var hide = seen.hero || seen.form || seen.foot;   // și la subsol
       bar.classList.toggle('is-hidden', hide);
       if (hide && bar.contains(document.activeElement)) document.activeElement.blur();
     });
     io.observe(hero); io.observe(form);
+    // și subsolul (apare în pagină după acest script)
+    var watchFoot = function () { foot = document.querySelector('footer.site-footer'); if (foot) io.observe(foot); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchFoot); else watchFoot();
   }
   // tot cardul deschide detaliile (în afară de „Mă propun” și de butoane)
   root.querySelectorAll('.bxd-dom-front').forEach(function (f) {
