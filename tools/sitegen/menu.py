@@ -22,6 +22,10 @@ IDX = {"ro": 0, "en": 1, "ru": 2, "uk": 3}
 L = {   # eticheta: (RO, EN, RU, UK)
     "piata": NAV["408"], "listare": NAV["409"], "academy": NAV["410"], "despre": NAV["407"],
     "membri": ("Membri", "Members", "Участники", "Учасники"),
+    "admitere": ("Admitere", "Admission", "Допуск", "Допуск"),
+    "g_companii": ("Pentru companii", "For companies", "Для компаний", "Для компаній"),
+    "g_interm": ("Pentru intermediari", "For intermediaries", "Для посредников", "Для посередників"),
+    "g_costuri": ("Costuri și reguli", "Fees and rules", "Тарифы и правила", "Тарифи та правила"),
     "noutati": ("Noutăți", "News", "Новости", "Новини"),
     "g_real": ("Piață în timp real", "Real-Time Market", "Рынок в реальном времени", "Ринок у реальному часі"),
     "g_analiza": ("Analiză și date", "Analysis and Data", "Аналитика и данные", "Аналітика та дані"),
@@ -48,7 +52,8 @@ L = {   # eticheta: (RO, EN, RU, UK)
     "admitere_e": ("Admiterea emitenților", "Issuer Admission", "Допуск эмитентов", "Допуск емітентів"),
     "admitere_p": ("Admiterea participanților", "Participant Admission", "Допуск Участников", "Допуск Учасників"),
     "atestare": ("Atestarea brokerilor", "Broker Certification", "Аттестация брокеров", "Атестація брокерів"),   # RO: „agenților de bursă” (fixes)
-    "lista": ("Lista societăților", "List of Firms", "Список обществ", "Перелік компаній"),
+    "lista_e": ("Lista emitenților", "List of Issuers", "Список эмитентов", "Перелік емітентів"),
+    "lista": ("Lista intermediarilor", "List of Intermediaries", "Список посредников", "Перелік посередників"),
     "resurse": ("Resurse educaționale", "Learning Resources", "Образовательные ресурсы", "Освітні ресурси"),
     "glosar": ("Glosar", "Glossary", "Глоссарий", "Глосарій"),
     "formare": ("Cursuri și instruire", "Courses and training", "Курсы и обучение", "Курси та навчання"),
@@ -79,7 +84,7 @@ L = {   # eticheta: (RO, EN, RU, UK)
     "f_listare": ("Pentru companii și municipalități", "For companies and municipalities", "Для компаний и муниципалитетов",
                   "Для компаній і муніципалітетів"),
     "c_listare": ("Aplicați pentru listare", "Apply for listing", "Подать заявку на листинг", "Подати заявку на лістинг"),
-    "f_membri": ("Pentru agenți de bursă", "For brokers", "Для брокеров", "Для брокерів"),   # ca „Atestarea brokerilor” din același meniu
+    "f_membri": ("Pentru societăți de investiții", "For investment firms", "Для инвестиционных компаний", "Для інвестиційних компаній"),
     "c_membri": ("Deveniți membru BIMx", "Become a BIMx member", "Станьте участником BIMx", "Станьте учасником BIMx"),
     "f_academy": ("Educație financiară pentru investitori", "Financial education for investors", "Финансовое образование для инвесторов",
                   "Фінансова освіта для інвесторів"),
@@ -116,12 +121,13 @@ MENUS = [
         ("g_tranz", [_l("program", "program-de-tranzactionare"), _l("calendar", "trading-calendar"), _l("platforma", "platforma-de-tranzactionare"),
                      _l("compensare", "compensare-si-decontare"), _l("model", "model-operational")], (3, 1)),
     ], "f_piata", ("prezentare", "prezentare-generala")),
-    ("listare", "409", "list", [
-        (None, [_l("admitere_e", "admiterea-emitentilor"), _l("procesul", "procesul-de-listare"), _l("servicii", "servicii-de-listare"), _l("tarife", "tarifele-bursei")], None),
-    ], "f_listare", ("c_listare", "procesul-de-listare")),
-    ("membri", "bx-membri", "list", [
-        (None, [_l("atestare", "atestarea-brokerilor"), _l("admitere_p", "admiterea-participantilor"), _l("lista", "lista-societatilor")], None),
-    ], "f_membri", ("c_membri", "atestarea-brokerilor")),
+    # Admitere: companiile (listare) și intermediarii (membri) într-un singur meniu; tarifele și regulile, comune, în a treia coloană;
+    # bara de jos are câte o acțiune pentru fiecare public, sub coloana lui
+    ("admitere", "409", "cols", [
+        ("g_companii", [_l("admitere_e", "admiterea-emitentilor"), _l("procesul", "procesul-de-listare"), _l("lista_e", "lista-emitentilor")], (1, 1)),
+        ("g_interm", [_l("admitere_p", "admiterea-participantilor"), _l("atestare", "atestarea-brokerilor"), _l("lista", "lista-societatilor")], (2, 1)),
+        ("g_costuri", [_l("tarife", "tarifele-bursei"), _l("regulamente", "regulamente-si-acte-normative")], (3, 1)),
+    ], [("f_listare", ("c_listare", "procesul-de-listare")), ("f_membri", ("c_membri", "admiterea-participantilor"))], None),
     ("academy", "410", "list", [
         (None, [_l("resurse", "academy/index.html#directii"), _l("glosar", "academy/index.html#glosar"), _l("formare", "academy/index.html#formare"),
                 _l("evenimente", "academy/index.html#evenimente"), _l("publicatii", "academy/index.html#publicatii")], None),
@@ -176,14 +182,14 @@ def build_menu(text, pg, toggle, back):
             pos = f' style="grid-column:{place[0]};grid-row:{place[1]}"' if place else ""
             cols.append(f'<li class="not_click menu-item menu-item-has-children bx-nav-col"{pos}><a class="bx-group-label">{title}</a>'
                         f'<ul class="sub-menu">{"".join(items)}</ul></li>')
-        action = ""
-        if cta:
-            action = f'<a class="bx-dd-cta" href="{_href(pg, cta[1])}">{L[cta[0]][i]}{ARR}</a>'
-        if foot:                                   # fără context și fără acțiune: fără bară de jos
-            ctx = L[foot][i]
-            if foot in FOOT_LINK:                  # contextul poate duce spre pagina lui (ex. licența → Regulamente)
-                ctx = f'<a class="bx-dd-foot-link" href="{_href(pg, FOOT_LINK[foot])}">{ctx}</a>'
-            cols.append(f'<li class="bx-dd-foot menu-item"><span>{ctx}</span>{action}</li>')
+        # bara de jos: un context cu acțiunea lui sau, ca la Admitere, o listă de perechi (context, acțiune), una sub fiecare coloană
+        for n, (f, c) in enumerate(foot if isinstance(foot, list) else [(foot, cta)] if foot else []):
+            action = f'<a class="bx-dd-cta" href="{_href(pg, c[1])}">{L[c[0]][i]}{ARR}</a>' if c else ""
+            ctx = L[f][i]
+            if f in FOOT_LINK:                     # contextul poate duce spre pagina lui (ex. licența → Regulamente)
+                ctx = f'<a class="bx-dd-foot-link" href="{_href(pg, FOOT_LINK[f])}">{ctx}</a>'
+            part = f" bx-dd-foot-{n + 1}" if isinstance(foot, list) else ""
+            cols.append(f'<li class="bx-dd-foot{part} menu-item"><span>{ctx}</span>{action}</li>')
         # secțiunea curentă: o pagină din meniu, plus Academy și paginile de noutăți / articolele
         inner = str(pg.inner)
         active |= (key == "academy" and pg.academy) or (key == "noutati" and inner.startswith(("noutati/", "category/", "galerie-foto/", "2026/")))
