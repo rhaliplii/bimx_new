@@ -41,6 +41,7 @@ REDIRECTS = {
     "anunturi-ale-emitentilor": "category/anunturi-ale-emitentilor",
     "indici": "indicii-bursei",
     "costuri": "tarifele-bursei",       # „Costuri” și „Tarifele Bursei” (PDF) sunt acum o singură pagină
+    "procesul-de-listare": "admiterea-emitentilor",   # „Procesul de listare” s-a unit cu „Admiterea emitenților” (11.12.2026)
     "date-istorice": "cotatii-in-timp-real",   # pagina „Date Istorice” e ascunsă deocamdată (scoasă și din meniu)
 }
 
@@ -278,7 +279,7 @@ AUDIENCE_ICONS = [
     '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6 13l3-3 3 2 5-5"/></svg>',
 ]
 # UI-38: destinațiile butoanelor din „Pentru cine este BIMx?”
-AUDIENCE_LINKS = ["lista-societatilor/index.html", "procesul-de-listare/index.html", "atestarea-brokerilor/index.html"]
+AUDIENCE_LINKS = ["lista-societatilor/index.html", "admiterea-emitentilor/index.html", "atestarea-brokerilor/index.html"]
 
 SEP = ('<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M5.25 10.5L8.75 7L5.25 3.5" '
        'stroke="white" stroke-opacity="0.6" stroke-width="1.16667" stroke-linecap="round" stroke-linejoin="round"/></svg>')
@@ -292,7 +293,7 @@ ICON_FACEBOOK = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="currentC
 # breadcrumbs care contraziceau meniul: secțiunea corectă (cheile din TXT[...]["section"])
 CRUMB_SECTION = {"regulamente-si-acte-normative": "despre", "parteneri-institutionali": "despre",
                  "atestarea-brokerilor": "admitere", "admiterea-participantilor": "admitere", "admiterea-emitentilor": "admitere", "lista-emitentilor": "admitere",
-                 "lista-societatilor": "admitere", "tarifele-bursei": "admitere", "procesul-de-listare": "admitere",
+                 "lista-societatilor": "admitere", "tarifele-bursei": "admitere",
                  "consiliul-diasporei": "despre"}
 
 
@@ -300,18 +301,18 @@ CRUMB_SECTION = {"regulamente-si-acte-normative": "despre", "parteneri-instituti
 SECTION_HUBS = {
     "despre noi": "identitate", "about us": "identitate",
     "piață": "prezentare-generala", "piaţă": "prezentare-generala", "market": "prezentare-generala",
-    "listare": "procesul-de-listare", "listing": "procesul-de-listare",
+    "listare": "admiterea-emitentilor", "listing": "admiterea-emitentilor",
     "noutăți & comunicate": "noutati", "news & announcements": "noutati",
     "participanți": "lista-societatilor", "participants": "lista-societatilor",
     "membri": "lista-societatilor", "members": "lista-societatilor",
     "servicii": "servicii-de-listare", "services": "servicii-de-listare",
     "juridic și conformitate": "regulamente-si-acte-normative", "legal & compliance": "regulamente-si-acte-normative",
     # rusă
-    "о нас": "identitate", "рынок": "prezentare-generala", "листинг": "procesul-de-listare",
+    "о нас": "identitate", "рынок": "prezentare-generala", "листинг": "admiterea-emitentilor",
     "новости и объявления": "noutati", "новости и сообщения": "noutati",
     "участники": "lista-societatilor", "услуги": "servicii-de-listare", "право и комплаенс": "regulamente-si-acte-normative",
     # ucraineană
-    "про нас": "identitate", "ринок": "prezentare-generala", "лістинг": "procesul-de-listare",
+    "про нас": "identitate", "ринок": "prezentare-generala", "лістинг": "admiterea-emitentilor",
     "новини та оголошення": "noutati", "учасники": "lista-societatilor", "послуги": "servicii-de-listare",
     "право та комплаєнс": "regulamente-si-acte-normative",
 }

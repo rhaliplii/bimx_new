@@ -99,28 +99,28 @@ NEXT_CTA = {"ro": ("Pregătiți dosarul de admitere", "atestarea-brokerilor/inde
 PATHS = {
     "ro": ("Cum puteți să participați?", [
         ("Emitenți", "Listați compania", "Criterii de admitere, costuri și calendarul primei listări.",
-         "Verificați etapele", "procesul-de-listare/index.html", None),
+         "Verificați etapele", "admiterea-emitentilor/index.html", None),
         ("Brokeri și intermediari", "Deveniți membru BIMx", "Documente necesare, conectare tehnică la ARENA și termene.",
          "Aplicați pentru admitere", "atestarea-brokerilor/index.html", "Se deschide 28.09"),
         ("Investitori", "Investiți la BIMx", "Cum puteți cumpăra acțiuni și obligațiuni prin brokeri licențiați.",
          "Ghidul investitorului", "academy/publicatii/ghidul-investitorului-incepator.html", None)]),
     "uk": ("Як ви можете взяти участь?", [
         ("Емітенти", "Розмістіть акції компанії", "Критерії допуску, тарифи та календар першого лістингу.",
-         "Ознайомитися з етапами", "procesul-de-listare/index.html", None),
+         "Ознайомитися з етапами", "admiterea-emitentilor/index.html", None),
         ("Брокери та посередники", "Станьте учасником BIMx", "Необхідні документи, технічне підключення до ARENA та строки.",
          "Подати заявку на допуск", "atestarea-brokerilor/index.html", "Відкриття 28.09"),
         ("Інвестори", "Інвестуйте на BIMx", "Як купити акції та облігації через ліцензованих брокерів.",
          "Посібник інвестора", "academy/publicatii/ghidul-investitorului-incepator.html", None)]),
     "ru": ("Как вы можете принять участие?", [
         ("Эмитенты", "Разместите акции компании", "Критерии допуска, тарифы и календарь первого листинга.",
-         "Ознакомиться с этапами", "procesul-de-listare/index.html", None),
+         "Ознакомиться с этапами", "admiterea-emitentilor/index.html", None),
         ("Брокеры и посредники", "Станьте участником BIMx", "Необходимые документы, техническое подключение к ARENA и сроки.",
          "Подать заявку на допуск", "atestarea-brokerilor/index.html", "Открытие 28.09"),
         ("Инвесторы", "Инвестируйте на BIMx", "Как купить акции и облигации через лицензированных брокеров.",
          "Руководство инвестора", "academy/publicatii/ghidul-investitorului-incepator.html", None)]),
     "en": ("How can you take part?", [
         ("Issuers", "List your company", "Admission criteria, costs and the timeline for the first listing.",
-         "Review the steps", "procesul-de-listare/index.html", None),
+         "Review the steps", "admiterea-emitentilor/index.html", None),
         ("Brokers and intermediaries", "Become a BIMx member", "Required documents, technical connection to ARENA and deadlines.",
          "Apply for admission", "atestarea-brokerilor/index.html", "Opens 28.09"),
         ("Investors", "Invest on BIMx", "How you can buy shares and bonds through licensed brokers.",
@@ -466,9 +466,9 @@ def restructure_home(text, pg):
     lines = [x.strip() for x in re.split(r"<br\s*/?>", p.group(1)) if x.strip()]
     lead, detail = lines[0], (lines[1] if len(lines) > 1 else "")
 
-    # stările sunt fixe (stabilite de BIMx): etapa 1 finalizată, etapa 2 în galben, etapele 3 și 4 planificate.
-    # Etapa 2 nu are numărătoare inversă; eticheta ei e „Urmează” până la 28.09 și „Deschis” de la 28.09 (replica.js).
-    states = ["done", "upcoming", "planned", "planned"]
+    # stările sunt fixe (stabilite de BIMx): etapele 1 și 3 (ARENA în producție) finalizate, etapa 2 (admiterea) deschisă, în galben,
+    # etapa 4 planificată. Etapa 2 nu are numărătoare inversă; eticheta ei e „Urmează” până la 28.09 și „Deschis” de la 28.09 (replica.js).
+    states = ["done", "upcoming", "done", "planned"]
     next_i = 1
     cta_label, cta_path = NEXT_CTA[pg.lang]
     head, _, last = cta_label.rpartition(" ")     # săgeata rămâne lipită de ultimul cuvânt

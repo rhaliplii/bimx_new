@@ -303,7 +303,7 @@ def empty_html(pg, tab):
                                           (T["calendar"][i], "trading-calendar/index.html"))
     else:
         icon, head, body, hint, second = (ICON_BUILDING, T["empty_h"][i], T["empty_p"][i], T["empty_hint"][i],
-                                          (T["empty_listing"][i], "procesul-de-listare/index.html"))
+                                          (T["empty_listing"][i], "admiterea-emitentilor/index.html"))
     hint = f'<p class="bx-news-empty-hint">{hint}</p>' if hint else ""
     return (f'<section class="bx-empty bx-news-empty" aria-labelledby="bx-empty-h">'
             f'<span class="bx-news-empty-icon">{icon}</span><h2 id="bx-empty-h">{head}</h2><p>{body}</p>{hint}'

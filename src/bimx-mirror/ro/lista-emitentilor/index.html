@@ -472,43 +472,103 @@ section.market_overview + .container {
 </style>    <div class="main_indicators_wrap bx-iss">
         <div class="container">
             <div class="main_indicators">
-                <h2>Emitenți admiși la tranzacționare</h2>
-                <div class="bx-iss-card">
-<div class="bx-iss-h">
-<h3>Ministerul Finanțelor al Republicii Moldova</h3>
-<p class="bx-iss-meta"><span>Emitent de stat</span><span>Piața reglementată</span><span>3 emisiuni</span></p>
+<p class="bx-iss-hint">Alegeți piața și tipul de instrument.</p>
+<div class="em-pick">
+<div class="em-mks" role="group" aria-label="Piața"><button type="button" class="em-mk" data-m="pr" aria-pressed="true"><b>Piața Reglementată</b><span>3 emisiuni admise</span></button><button type="button" class="em-mk" data-m="mtf" aria-pressed="false"><b>Sistemul Multilateral (MTF)</b><span>0 emisiuni admise</span></button></div>
+<div class="em-chips" data-m="pr"><button type="button" class="em-chip" data-i="act" aria-pressed="false">Acțiuni (0)</button><button type="button" class="em-chip" data-i="oc" aria-pressed="false">Obligațiuni corporative (0)</button><button type="button" class="em-chip" data-i="om" aria-pressed="false">Obligațiuni municipale (0)</button><button type="button" class="em-chip" data-i="vms" aria-pressed="false">Valori mobiliare de stat (3)</button><button type="button" class="em-chip" data-i="opc" aria-pressed="false">Titluri de participare la OPC (0)</button></div>
+<div class="em-chips" data-m="mtf"><button type="button" class="em-chip" data-i="act" aria-pressed="false">Acțiuni (0)</button><button type="button" class="em-chip" data-i="oc" aria-pressed="false">Obligațiuni corporative (0)</button></div>
 </div>
-<div class="bx-iss-scroll">
-<table class="bx-iss-t">
-<thead><tr><th scope="col">Cod ISIN</th><th scope="col">Instrument</th><th scope="col">Dobânda anuală</th><th scope="col">Scadența</th><th scope="col">Admis din</th><th scope="col">Comunicat</th></tr></thead>
-<tbody>
-<tr><td class="bx-iss-isin">MD4004002763</td><td>Obligațiuni de stat cu dobândă fixă, 2 ani</td><td>7,75%</td><td>09.10.2028</td><td>22.10.2026</td><td><a href="../2026/10/23/bimx-anunta-listarea-a-doua-emisiuni-de-obligatiuni-de-stat/index.html">Comunicat</a></td></tr>
-<tr><td class="bx-iss-isin">MD4004002771</td><td>Obligațiuni de stat cu dobândă fixă, 3 ani</td><td>7,85%</td><td>09.10.2029</td><td>22.10.2026</td><td><a href="../2026/10/23/bimx-anunta-listarea-a-doua-emisiuni-de-obligatiuni-de-stat/index.html">Comunicat</a></td></tr>
-<tr><td class="bx-iss-isin">MD4004002904</td><td>Obligațiuni de stat cu dobândă fixă, 5 ani</td><td>8,25%</td><td>13.11.2031</td><td>17.11.2026</td><td><a href="../2026/11/18/bimx-anunta-listarea-unei-noi-emisiuni-de-obligatiuni-de-stat/index.html">Comunicat</a></td></tr>
-</tbody>
-</table>
+<div class="bx-iss-panels">
+<div class="em-panel bx-iss-panel" data-m="pr" data-i="act">
+<h3 class="bx-iss-ph">Piața Reglementată · Acțiuni</h3>
+<p class="bx-iss-empty">Nu există încă emitenți admiși la această categorie.</p>
 </div>
-                </div>
+<div class="em-panel bx-iss-panel" data-m="pr" data-i="oc">
+<h3 class="bx-iss-ph">Piața Reglementată · Obligațiuni corporative</h3>
+<p class="bx-iss-empty">Nu există încă emitenți admiși la această categorie.</p>
+</div>
+<div class="em-panel bx-iss-panel" data-m="pr" data-i="om">
+<h3 class="bx-iss-ph">Piața Reglementată · Obligațiuni municipale</h3>
+<p class="bx-iss-empty">Nu există încă emitenți admiși la această categorie.</p>
+</div>
+<div class="em-panel bx-iss-panel" data-m="pr" data-i="vms">
+<h3 class="bx-iss-ph">Piața Reglementată · Valori mobiliare de stat</h3>
+<div class="bx-iss-card">
+<div class="bx-iss-head"><span class="bx-iss-logo"><img src="../wp-content/uploads/2026/12/ministerul-finantelor.png" alt="" width="44" height="52"></span><div><p class="bx-iss-name">Ministerul Finanțelor al Republicii Moldova</p><p class="bx-iss-sub">Emitent de stat · Piața reglementată · 3 emisiuni</p></div></div>
+<div class="bx-iss-scroll"><table class="bx-iss-t"><thead><tr><th scope="col">Cod ISIN</th><th scope="col">Instrument</th><th scope="col">Dobânda anuală</th><th scope="col">Scadența</th><th scope="col">Achitarea dobânzii</th><th scope="col">Admis din</th><th scope="col">Comunicat</th></tr></thead><tbody>
+<tr><td class="bx-iss-isin">MD4004002763</td><td>Obligațiuni de stat cu dobândă fixă, 2 ani</td><td class="bx-iss-rate">7,75%</td><td>09.10.2028</td><td><div class="bx-iss-pay"><span>09.04.2027</span><span>09.10.2027</span><span>09.04.2028</span><span>09.10.2028</span></div></td><td>22.10.2026</td><td><a href="../2026/10/23/bimx-anunta-listarea-a-doua-emisiuni-de-obligatiuni-de-stat/index.html">Comunicat</a></td></tr>
+<tr><td class="bx-iss-isin">MD4004002771</td><td>Obligațiuni de stat cu dobândă fixă, 3 ani</td><td class="bx-iss-rate">7,85%</td><td>09.10.2029</td><td><div class="bx-iss-pay"><span>09.04.2027</span><span>09.10.2027</span><span>09.04.2028</span><span>09.10.2028</span><span>09.04.2029</span><span>09.10.2029</span></div></td><td>22.10.2026</td><td><a href="../2026/10/23/bimx-anunta-listarea-a-doua-emisiuni-de-obligatiuni-de-stat/index.html">Comunicat</a></td></tr>
+<tr><td class="bx-iss-isin">MD4004002904</td><td>Obligațiuni de stat cu dobândă fixă, 5 ani</td><td class="bx-iss-rate">8,25%</td><td>13.11.2031</td><td><div class="bx-iss-pay"><span>13.05.2027</span><span>13.11.2027</span><span>13.05.2028</span><span>13.11.2028</span><span>13.05.2029</span><span>13.11.2029</span><span>13.05.2030</span><span>13.11.2030</span><span>13.05.2031</span><span>13.11.2031</span></div></td><td>17.11.2026</td><td><a href="../2026/11/18/bimx-anunta-listarea-unei-noi-emisiuni-de-obligatiuni-de-stat/index.html">Comunicat</a></td></tr>
+</tbody></table></div>
+<div class="bx-iss-cards">
+<div class="bx-iss-em">
+<p class="bx-iss-em-h"><b>MD4004002763</b><span>7,75%</span></p>
+<p class="bx-iss-em-i">Obligațiuni de stat cu dobândă fixă, 2 ani</p>
+<dl><div><dt>Scadența</dt><dd>09.10.2028</dd></div><div><dt>Admis din</dt><dd>22.10.2026</dd></div>
+<div class="bx-iss-em-pay"><dt>Achitarea dobânzii</dt><dd><span>09.04.2027</span><span>09.10.2027</span><span>09.04.2028</span><span>09.10.2028</span></dd></div></dl>
+<a href="../2026/10/23/bimx-anunta-listarea-a-doua-emisiuni-de-obligatiuni-de-stat/index.html">Comunicatul de admitere →</a>
+</div>
+<div class="bx-iss-em">
+<p class="bx-iss-em-h"><b>MD4004002771</b><span>7,85%</span></p>
+<p class="bx-iss-em-i">Obligațiuni de stat cu dobândă fixă, 3 ani</p>
+<dl><div><dt>Scadența</dt><dd>09.10.2029</dd></div><div><dt>Admis din</dt><dd>22.10.2026</dd></div>
+<div class="bx-iss-em-pay"><dt>Achitarea dobânzii</dt><dd><span>09.04.2027</span><span>09.10.2027</span><span>09.04.2028</span><span>09.10.2028</span><span>09.04.2029</span><span>09.10.2029</span></dd></div></dl>
+<a href="../2026/10/23/bimx-anunta-listarea-a-doua-emisiuni-de-obligatiuni-de-stat/index.html">Comunicatul de admitere →</a>
+</div>
+<div class="bx-iss-em">
+<p class="bx-iss-em-h"><b>MD4004002904</b><span>8,25%</span></p>
+<p class="bx-iss-em-i">Obligațiuni de stat cu dobândă fixă, 5 ani</p>
+<dl><div><dt>Scadența</dt><dd>13.11.2031</dd></div><div><dt>Admis din</dt><dd>17.11.2026</dd></div>
+<div class="bx-iss-em-pay"><dt>Achitarea dobânzii</dt><dd><span>13.05.2027</span><span>13.11.2027</span><span>13.05.2028</span><span>13.11.2028</span><span>13.05.2029</span><span>13.11.2029</span><span>13.05.2030</span><span>13.11.2030</span><span>13.05.2031</span><span>13.11.2031</span></dd></div></dl>
+<a href="../2026/11/18/bimx-anunta-listarea-unei-noi-emisiuni-de-obligatiuni-de-stat/index.html">Comunicatul de admitere →</a>
+</div>
+</div>
+</div>
+</div>
+<div class="em-panel bx-iss-panel" data-m="pr" data-i="opc">
+<h3 class="bx-iss-ph">Piața Reglementată · Titluri de participare la OPC</h3>
+<p class="bx-iss-empty">Nu există încă emitenți admiși la această categorie.</p>
+</div>
+<div class="em-panel bx-iss-panel" data-m="mtf" data-i="act">
+<h3 class="bx-iss-ph">Sistemul Multilateral (MTF) · Acțiuni</h3>
+<p class="bx-iss-empty">Nu există încă emitenți admiși la această categorie.</p>
+</div>
+<div class="em-panel bx-iss-panel" data-m="mtf" data-i="oc">
+<h3 class="bx-iss-ph">Sistemul Multilateral (MTF) · Obligațiuni corporative</h3>
+<p class="bx-iss-empty">Nu există încă emitenți admiși la această categorie.</p>
+</div>
+</div>
                 <p class="bx-iss-note">Lista se actualizează la fiecare nouă admitere. Caracteristicile complete ale fiecărei emisiuni sunt în comunicatul de admitere.</p>
+<div class="at-cta">
+<div>
+<p class="at-kicker at-kicker-l">Contact pentru admitere</p>
+<h2>Doriți să vă listați compania pe BIMx?</h2>
+<p>Vedeți cerințele în <a href="../admiterea-emitentilor/index.html">Admiterea emitenților</a> sau scrieți-ne cu mențiunea „Admitere emitent” în subiectul mesajului.</p>
+</div>
+<a class="at-btn" href="mailto:office@bimx.md?subject=Admitere%20emitent"><svg class="at-ic-mail" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>office@bimx.md</a>
+</div>
             </div>
         </div>
     </div>
-    <hr>
-    <div class="container">
-        <div class="new_call_to_action">
-            <h2>Listați-vă compania pe BIMx</h2>
-            <p>Companiile și municipalitățile care doresc admiterea instrumentelor lor la tranzacționare pe piețele Bursei Internaționale a Moldovei
-                pot solicita informații privind procesul de admitere la adresa</p>
-            <a href="mailto:office@bimx.md">office@bimx.md
-                <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M3.50781 8.41553H13.3259" stroke="#1EB1F1" stroke-width="1.40259"
-                          stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M8.41797 3.50659L13.327 8.41564L8.41797 13.3247" stroke="#1EB1F1"
-                          stroke-width="1.40259" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </a>
-        </div>
-    </div>
+<script>
+(function () {
+  // selectorul piață → instrument (ca pe „Admiterea emitenților”); fără JS, toate categoriile rămân vizibile una sub alta
+  var root = document.currentScript.previousElementSibling;
+  if (!root || !root.querySelector('.em-pick')) return;
+  root.classList.add('em-js');
+  var mk = 'pr', inst = { pr: 'vms', mtf: 'act' };
+  function show() {
+    root.querySelectorAll('.em-mk').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.m === mk ? 'true' : 'false'); });
+    root.querySelectorAll('.em-chips').forEach(function (g) { g.hidden = g.dataset.m !== mk; });
+    root.querySelectorAll('.em-chips[data-m="' + mk + '"] .em-chip').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.i === inst[mk] ? 'true' : 'false'); });
+    root.querySelectorAll('.bx-iss-panel').forEach(function (p) { p.hidden = !(p.dataset.m === mk && p.dataset.i === inst[mk]); });
+  }
+  root.querySelectorAll('.em-mk').forEach(function (b) { b.addEventListener('click', function () { mk = b.dataset.m; show(); }); });
+  root.querySelectorAll('.em-chip').forEach(function (b) { b.addEventListener('click', function () { inst[b.parentNode.dataset.m] = b.dataset.i; show(); }); });
+  show();
+})();
+</script>
+
 </div>
 </main><!-- #main -->
 </div><!-- #primary -->

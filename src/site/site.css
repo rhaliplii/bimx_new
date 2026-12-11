@@ -2178,7 +2178,7 @@ footer.site-footer.bx-footer .bx-f-risk { padding-top: 8px; }
     grid-column: 1 / -1; grid-row: auto; display: flex !important; flex-direction: column; align-items: flex-start; gap: 0;
     width: auto !important; margin: 0 !important; padding: 12px 24px 14px !important; background: #F7F8FB; border-top: 1px solid #EEF0F5;
   }
-  header.site-header .header_content .center nav ul.menu-wrapper > li.bx-dd > ul.sub-menu > li.bx-dd-foot > span { white-space: nowrap; }
+  header.site-header .header_content .center nav ul.menu-wrapper > li.bx-dd > ul.sub-menu > li.bx-dd-foot > span { white-space: nowrap; font-size: 14px !important; line-height: 20px !important; }
   header.site-header .header_content .center nav ul.menu-wrapper > li.bx-dd > ul.sub-menu > li.bx-dd-foot > a.bx-dd-cta {
     display: inline-flex !important; padding: 0 !important; margin: 4px 0 0 !important; background: none !important; font-size: 14px !important;
     font-weight: 600 !important; color: #1DB0F0 !important; text-transform: none !important; white-space: nowrap;
@@ -2193,6 +2193,7 @@ footer.site-footer.bx-footer .bx-f-risk { padding-top: 8px; }
   header.site-header .header_content .center nav #primary-menu-list > li.bx-dd > a { box-shadow: none !important; }   /* fără bara veche, sub text */
   header.site-header .header_content .center nav ul.menu-wrapper > li.bx-dd::after {
     content: ""; position: absolute; left: 12px; right: 12px; top: calc(var(--bx-dd-top, calc(100% + 13px)) - 2px); height: 2px;
+    transform: translateZ(0); backface-visibility: hidden;   /* stratul ei propriu: nu se redesenează odată cu animația de sub antet */
     background: #1DB0F0; opacity: 0; pointer-events: none; z-index: 12;
   }
   header.site-header .header_content .center nav ul.menu-wrapper > li.bx-dd:has(> ul.sub-menu.active)::after,
@@ -2203,7 +2204,7 @@ footer.site-footer.bx-footer .bx-f-risk { padding-top: 8px; }
   header.site-header .header_content .center nav ul.menu-wrapper > li.bx-dd > ul.sub-menu > li.not_click > ul.sub-menu > li { padding: 0 !important; margin: 0 !important; }
   header.site-header .header_content .center nav ul.menu-wrapper > li.bx-dd > ul.sub-menu { align-items: stretch !important; }
   header.site-header .header_content .center nav ul.menu-wrapper > li.bx-dd > ul.sub-menu > li.bx-nav-col { align-self: stretch !important; }
-  header.site-header .header_content .center nav ul.menu-wrapper > li.bx-dd > ul.sub-menu > li.not_click > a.bx-group-label { margin-bottom: 6px !important; }
+  header.site-header .header_content .center nav ul.menu-wrapper > li.bx-dd > ul.sub-menu > li.not_click > a.bx-group-label { margin-bottom: 6px !important; font-size: 14px !important; line-height: 20px !important; }
 }
 @media (min-width: 1200px) and (prefers-reduced-motion: reduce) {
   header.site-header .header_content .center nav ul.menu-wrapper > li.bx-dd > ul.sub-menu { transition: none !important; transform: none !important; }
@@ -3176,7 +3177,11 @@ html.bxd-sub-stuck:not(.bxd-head-hidden) .bxd-subnav .bxd-btn-sm { opacity: 0; v
 .bx-ev-long { overflow: hidden; text-overflow: ellipsis; }
 .bx-ev-cta { flex: none; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .bx-ev-short { display: none; font-weight: 600; }
-.bx-event-band:hover .bx-ev-cta, .bx-event-band:hover .bx-ev-short { text-decoration-thickness: 2px; }
+.bx-event-band a { color: #141A4F !important; text-decoration: none; }
+.bx-ev-info { display: flex; min-width: 0; overflow: hidden; }
+.bx-event-band a.bx-ev-cta { text-decoration: underline !important; text-underline-offset: 3px; }
+.bx-ev-info:hover .bx-ev-long, .bx-ev-info:hover .bx-ev-short { text-decoration: underline !important; text-underline-offset: 3px; }
+.bx-event-band a.bx-ev-cta:hover { text-decoration-thickness: 2px !important; }
 header.site-header:has(.bx-event-band) { top: -76px !important; }      /* 40 px banda galbenă + 36 px banda de stare */
 @media (max-width: 767px) {
   .bx-event-band { gap: 8px; padding: 0 12px; font-size: 13px; }
@@ -3489,20 +3494,76 @@ a.bxd-news-i:focus-visible { border-color: #1DB0F0; }
   .em-col + .em-col { border-left: 0; border-top: 1px solid var(--a-line); }
 }
 
-/* ---------- Lista emitenților admiși (/lista-emitentilor/): un card pe emitent, cu tabelul emisiunilor ---------- */
-.bx-iss .main_indicators > h2 { margin-bottom: 24px; }
-.bx-iss-card { border: 1px solid #E1E3EC; border-radius: 12px; background: #fff; overflow: hidden; }
-.bx-iss-h { padding: 20px 24px; border-bottom: 1px solid #E1E3EC; }
-.bx-iss-h h3 { margin: 0 0 8px; font-size: 20px; line-height: 28px; font-weight: 600; color: #141A4F; }
-.bx-iss .bx-iss-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 !important; padding: 0 !important; }
-.bx-iss-meta span { padding: 3px 10px; border-radius: 999px; background: #F1F2F6; font-size: 13px; line-height: 18px; color: #4A5080; }
+/* ---------- Lista emitenților admiși (/lista-emitentilor/): selector piață → instrument (stilul .em- de pe Admiterea emitenților);
+   cardul emitentului (logo, cifre cheie, buton cu text) și lista compactă a emisiunilor, fiecare cu detaliile la clic ---------- */
+.bx-iss { --a-navy: #141A4F; --a-sky: #1DB0F0; --a-line: #E1E3EC; --a-txt: #4A5080; }
+.bx-iss .bx-iss-hint { margin: 0 !important; font-size: 16px; line-height: 1.5; color: #4A5080; }
+.bx-iss-panels { margin-top: 20px; display: grid; gap: 24px; }
+.em-js .bx-iss-panels { gap: 0; }
+.bx-iss-panel[hidden] { display: none !important; }
+.bx-iss .bx-iss-ph { margin: 0 0 10px; font-size: 15px; font-weight: 600; color: #4A5080; }
+.em-js .bx-iss-ph { display: none; }
+.bx-iss .bx-iss-empty { margin: 0 !important; padding: 28px 24px; border: 1px dashed #C9CDDC; border-radius: 12px; background: #fff; font-size: 15px; color: #4A5080; text-align: center; }
+/* cardul emitentului: antet (logo, nume, tip) și tabelul emisiunilor, totul vizibil; pe mobil, câte un card pe emisiune */
+.bx-iss-card { border: 1px solid #E1E3EC; border-radius: 16px; background: #fff; overflow: hidden; }
+.bx-iss-card + .bx-iss-card { margin-top: 16px; }
+.bx-iss-head { display: flex; align-items: center; gap: 16px; padding: 20px 24px; }
+.bx-iss-logo { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 14px; background: #fff; border: 1px solid #E1E3EC; color: #1580B8; font-size: 17px; font-weight: 700; letter-spacing: .5px; }
+.bx-iss-logo img { display: block; width: auto; height: 52px; }
+.bx-iss .bx-iss-name { margin: 0 !important; font-size: 20px !important; line-height: 28px !important; font-weight: 600 !important; color: #141A4F !important; }
+.bx-iss .bx-iss-sub { margin: 2px 0 0 !important; font-size: 14px !important; line-height: 20px !important; color: #4A5080 !important; }
 .bx-iss-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.bx-iss .bx-iss-t { width: 100% !important; min-width: 760px !important; border-collapse: collapse; table-layout: auto; }
-.bx-iss-t th { padding: 12px 24px; text-align: left; font-size: 13px; font-weight: 500; color: #4A5080; background: #F7F8FB; border-bottom: 1px solid #E1E3EC; white-space: nowrap; }
-.bx-iss-t td { padding: 14px 24px; font-size: 15px; line-height: 22px; color: #141A4F; border-bottom: 1px solid #EEF0F5; }
+.bx-iss .bx-iss-t { width: 100% !important; min-width: 960px; border-collapse: collapse; }
+.bx-iss-t th { padding: 12px 16px; text-align: left; font-size: 12px; font-weight: 500; line-height: 16px; color: #4A5080; text-transform: uppercase; letter-spacing: .4px;
+  background: #F7F8FB; border-top: 1px solid #E1E3EC; border-bottom: 1px solid #E1E3EC; white-space: nowrap; }
+.bx-iss-t td { padding: 16px; font-size: 15px; line-height: 22px; color: #141A4F; border-bottom: 1px solid #EEF0F5; vertical-align: top; font-variant-numeric: tabular-nums; }
+.bx-iss-t th:first-child, .bx-iss-t td:first-child { padding-left: 24px; }
+.bx-iss-t th:last-child, .bx-iss-t td:last-child { padding-right: 24px; }
 .bx-iss-t tr:last-child td { border-bottom: 0; }
-.bx-iss-t td.bx-iss-isin { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.bx-iss-t a { color: #1DB0F0; font-weight: 500; }
-.bx-iss .bx-iss-t td:nth-child(2) { min-width: 230px; }
+.bx-iss-t td.bx-iss-isin { font-weight: 600; white-space: nowrap; }
+.bx-iss-t td.bx-iss-rate { font-weight: 600; }
+.bx-iss-t .bx-iss-pay { display: grid; grid-template-columns: auto auto; column-gap: 14px; justify-content: start; font-size: 13px; line-height: 20px; color: #4A5080; }
+.bx-iss-t a, .bx-iss-em > a { color: #1DB0F0; font-weight: 500; }
+.bx-iss-cards { display: none; }
 .bx-iss .bx-iss-note { margin: 16px 0 0 !important; font-size: 14px; line-height: 20px; color: #4A5080; }
-@media (max-width: 767px) { .bx-iss-h { padding: 16px; } .bx-iss-t th, .bx-iss-t td { padding-left: 16px; padding-right: 16px; } }
+/* bannerul de contact, ca pe Admiterea emitenților */
+.bx-iss .at-cta h2 { margin: 0 0 8px !important; font-size: 32px; line-height: 1.2; color: #fff; }
+.bx-iss .at-cta p:not(.at-kicker) { margin: 0 !important; }
+.bx-iss .at-cta .at-kicker { margin: 0 0 10px !important; font-size: 13px !important; line-height: 18px !important; font-weight: 600; letter-spacing: 1px; color: #7DD3FC !important; }
+.bx-iss .at-cta p a { color: #7DD3FC; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 767px) {
+  .bx-iss-head { padding: 16px; gap: 12px; }
+  .bx-iss-logo { width: 52px; height: 52px; border-radius: 12px; }
+  .bx-iss-logo img { height: 42px; }
+  .bx-iss .bx-iss-name { font-size: 17px !important; line-height: 24px !important; }
+  .bx-iss-scroll { display: none; }
+  .bx-iss-cards { display: block; padding: 0 16px 4px; }
+  .bx-iss-em { padding: 14px 0 16px; border-top: 1px solid #EEF0F5; }
+  .bx-iss .bx-iss-em-h { display: flex; justify-content: space-between; margin: 0 !important; font-size: 15px !important; line-height: 22px !important; color: #141A4F !important; }
+  .bx-iss .bx-iss-em-h b { font-weight: 600; color: #141A4F; }
+  .bx-iss-em-h span { font-weight: 600; }
+  .bx-iss .bx-iss-em-i { margin: 2px 0 10px !important; font-size: 14px !important; line-height: 20px !important; color: #4A5080 !important; }
+  .bx-iss-em dl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin: 0 0 10px; }
+  .bx-iss-em dt { font-size: 12px; line-height: 16px; color: #4A5080; }
+  .bx-iss-em dd { margin: 0; font-size: 14px; line-height: 20px; color: #141A4F; }
+  .bx-iss-em .bx-iss-em-pay { grid-column: 1 / -1; }
+  .bx-iss-em-pay dd { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; color: #4A5080; }
+  .bx-iss-em > a { font-size: 14px; }
+  .bx-iss .at-cta h2 { font-size: 24px; }
+}
+
+/* Consiliul Diasporei: autorizarea CNPF, între parteneri și contact */
+.bxd-reg { display: flex; align-items: center; gap: 24px; margin: 0 0 16px; padding: 20px 24px; background: #fff; border-radius: 12px; }
+.bxd-reg img { flex: none; width: auto; height: 48px; }
+.bxd .bxd-reg p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--d-txt); }
+@media (max-width: 767px) { .bxd-reg { gap: 16px; padding: 16px; } .bxd-reg img { height: 40px; } .bxd .bxd-reg p { font-size: 14px; } }
+
+/* Consiliul Diasporei: pe desktop, textul de deasupra listei de domenii are lățimea barei cu filtre (~850 px) */
+@media (min-width: 1024px) { #necesitati .bxd-intro { max-width: 850px; } }
+
+/* Consiliul Diasporei: hero-ul intră 1 px sub antet. Cât rulează animația hărții, browserul redesenează hero-ul și marginea lui
+   de sus cade alternativ pe pixeli vecini (la zoom / ecrane retina): sub antet apărea o linie albă care „tremura”. */
+.bxd-hero { margin-top: -1px; }
+/* sub hero, pe primii 8 px ai paginii: aceeași culoare ca hero-ul. Dacă stratul animat al hero-ului e desenat cu un pixel mai jos,
+   dedesubt se vede tot bleumarin, nu fundalul alb al paginii. */
+.bxd:has(> .bxd-hero:first-child) { background-image: linear-gradient(#141A4F, #141A4F); background-repeat: no-repeat; background-size: 100% 8px; background-position: 0 0; }

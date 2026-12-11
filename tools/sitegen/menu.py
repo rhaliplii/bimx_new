@@ -23,7 +23,7 @@ L = {   # eticheta: (RO, EN, RU, UK)
     "piata": NAV["408"], "listare": NAV["409"], "academy": NAV["410"], "despre": NAV["407"],
     "membri": ("Membri", "Members", "Участники", "Учасники"),
     "admitere": ("Admitere", "Admission", "Допуск", "Допуск"),
-    "g_companii": ("Pentru companii", "For companies", "Для компаний", "Для компаній"),
+    "g_companii": ("Pentru emitenți", "For issuers", "Для эмитентов", "Для емітентів"),
     "g_interm": ("Pentru intermediari", "For intermediaries", "Для посредников", "Для посередників"),
     "g_costuri": ("Costuri și reguli", "Fees and rules", "Тарифы и правила", "Тарифи та правила"),
     "noutati": ("Noutăți", "News", "Новости", "Новини"),
@@ -53,7 +53,7 @@ L = {   # eticheta: (RO, EN, RU, UK)
     "admitere_p": ("Admiterea participanților", "Participant Admission", "Допуск Участников", "Допуск Учасників"),
     "atestare": ("Atestarea brokerilor", "Broker Certification", "Аттестация брокеров", "Атестація брокерів"),   # RO: „agenților de bursă” (fixes)
     "lista_e": ("Lista emitenților", "List of Issuers", "Список эмитентов", "Перелік емітентів"),
-    "lista": ("Lista intermediarilor", "List of Intermediaries", "Список посредников", "Перелік посередників"),
+    "lista": ("Lista participanților", "List of Participants", "Список участников", "Перелік учасників"),
     "resurse": ("Resurse educaționale", "Learning Resources", "Образовательные ресурсы", "Освітні ресурси"),
     "glosar": ("Glosar", "Glossary", "Глоссарий", "Глосарій"),
     "formare": ("Cursuri și instruire", "Courses and training", "Курсы и обучение", "Курси та навчання"),
@@ -85,7 +85,7 @@ L = {   # eticheta: (RO, EN, RU, UK)
                   "Для компаній і муніципалітетів"),
     "c_listare": ("Aplicați pentru listare", "Apply for listing", "Подать заявку на листинг", "Подати заявку на лістинг"),
     "f_membri": ("Pentru societăți de investiții", "For investment firms", "Для инвестиционных компаний", "Для інвестиційних компаній"),
-    "c_membri": ("Deveniți membru BIMx", "Become a BIMx member", "Станьте участником BIMx", "Станьте учасником BIMx"),
+    "c_membri": ("Deveniți Participant BIMx", "Become a BIMx Participant", "Станьте Участником BIMx", "Станьте Учасником BIMx"),
     "f_academy": ("Educație financiară pentru investitori", "Financial education for investors", "Финансовое образование для инвесторов",
                   "Фінансова освіта для інвесторів"),
     "f_noutati": ("Contact presă: office@bimx.md", "Press contact: office@bimx.md", "Контакт для прессы: office@bimx.md",
@@ -124,10 +124,10 @@ MENUS = [
     # Admitere: companiile (listare) și intermediarii (membri) într-un singur meniu; tarifele și regulile, comune, în a treia coloană;
     # bara de jos are câte o acțiune pentru fiecare public, sub coloana lui
     ("admitere", "409", "cols", [
-        ("g_companii", [_l("admitere_e", "admiterea-emitentilor"), _l("procesul", "procesul-de-listare"), _l("lista_e", "lista-emitentilor")], (1, 1)),
+        ("g_companii", [_l("admitere_e", "admiterea-emitentilor"), _l("lista_e", "lista-emitentilor")], (1, 1)),
         ("g_interm", [_l("admitere_p", "admiterea-participantilor"), _l("atestare", "atestarea-brokerilor"), _l("lista", "lista-societatilor")], (2, 1)),
         ("g_costuri", [_l("tarife", "tarifele-bursei"), _l("regulamente", "regulamente-si-acte-normative")], (3, 1)),
-    ], [("f_listare", ("c_listare", "procesul-de-listare")), ("f_membri", ("c_membri", "admiterea-participantilor"))], None),
+    ], [("f_listare", ("c_listare", "admiterea-emitentilor")), ("f_membri", ("c_membri", "admiterea-participantilor"))], None),
     ("academy", "410", "list", [
         (None, [_l("resurse", "academy/index.html#directii"), _l("glosar", "academy/index.html#glosar"), _l("formare", "academy/index.html#formare"),
                 _l("evenimente", "academy/index.html#evenimente"), _l("publicatii", "academy/index.html#publicatii")], None),

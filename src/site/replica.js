@@ -429,6 +429,8 @@
       var place = function () {
         if (!wide.matches || !bar) return;
         var bottom = bar.getBoundingClientRect().bottom, mtop = menu.getBoundingClientRect().top;
+        // marginea de jos rotunjită la pixel întreg: o bară de 2 px pe o poziție fracționară „tremură” cât timp sub antet rulează o animație
+        bottom = Math.round(bottom);
         tops.forEach(function (li) { li.style.setProperty('--bx-dd-top', (bottom - li.getBoundingClientRect().top - 1) + 'px'); });
         ind.style.setProperty('--bx-ind-top', (bottom - mtop - 2) + 'px');
         document.documentElement.style.setProperty('--bx-hdr-bottom', Math.max(0, bottom) + 'px');

@@ -24,6 +24,10 @@ WORDMARK = ('<span class="bx-wordmark" aria-hidden="true"><span>BIM</span>'
             '<svg viewBox="0 0 40 34" width="30" height="26"><path fill="#fff" d="M0 0h11l29 34H29z"/>'
             '<path fill="#fff" d="M40 0H29L0 34h11z"/><path fill="#1DB0F0" d="M9 6h10l11 11-11 11H9l11-11z"/></svg></span>')
 
+# formularul de înregistrare al Consiliului Diasporei (Microsoft Forms), același ca pe pagina Consiliului
+DIASPORA_FORM = ("https://forms.cloud.microsoft/pages/responsepage.aspx?id=ngDfrU7w2k2-2xoqXYMB3WtWiTgAiAJPiIp11lz1a0RUOTMzOVVSRzZTUVVXNTVVUlJQSTFSWVVMWC4u"
+                 "&amp;route=shorturl")
+
 PDF_ATTR = ' target="_blank" rel="noopener"'
 
 NAV = {"407": ("Despre noi", "About us", "О нас", "Про нас"), "408": ("Piață", "Market", "Рынок", "Ринок"),
@@ -50,7 +54,7 @@ T = {
             ("Servicii", [("Platforma de tranzacționare", "platforma-de-tranzactionare/index.html"), ("Servicii de listare", "servicii-de-listare/index.html"),
                           ("Compensare și decontare", "compensare-si-decontare/index.html"), ("Date de piață", "date-de-piata/index.html"),
                           ("Model operațional", "model-operational/index.html")]),
-            ("Admitere", [("Admiterea emitenților", "admiterea-emitentilor/index.html"), ("Procesul de listare", "procesul-de-listare/index.html"), ("Admiterea participanților", "admiterea-participantilor/index.html"),
+            ("Admitere", [("Admiterea emitenților", "admiterea-emitentilor/index.html"), ("Admiterea participanților", "admiterea-participantilor/index.html"),
                          ("Atestarea brokerilor", "atestarea-brokerilor/index.html"), ("Lista societăților", "lista-societatilor/index.html"), ("Tarifele Bursei", "tarifele-bursei/index.html")]),
             ("Juridic și Conformitate", [("Regulamente și acte normative", "regulamente-si-acte-normative/index.html"),
                                          ("Politica de confidențialitate", "politica-de-confidentialitate/index.html"),
@@ -89,7 +93,7 @@ T = {
             ("Services", [("Trading Platform", "platforma-de-tranzactionare/index.html"), ("Listing Services", "servicii-de-listare/index.html"),
                           ("Clearing and Settlement", "compensare-si-decontare/index.html"), ("Market Data", "date-de-piata/index.html"),
                           ("Operating Model", "model-operational/index.html")]),
-            ("Admission", [("Issuer Admission", "admiterea-emitentilor/index.html"), ("Listing Process", "procesul-de-listare/index.html"), ("Participant Admission", "admiterea-participantilor/index.html"),
+            ("Admission", [("Issuer Admission", "admiterea-emitentilor/index.html"), ("Participant Admission", "admiterea-participantilor/index.html"),
                          ("Broker Certification", "atestarea-brokerilor/index.html"), ("List of Firms", "lista-societatilor/index.html"), ("Exchange Fees", "tarifele-bursei/index.html")]),
             ("Legal &amp; Compliance", [("Regulations and Legal Acts", "regulamente-si-acte-normative/index.html"),
                                         ("Privacy Policy", "politica-de-confidentialitate/index.html"),
@@ -128,7 +132,7 @@ T = {
             ("Услуги", [("Торговая платформа", "platforma-de-tranzactionare/index.html"), ("Услуги по листингу", "servicii-de-listare/index.html"),
                         ("Клиринг и расчёты", "compensare-si-decontare/index.html"), ("Рыночные данные", "date-de-piata/index.html"),
                         ("Операционная модель", "model-operational/index.html")]),
-            ("Допуск", [("Допуск эмитентов", "admiterea-emitentilor/index.html"), ("Процедура листинга", "procesul-de-listare/index.html"), ("Допуск Участников", "admiterea-participantilor/index.html"),
+            ("Допуск", [("Допуск эмитентов", "admiterea-emitentilor/index.html"), ("Допуск Участников", "admiterea-participantilor/index.html"),
                          ("Аттестация брокеров", "atestarea-brokerilor/index.html"), ("Список компаний", "lista-societatilor/index.html"), ("Тарифы биржи", "tarifele-bursei/index.html")]),
             ("Право и комплаенс", [("Регламенты и нормативные акты", "regulamente-si-acte-normative/index.html"),
                                    ("Политика конфиденциальности", "politica-de-confidentialitate/index.html"),
@@ -168,7 +172,7 @@ T = {
             ("Послуги", [("Торговельна платформа", "platforma-de-tranzactionare/index.html"), ("Послуги з лістингу", "servicii-de-listare/index.html"),
                          ("Клірінг і розрахунки", "compensare-si-decontare/index.html"), ("Ринкові дані", "date-de-piata/index.html"),
                          ("Операційна модель", "model-operational/index.html")]),
-            ("Допуск", [("Допуск емітентів", "admiterea-emitentilor/index.html"), ("Процедура лістингу", "procesul-de-listare/index.html"), ("Допуск Учасників", "admiterea-participantilor/index.html"),
+            ("Допуск", [("Допуск емітентів", "admiterea-emitentilor/index.html"), ("Допуск Учасників", "admiterea-participantilor/index.html"),
                          ("Атестація брокерів", "atestarea-brokerilor/index.html"), ("Перелік компаній", "lista-societatilor/index.html"), ("Тарифи біржі", "tarifele-bursei/index.html")]),
             ("Право та комплаєнс", [("Регламенти та нормативні акти", "regulamente-si-acte-normative/index.html"),
                                     ("Політика конфіденційності", "politica-de-confidentialitate/index.html"),
@@ -208,7 +212,7 @@ ICON_CLOSE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke
 
 
 # meniul mobil: al doilea CTA (admiterea) și, jos, contactul cu programul de lucru
-MENU_APPLY = {"ro": "Aplicați pentru admitere", "en": "Apply for admission", "ru": "Подать заявку на допуск", "uk": "Подати заявку на допуск"}
+MENU_APPLY = {"ro": "Deveniți Participant BIMx", "en": "Become a BIMx Participant", "ru": "Станьте Участником BIMx", "uk": "Станьте Учасником BIMx"}
 MENU_CONTACT = {"ro": "Contact", "en": "Contact", "ru": "Контакты", "uk": "Контакти"}
 ICON_CLOCK = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" '
               'stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>')
@@ -217,7 +221,7 @@ ICON_CLOCK = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
 def menu_extras(pg, login_li):
     from .home import HOURS
     label, days, closed = HOURS[pg.lang]
-    apply_li = (f'<li class="hide_desktop bx-menu-apply menu-item"><a href="{pg.link("atestarea-brokerilor/index.html")}">'
+    apply_li = (f'<li class="hide_desktop bx-menu-apply menu-item"><a href="{pg.link("admiterea-participantilor/index.html")}">'
                 f'{MENU_APPLY[pg.lang]} →</a></li>')
     contact_li = (f'<li class="bx-menu-contact menu-item"><p class="bx-menu-contact-h">{MENU_CONTACT[pg.lang]}</p>'
                   f'<a href="tel:+37322897700">{ICON_PHONE}+373 22 89 77 00</a>'
@@ -261,9 +265,12 @@ def header(text, pg):
              f'<a class="bx-status-right" href="{CNPF_REGISTER}" target="_blank" rel="noopener">{lic} — {t["register"]} ↗</a>'
              f'</div></div>')
     # banda evenimentului (Consiliul Diasporei, 18.12.2026), deasupra benzii de stare; după data evenimentului se ascunde singură
-    event = (f'<a class="bx-event-band" href="{pg.link("consiliul-diasporei/index.html")}" data-until="2026-12-18T23:59:59+02:00">'
+    # textul duce la pagina Consiliului, „Înregistrare →” deschide direct formularul (tab nou)
+    event = (f'<div class="bx-event-band" data-until="2026-12-18T23:59:59+02:00">'
+             f'<a class="bx-ev-info" href="{pg.link("consiliul-diasporei/index.html")}">'
              f'<span class="bx-ev-long"><strong>{t["ev_title"]}</strong> · {t["ev_when"]}</span>'
-             f'<span class="bx-ev-short"><strong>{t["ev_short"]}</strong> · {t["ev_title"]}</span><span class="bx-ev-cta">{t["ev_cta"]}</span></a>'
+             f'<span class="bx-ev-short"><strong>{t["ev_short"]}</strong> · {t["ev_title"]}</span></a>'
+             f'<a class="bx-ev-cta" href="{DIASPORA_FORM}" target="_blank" rel="noopener">{t["ev_cta"]}</a></div>'
              '<script>(function(b){if(b&&Date.now()>Date.parse(b.getAttribute("data-until")))b.remove()})'
              '(document.currentScript.previousElementSibling)</script>')
     head = head.replace('<div class="header_mask">', event + strip + '\n    <div class="header_mask">', 1)
