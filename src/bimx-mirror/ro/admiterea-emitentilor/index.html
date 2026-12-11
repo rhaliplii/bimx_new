@@ -706,7 +706,8 @@ section.market_overview + .container {
     return next.getBoundingClientRect().top + scrollY - sub.offsetHeight - headH();
   }
   function spy() {
-    var line = (hidden ? 0 : headH()) + sub.offsetHeight + 24, best = null, bestTop = -Infinity;
+    var line = headH() + sub.offsetHeight + 24,   // aceeași linie ca scroll-margin-top, și cu meniul ascuns
+      best = null, bestTop = -Infinity;
     var bottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
     links.forEach(function (a) {
       var t = document.getElementById(a.getAttribute('href').slice(1));
