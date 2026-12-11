@@ -24,8 +24,8 @@ WORDMARK = ('<span class="bx-wordmark" aria-hidden="true"><span>BIM</span>'
             '<svg viewBox="0 0 40 34" width="30" height="26"><path fill="#fff" d="M0 0h11l29 34H29z"/>'
             '<path fill="#fff" d="M40 0H29L0 34h11z"/><path fill="#1DB0F0" d="M9 6h10l11 11-11 11H9l11-11z"/></svg></span>')
 
-# formularul de înregistrare al Consiliului Diasporei (Microsoft Forms), același ca pe pagina Consiliului
-DIASPORA_FORM = ("https://forms.cloud.microsoft/pages/responsepage.aspx?id=ngDfrU7w2k2-2xoqXYMB3WtWiTgAiAJPiIp11lz1a0RUOTMzOVVSRzZTUVVXNTVVUlJQSTFSWVVMWC4u"
+# formularul Consiliului Diasporei (Microsoft Forms): unul singur, pentru înregistrare și exprimarea interesului, ca pe pagina Consiliului
+DIASPORA_FORM = ("https://forms.cloud.microsoft/pages/responsepage.aspx?id=ngDfrU7w2k2-2xoqXYMB3WtWiTgAiAJPiIp11lz1a0RURE5XR0xaUEhJUjlRTks1MU1IRVZMMVdBMy4u"
                  "&amp;route=shorturl")
 
 PDF_ATTR = ' target="_blank" rel="noopener"'
