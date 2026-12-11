@@ -769,9 +769,23 @@ section.market_overview + .container {
       root.querySelectorAll('.em-chips[data-m="' + mk + '"] .em-chip').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.i === inst[mk] ? 'true' : 'false'); });
       root.querySelectorAll('.em-panel').forEach(function (p) { p.hidden = !(p.dataset.m === mk && p.dataset.i === inst[mk]); });
     }
-    root.querySelectorAll('.em-mk').forEach(function (b) { b.addEventListener('click', function () { mk = b.dataset.m; show(); }); });
-    root.querySelectorAll('.em-chip').forEach(function (b) { b.addEventListener('click', function () { inst[b.parentNode.dataset.m] = b.dataset.i; show(); }); });
+    // pe mobil rândul cu instrumente se derulează orizontal: filtrul activ e adus în ecran, iar umbra din dreapta arată că mai sunt filtre
+    function edge(g) { var more = g.scrollWidth - g.clientWidth - g.scrollLeft > 4; g.classList.toggle('em-more', more); g.classList.toggle('em-less', g.scrollLeft > 4); }
+    function reveal(smooth) {
+      var g = root.querySelector('.em-chips[data-m="' + mk + '"]'), c = g && g.querySelector('.em-chip[aria-pressed="true"]');
+      if (!g) return;
+      if (c && g.scrollWidth > g.clientWidth) {
+        var left = c.offsetLeft - g.offsetLeft - 20, right = left + c.offsetWidth + 40;
+        if (left < g.scrollLeft || right > g.scrollLeft + g.clientWidth) g.scrollTo({ left: Math.max(0, left), behavior: smooth ? 'smooth' : 'auto' });
+      }
+      edge(g);
+    }
+    root.querySelectorAll('.em-chips').forEach(function (g) { g.addEventListener('scroll', function () { edge(g); }, { passive: true }); });
+    addEventListener('resize', function () { reveal(false); });
+    root.querySelectorAll('.em-mk').forEach(function (b) { b.addEventListener('click', function () { mk = b.dataset.m; show(); reveal(true); }); });
+    root.querySelectorAll('.em-chip').forEach(function (b) { b.addEventListener('click', function () { inst[b.parentNode.dataset.m] = b.dataset.i; show(); reveal(true); }); });
     show();
+    reveal(false);
   }
 })();
 </script>

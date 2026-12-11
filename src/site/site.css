@@ -3485,6 +3485,10 @@ a.bxd-news-i:focus-visible { border-color: #1DB0F0; }
   .em-mk span { font-size: 12px; }
   .em-chips { flex-wrap: nowrap; overflow-x: auto; margin: 14px -20px 0; padding: 0 20px 4px; scrollbar-width: none; }
   .em-chips::-webkit-scrollbar { display: none; }
+  /* umbra de la margine: arată că rândul continuă (clasele le pune scriptul paginii) */
+  .em-chips.em-more { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); }
+  .em-chips.em-less { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px); mask-image: linear-gradient(to right, transparent, #000 40px); }
+  .em-chips.em-more.em-less { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 56px), transparent); }
   .em-chip { flex: none; }
   .em-panel-h { padding: 16px 18px; }
   .em-panel-h h3 { font-size: 19px; }
