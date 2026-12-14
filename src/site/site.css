@@ -3429,6 +3429,9 @@ a.bxd-news-i:focus-visible { border-color: #1DB0F0; }
 .bx-iss-head { display: flex; align-items: center; gap: 16px; padding: 20px 24px; }
 .bx-iss-logo { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 14px; background: #fff; border: 1px solid #E1E3EC; color: #1580B8; font-size: 17px; font-weight: 700; letter-spacing: .5px; }
 .bx-iss-logo img { display: block; width: auto; height: 52px; }
+/* sigla orizontală (băncile): același chenar, dar lat */
+.bx-iss-logo.bx-iss-logo-w { width: 148px; padding: 0 14px; }
+.bx-iss-logo.bx-iss-logo-w img { width: 100%; height: auto; max-height: 34px; object-fit: contain; }
 .bx-iss .bx-iss-name { margin: 0 !important; font-size: 20px !important; line-height: 28px !important; font-weight: 600 !important; color: #141A4F !important; }
 .bx-iss .bx-iss-sub { margin: 2px 0 0 !important; font-size: 14px !important; line-height: 20px !important; color: #4A5080 !important; }
 .bx-iss-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -3441,6 +3444,10 @@ a.bxd-news-i:focus-visible { border-color: #1DB0F0; }
 .bx-iss-t tr:last-child td { border-bottom: 0; }
 .bx-iss-t td.bx-iss-isin { font-weight: 600; white-space: nowrap; }
 .bx-iss-t td.bx-iss-rate { font-weight: 600; }
+/* dobânda descrisă prin formulă (flotantă) și achitarea dobânzii descrisă prin frecvență: text secundar, ca graficul plăților */
+.bx-iss-t td.bx-iss-rate-f { min-width: 220px; max-width: 300px; font-weight: 400; font-size: 13px; line-height: 20px; color: #4A5080; }
+.bx-iss-t td.bx-iss-payt { font-size: 13px; line-height: 20px; color: #4A5080; }
+.bx-iss-rate-now { display: block; margin-top: 4px; font-size: 15px; line-height: 22px; font-weight: 600; color: #141A4F; }
 .bx-iss-t .bx-iss-pay { display: grid; grid-template-columns: auto auto; column-gap: 14px; justify-content: start; font-size: 13px; line-height: 20px; color: #4A5080; }
 .bx-iss-t a, .bx-iss-em > a { color: #1DB0F0; font-weight: 500; }
 .bx-iss-cards { display: none; }
@@ -3454,6 +3461,8 @@ a.bxd-news-i:focus-visible { border-color: #1DB0F0; }
   .bx-iss-head { padding: 16px; gap: 12px; }
   .bx-iss-logo { width: 52px; height: 52px; border-radius: 12px; }
   .bx-iss-logo img { height: 42px; }
+  .bx-iss-logo.bx-iss-logo-w { width: 112px; padding: 0 10px; }
+  .bx-iss-logo.bx-iss-logo-w img { height: auto; max-height: 26px; }
   .bx-iss .bx-iss-name { font-size: 17px !important; line-height: 24px !important; }
   .bx-iss-scroll { display: none; }
   .bx-iss-cards { display: block; padding: 0 16px 4px; }
@@ -3465,7 +3474,7 @@ a.bxd-news-i:focus-visible { border-color: #1DB0F0; }
   .bx-iss-em dl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin: 0 0 10px; }
   .bx-iss-em dt { font-size: 12px; line-height: 16px; color: #4A5080; }
   .bx-iss-em dd { margin: 0; font-size: 14px; line-height: 20px; color: #141A4F; }
-  .bx-iss-em .bx-iss-em-pay { grid-column: 1 / -1; }
+  .bx-iss-em .bx-iss-em-pay, .bx-iss-em .bx-iss-em-wide { grid-column: 1 / -1; }
   .bx-iss-em-pay dd { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; color: #4A5080; }
   .bx-iss-em > a { font-size: 14px; }
   .bx-iss .at-cta h2 { font-size: 24px; }
