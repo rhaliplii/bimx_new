@@ -14,13 +14,13 @@ from sitegen.pdf import find_chrome  # noqa: E402
 
 # (numele bursei, titlul – ca în hero-ul primei pagini, rândul de jos)
 TEXTS = {
-    "ro": ("Bursa Internațională a Moldovei", "Intrăm în etapa de lansare",
+    "ro": ("Bursa Internațională a Moldovei", "BIMx este deschisă pentru tranzacții",
            "Operator de piață licențiat de CNPF · Piața Reglementată și MTF"),
-    "en": ("Moldova International Stock Exchange", "Entering the launch phase",
+    "en": ("Moldova International Stock Exchange", "BIMx is open for trading",
            "Market operator licensed by the CNPF · Regulated Market and MTF"),
-    "uk": ("Міжнародна фондова біржа Молдови", "Ми вступаємо в етап запуску",
+    "uk": ("Міжнародна фондова біржа Молдови", "BIMx відкрита для торгів",
            "Оператор ринку з ліцензією НКФР · Регульований ринок і MTF"),
-    "ru": ("Международная фондовая биржа Молдовы", "Мы вступаем в этап запуска",
+    "ru": ("Международная фондовая биржа Молдовы", "BIMx открыта для торгов",
            "Оператор рынка с лицензией НКФР · Регулируемый рынок и MTF"),
 }
 # Prompt (fontul site-ului) nu are chirilică: în rusă și ucraineană, Montserrat (ca pe site)
