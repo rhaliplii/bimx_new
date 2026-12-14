@@ -33,6 +33,11 @@ CATS = {
 # comunicatele BIMx, de la cel mai nou: (cale, dată, categorie, cheia din home.NEWS_EDIT, rezumat RO/EN/RU/UK, fotografie)
 # fotografia (fișier, text alternativ, legendă) apare doar în articol și ca imagine de partajare, nu în listă
 NEWS = [
+    ("2026/12/14/bimx-a-reunit-16-intermediari-pentru-pregatirea-lansarii-tranzactionarii", "2026-12-14", "evenimente", "bimx-a-reunit-16-intermediari",
+     ("Workshopul BIMx, organizat cu sprijinul CNPF, a abordat pregătirile pentru lansarea tranzacționării, serviciile de intermediere și atragerea investitorilor din diaspora.",
+      "The BIMx workshop, organised with the support of the CNPF, covered preparations for the launch of trading, brokerage services and attracting diaspora investors.",
+      "Семинар BIMx, организованный при поддержке НКФР, был посвящён подготовке к запуску торгов, брокерским услугам и привлечению инвесторов из диаспоры.",
+      "Семінар BIMx, організований за підтримки НКФР, був присвячений підготовці до запуску торгів, брокерським послугам і залученню інвесторів з діаспори."), None),
     ("2026/11/18/bimx-anunta-listarea-unei-noi-emisiuni-de-obligatiuni-de-stat", "2026-11-18", "listare", "bimx-anunta-listarea-unei-noi",
      ("O emisiune de obligațiuni de stat, cu un volum total de 210.000 de lei, este admisă la tranzacționare pe piața reglementată.",
       "A government bond issue with a total volume of MDL 210,000 has been admitted to trading on the regulated market.",

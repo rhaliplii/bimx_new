@@ -1113,7 +1113,8 @@ def fix_broker_ro(text, pg):
     return "".join(out)
 
 
-BROKER_KEEP = ("prin intermediul brokerului", "Brokeri și intermediari")                      # formulări în care „broker” rămâne, la cererea BIMx
+BROKER_KEEP = ("prin intermediul brokerului", "Brokeri și intermediari",
+               "rolul brokerului pe o piață de capital", "Ne dorim ca brokerii")   # titlul workshopului și citatul CNPF (comunicatul din 14.12.2026)                      # formulări în care „broker” rămâne, la cererea BIMx
 
 
 def _broker_segment(seg):

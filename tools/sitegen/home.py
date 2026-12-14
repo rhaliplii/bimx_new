@@ -148,6 +148,10 @@ def paths_section(pg):
 
 # Știrile de pe prima pagină: titlu și categorie reale pentru fiecare articol (după adresă), în RO și EN
 NEWS_EDIT = {
+    "bimx-a-reunit-16-intermediari": (("Evenimente", "BIMx a reunit 16 intermediari pentru pregătirea lansării tranzacționării"),
+                                      ("Events", "BIMx brings together 16 intermediaries to prepare for the launch of trading"),
+                                      ("События", "BIMx собрала 16 посредников для подготовки к запуску торгов"),
+                                      ("Події", "BIMx зібрала 16 посередників для підготовки до запуску торгів")),
     "bimx-anunta-listarea-unei-noi": (("Listare", "BIMx anunță listarea unei noi emisiuni de obligațiuni de stat"),
                                       ("Listing", "BIMx announces the listing of a new government bond issue"),
                                       ("Листинг", "BIMx объявляет о листинге нового выпуска государственных облигаций"),
@@ -200,6 +204,15 @@ NEWS_EDIT = {
 
 # rezumatul complet al articolului principal (fără trunchiere „…”)
 NEWS_EXCERPT = {
+    "bimx-a-reunit-16-intermediari": (
+        "Bursa Internațională a Moldovei (BIMx), cu sprijinul CNPF, a organizat workshopul „Mai mult decât un ordin: rolul brokerului "
+        "pe o piață de capital”, care a reunit 16 intermediari.",
+        "The Moldova International Stock Exchange (BIMx), with the support of the CNPF, organised the workshop “More than an order: "
+        "the role of the broker in a capital market”, which brought together 16 intermediaries.",
+        "Международная фондовая биржа Молдовы (BIMx) при поддержке НКФР провела семинар «Больше, чем ордер: роль брокера на рынке "
+        "капитала», который собрал 16 посредников.",
+        "Міжнародна фондова біржа Молдови (BIMx) за підтримки НКФР провела семінар «Більше, ніж ордер: роль брокера на ринку "
+        "капіталу», який зібрав 16 посередників."),
     "bimx-anunta-listarea-unei-noi": (
         "Bursa Internațională a Moldovei (BIMx) anunță admiterea la tranzacționare, pe piața reglementată, a unei emisiuni de valori "
         "mobiliare de stat (VMS), cu un volum total de 210.000 de lei.",
@@ -278,7 +291,9 @@ LATEST = [("2026/09/28/bimx-a-initiat-procesul-de-admitere-a-participantilor/ind
           ("2026/10/30/aviz-privind-rezultatul-votului-la-adunarea-generala-extraordinara-a-actionarilor/index.html",
            ("30 octombrie 2026", "30 October 2026", "30 октября 2026", "30 жовтня 2026")),
           ("2026/11/18/bimx-anunta-listarea-unei-noi-emisiuni-de-obligatiuni-de-stat/index.html",
-           ("18 noiembrie 2026", "18 November 2026", "18 ноября 2026", "18 листопада 2026"))]
+           ("18 noiembrie 2026", "18 November 2026", "18 ноября 2026", "18 листопада 2026")),
+          ("2026/12/14/bimx-a-reunit-16-intermediari-pentru-pregatirea-lansarii-tranzactionarii/index.html",
+           ("14 decembrie 2026", "14 December 2026", "14 декабря 2026", "14 грудня 2026"))]
 
 
 def feature_latest(block, lang, latest):
