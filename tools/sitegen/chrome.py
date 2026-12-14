@@ -49,13 +49,12 @@ T = {
                           ("Cariere", "cariere/index.html"), ("Contacte", "contacte/index.html")]),
             ("Piață", [("Prezentare generală", "prezentare-generala/index.html"), ("Cotații în timp real", "cotatii-in-timp-real/index.html"),
                        ("Indicii Bursei", "indicii-bursei/index.html"), ("Acțiuni", "actiuni/index.html"),
-                       ("Obligațiuni și finanțare verde", "obligatiuni/index.html"), ("Program de tranzacționare", "program-de-tranzactionare/index.html"),
-                       ("Calendarul de tranzacționare", "trading-calendar/index.html")]),
+                       ("Obligațiuni și finanțare verde", "obligatiuni/index.html"), ("Program de tranzacționare", "program-de-tranzactionare/index.html")]),
             ("Servicii", [("Platforma de tranzacționare", "platforma-de-tranzactionare/index.html"), ("Servicii de listare", "servicii-de-listare/index.html"),
                           ("Compensare și decontare", "compensare-si-decontare/index.html"), ("Date de piață", "date-de-piata/index.html"),
                           ("Model operațional", "model-operational/index.html")]),
-            ("Admitere", [("Admiterea emitenților", "admiterea-emitentilor/index.html"), ("Admiterea participanților", "admiterea-participantilor/index.html"),
-                         ("Atestarea brokerilor", "atestarea-brokerilor/index.html"), ("Lista participanților", "lista-societatilor/index.html"), ("Tarifele Bursei", "tarifele-bursei/index.html")]),
+            ("Admitere", [("Admiterea emitenților", "admiterea-emitentilor/index.html"), ("Admiterea intermediarilor", "admiterea-participantilor/index.html"),
+                         ("Atestarea brokerilor", "atestarea-brokerilor/index.html"), ("Lista intermediarilor", "lista-societatilor/index.html"), ("Tarifele Bursei", "tarifele-bursei/index.html")]),
             ("Juridic și Conformitate", [("Regulamente și acte normative", "regulamente-si-acte-normative/index.html"),
                                          ("Politica de confidențialitate", "politica-de-confidentialitate/index.html"),
                                          ("Politica cookie", "politica-cookie/index.html"), ("Centru de descărcare", "centru-de-descarcare/index.html"),
@@ -88,13 +87,12 @@ T = {
                          ("Careers", "cariere/index.html"), ("Contacts", "contacte/index.html")]),
             ("Market", [("Overview", "prezentare-generala/index.html"), ("Real-Time Quotes", "cotatii-in-timp-real/index.html"),
                         ("Exchange Indices", "indicii-bursei/index.html"), ("Shares", "actiuni/index.html"),
-                        ("Bonds and Green Finance", "obligatiuni/index.html"), ("Trading schedule", "program-de-tranzactionare/index.html"),
-                        ("Trading calendar", "trading-calendar/index.html")]),
+                        ("Bonds and Green Finance", "obligatiuni/index.html"), ("Trading schedule", "program-de-tranzactionare/index.html")]),
             ("Services", [("Trading Platform", "platforma-de-tranzactionare/index.html"), ("Listing Services", "servicii-de-listare/index.html"),
                           ("Clearing and Settlement", "compensare-si-decontare/index.html"), ("Market Data", "date-de-piata/index.html"),
                           ("Operating Model", "model-operational/index.html")]),
-            ("Admission", [("Issuer Admission", "admiterea-emitentilor/index.html"), ("Participant Admission", "admiterea-participantilor/index.html"),
-                         ("Broker Certification", "atestarea-brokerilor/index.html"), ("List of Participants", "lista-societatilor/index.html"), ("Exchange Fees", "tarifele-bursei/index.html")]),
+            ("Admission", [("Issuer Admission", "admiterea-emitentilor/index.html"), ("Intermediary Admission", "admiterea-participantilor/index.html"),
+                         ("Broker Certification", "atestarea-brokerilor/index.html"), ("List of Intermediaries", "lista-societatilor/index.html"), ("Exchange Fees", "tarifele-bursei/index.html")]),
             ("Legal &amp; Compliance", [("Regulations and Legal Acts", "regulamente-si-acte-normative/index.html"),
                                         ("Privacy Policy", "politica-de-confidentialitate/index.html"),
                                         ("Cookie Policy", "politica-cookie/index.html"), ("Download Centre", "centru-de-descarcare/index.html"),
@@ -127,13 +125,12 @@ T = {
                           ("Карьера", "cariere/index.html"), ("Контакты", "contacte/index.html")]),
             ("Рынок", [("Общий обзор", "prezentare-generala/index.html"), ("Котировки в реальном времени", "cotatii-in-timp-real/index.html"),
                        ("Биржевые индексы", "indicii-bursei/index.html"), ("Акции", "actiuni/index.html"),
-                       ("Облигации и зелёное финансирование", "obligatiuni/index.html"), ("Расписание торгов", "program-de-tranzactionare/index.html"),
-                       ("Торговый календарь", "trading-calendar/index.html")]),
+                       ("Облигации и зелёное финансирование", "obligatiuni/index.html"), ("Расписание торгов", "program-de-tranzactionare/index.html")]),
             ("Услуги", [("Торговая платформа", "platforma-de-tranzactionare/index.html"), ("Услуги по листингу", "servicii-de-listare/index.html"),
                         ("Клиринг и расчёты", "compensare-si-decontare/index.html"), ("Рыночные данные", "date-de-piata/index.html"),
                         ("Операционная модель", "model-operational/index.html")]),
-            ("Допуск", [("Допуск эмитентов", "admiterea-emitentilor/index.html"), ("Допуск Участников", "admiterea-participantilor/index.html"),
-                         ("Аттестация брокеров", "atestarea-brokerilor/index.html"), ("Список участников", "lista-societatilor/index.html"), ("Тарифы биржи", "tarifele-bursei/index.html")]),
+            ("Допуск", [("Допуск эмитентов", "admiterea-emitentilor/index.html"), ("Допуск посредников", "admiterea-participantilor/index.html"),
+                         ("Аттестация брокеров", "atestarea-brokerilor/index.html"), ("Список посредников", "lista-societatilor/index.html"), ("Тарифы биржи", "tarifele-bursei/index.html")]),
             ("Право и комплаенс", [("Регламенты и нормативные акты", "regulamente-si-acte-normative/index.html"),
                                    ("Политика конфиденциальности", "politica-de-confidentialitate/index.html"),
                                    ("Политика cookie", "politica-cookie/index.html"), ("Центр загрузок", "centru-de-descarcare/index.html"),
@@ -167,13 +164,12 @@ T = {
                           ("Кар’єра", "cariere/index.html"), ("Контакти", "contacte/index.html")]),
             ("Ринок", [("Загальний огляд", "prezentare-generala/index.html"), ("Котирування в реальному часі", "cotatii-in-timp-real/index.html"),
                        ("Біржові індекси", "indicii-bursei/index.html"), ("Акції", "actiuni/index.html"),
-                       ("Облігації та зелене фінансування", "obligatiuni/index.html"), ("Розклад торгів", "program-de-tranzactionare/index.html"),
-                       ("Календар торгів", "trading-calendar/index.html")]),
+                       ("Облігації та зелене фінансування", "obligatiuni/index.html"), ("Розклад торгів", "program-de-tranzactionare/index.html")]),
             ("Послуги", [("Торговельна платформа", "platforma-de-tranzactionare/index.html"), ("Послуги з лістингу", "servicii-de-listare/index.html"),
                          ("Клірінг і розрахунки", "compensare-si-decontare/index.html"), ("Ринкові дані", "date-de-piata/index.html"),
                          ("Операційна модель", "model-operational/index.html")]),
-            ("Допуск", [("Допуск емітентів", "admiterea-emitentilor/index.html"), ("Допуск Учасників", "admiterea-participantilor/index.html"),
-                         ("Атестація брокерів", "atestarea-brokerilor/index.html"), ("Перелік учасників", "lista-societatilor/index.html"), ("Тарифи біржі", "tarifele-bursei/index.html")]),
+            ("Допуск", [("Допуск емітентів", "admiterea-emitentilor/index.html"), ("Допуск посередників", "admiterea-participantilor/index.html"),
+                         ("Атестація брокерів", "atestarea-brokerilor/index.html"), ("Перелік посередників", "lista-societatilor/index.html"), ("Тарифи біржі", "tarifele-bursei/index.html")]),
             ("Право та комплаєнс", [("Регламенти та нормативні акти", "regulamente-si-acte-normative/index.html"),
                                     ("Політика конфіденційності", "politica-de-confidentialitate/index.html"),
                                     ("Політика щодо cookie", "politica-cookie/index.html"), ("Центр завантажень", "centru-de-descarcare/index.html"),
@@ -212,7 +208,8 @@ ICON_CLOSE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke
 
 
 # meniul mobil: al doilea CTA (admiterea) și, jos, contactul cu programul de lucru
-MENU_APPLY = {"ro": "Deveniți Participant BIMx", "en": "Become a BIMx Participant", "ru": "Станьте Участником BIMx", "uk": "Станьте Учасником BIMx"}
+FOOTER_HIDDEN = {"Piață", "Market", "Рынок", "Ринок"}   # coloane din subsol ascunse temporar (titlul coloanei, în fiecare limbă)
+MENU_APPLY = {"ro": "Deveniți intermediar BIMx", "en": "Become a BIMx Intermediary", "ru": "Станьте посредником BIMx", "uk": "Станьте посередником BIMx"}
 MENU_CONTACT = {"ro": "Contact", "en": "Contact", "ru": "Контакты", "uk": "Контакти"}
 ICON_CLOCK = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" '
               'stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>')
@@ -313,12 +310,13 @@ def footer(text, pg):
     urls = {"invest": "https://invest.gov.md/", "oda": "https://oda.md/ro/", "cnpf": "https://www.cnpf.md/"}
     bottom = re.search(r'<div class="footer_bottom">\s*<p>([\s\S]*?)</p>', old)
 
+    # coloana „Piață” e ascunsă temporar (13.12.2026); revine dacă se scoate din FOOTER_HIDDEN
     # pe mobil fiecare coloană e o secțiune pliabilă (<details>, deschisă implicit pe desktop – replica.js)
     cols = "".join(
         f'<details class="bx-f-col" open><summary><h2>{title}</h2></summary><ul>'
         + "".join(f'<li><a href="{pg.link(href)}"{PDF_ATTR if href.endswith(".pdf") else ""}>{label}</a></li>' for label, href in links)
         + "</ul></details>"
-        for title, links in t["cols"])
+        for title, links in t["cols"] if title not in FOOTER_HIDDEN)
     resources = (f'<nav class="bx-f-resources" aria-label="{t["resources_h"]}"><span>{t["resources_h"]}</span>'
                  + "".join(f'<a href="{pg.link(h)}">{label}</a>' for label, h in t["resources"]) + "</nav>")
     # CNPF și Invest Moldova (logo-urile din temă), apoi aceiași parteneri ca pe pagina Parteneri instituționali

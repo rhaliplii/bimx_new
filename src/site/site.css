@@ -1201,7 +1201,7 @@ header.site-header { top: -36px !important; }                 /* banda se derule
 
 /* ---------- Subsol: 5 coloane, rândul de resurse, acordeon pe mobil ---------- */
 .bx-f-top { grid-template-columns: minmax(0, 1fr) minmax(0, 3.4fr) !important; gap: 48px !important; }
-.bx-f-cols { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 28px !important; }
+.bx-f-cols { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 28px !important; }   /* 5 când revine coloana „Piață” (chrome.FOOTER_HIDDEN) */
 .bx-f-col > summary { list-style: none; cursor: default; pointer-events: none; }
 .bx-f-col > summary::-webkit-details-marker { display: none; }
 .bx-f-col > summary h2 { margin: 0 0 16px; }
@@ -1283,42 +1283,6 @@ header.site-header .header_content .center nav ul.menu-wrapper li.menu-item-has-
   /* arcul e poziționat față de marginea dreaptă a containerului (1280 px), nu a ferestrei: aceeași compoziție pe orice lățime */
   .bx-home-hero::before { right: max(-900px, calc(50% - 1540px)) !important; }
 }
-
-/* ---------- Calendarul lansării din hero: bare de stare (finalizat / urmează / planificat) ---------- */
-.bx-lt { padding: 28px 0 8px; }
-.bx-lt-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
-.bx-lt-head h2 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 700; color: #fff; letter-spacing: -.01em; }
-.bx-lt-head a { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: #fff !important; text-decoration: none; white-space: nowrap; }
-.bx-lt-head a:hover { color: #1DB0F0 !important; }
-.bx-lt-head a svg { transition: transform .15s; }
-.bx-lt-head a:hover svg { transform: translateX(3px); }
-.bx-lt ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.bx-lt-step { display: flex; flex-direction: column; }
-.bx-lt-bar { display: block; height: 4px; border-radius: 4px; margin-bottom: 14px; background: rgba(255, 255, 255, .16); }
-.bx-lt-step.is-done .bx-lt-bar { background: #1DB0F0; }
-.bx-lt-step.is-next .bx-lt-bar { background: #F5B83D; }
-.bx-lt-status { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 12px; line-height: 16px; font-weight: 600; color: rgba(255, 255, 255, .6); }
-.bx-lt-step.is-done .bx-lt-status { color: #7DD3FC; }
-.bx-lt-step.is-next .bx-lt-status { color: #F5B83D; }
-.bx-lt-days:not(:empty):before { content: " · "; white-space: pre; }
-.bx-lt-step time { display: block; margin-bottom: 4px; font-size: 13px; line-height: 18px; color: rgba(255, 255, 255, .72); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
-.bx-lt-title { margin: 0; font-size: 15px; line-height: 22px; font-weight: 600; color: #fff; }
-.bx-lt-step.is-planned .bx-lt-title { color: rgba(255, 255, 255, .85); }
-.bx-lt .bx-tl-cta { display: inline !important; margin-top: 8px; font-size: 13px; line-height: 18px; font-weight: 600; color: #F5B83D !important; text-decoration: none; }
-.bx-lt .bx-tl-cta:hover { color: #FFD27A !important; }
-.bx-lt .bx-tl-cta svg { display: inline-block; vertical-align: -3px; margin-left: 4px; transition: transform .15s; }
-.bx-lt .bx-tl-cta:hover svg { transform: translateX(3px); }
-@media (max-width: 900px) {
-  .bx-lt ol { grid-template-columns: 1fr 1fr; row-gap: 24px; }
-  .bx-lt-head { flex-direction: column; gap: 6px; }
-}
-@media (max-width: 480px) { .bx-lt ol { grid-template-columns: 1fr; } }
-.bx-lt-days:not(:empty):before { content: "· " !important; }
-@media (max-width: 1100px) { .bx-lt { padding-bottom: 32px; } }
-/* „Calendarul lansării”: același stil ca „Cum doriți să participați?” */
-.bx-lt-head h2 { font-size: 13px !important; line-height: 18px !important; font-weight: 700 !important; letter-spacing: .06em !important; text-transform: uppercase; color: #9FB3E6 !important; }
-.bx-lt-head { align-items: center !important; margin-bottom: 18px !important; }
-.bx-lt-head h2 { letter-spacing: -.01em !important; }
 
 /* ---------- Organigrama (sitegen/org.py) ---------- */
 .bx-page:has(.bx-org) { max-width: none; }
@@ -1437,7 +1401,6 @@ header.site-header .header_content .center nav ul.menu-wrapper li.menu-item-has-
   .bx-home-art { max-width: 200px !important; margin: 4px auto -8px !important; }
   .bx-home-hero-grid { gap: 0 !important; }
 }
-@media (max-width: 900px) { .bx-lt-head { align-items: flex-start !important; text-align: left; } }
 
 /* ---------- Cardurile „Cum doriți să participați?”: tot cardul e clicabil (linkul CTA se întinde peste card) ---------- */
 .bx-part { position: relative; cursor: pointer; }
@@ -1464,7 +1427,7 @@ header.site-header .header_content .center nav ul.menu-wrapper li.menu-item-has-
   }
   .bx-home-hero-copy { position: relative; z-index: 1; }
 }
-@media (max-width: 600px) { .bx-home-hero-grid { padding-bottom: 8px !important; } .bx-lt { padding-top: 16px !important; } }
+@media (max-width: 600px) { .bx-home-hero-grid { padding-bottom: 8px !important; }  }
 /* „X”-ul mare, fără fluxuri: înălțime limitată ca hero-ul să nu crească */
 .bx-xmark { max-height: 400px; width: auto !important; max-width: 100% !important; }
 .bx-home-art { display: flex; justify-content: center; }
@@ -1648,7 +1611,7 @@ header.site-header .header_content .center nav ul.menu-wrapper li.menu-item-has-
 .bx-home-news .home_posts .posts .main_post .read-more:focus-visible { color: #1DB0F0 !important; }
 /* lista de știri din dreapta: categoria („Licență”, „Acționari”) în cyan */
 .bx-home-news .home_posts .posts .secondary_posts_list .list-item .post-category { color: #1DB0F0 !important; }
-/* „Vedeți toate” = același format ca „Vizualizați calendarul complet” (.bx-lt-head a): 14px, semibold */
+/* „Vedeți toate”: 14px, semibold */
 .bx-home-news .head_section .right_side a.btn3, .bx-home-news .head_section .right_side a.btn3:hover { font-size: 14px !important; font-weight: 600 !important; gap: 6px !important; }
 .bx-home-news .head_section .right_side a.btn3 svg { width: 16px !important; height: 16px !important; }
 
@@ -1661,11 +1624,11 @@ header.site-header .header_content .center nav ul.menu-wrapper li.menu-item-has-
 .bx-participate .bx-part { border: 1px solid #E3E6EE; box-shadow: none; }
 .bx-participate .bx-part:hover { border-color: #1DB0F0; box-shadow: 0 16px 32px -20px rgba(20, 26, 61, .35); }
 .bx-participate .bx-part.is-featured { border-color: #5AB4EE !important; }
-.bx-home-hero .bx-lt { padding-bottom: 56px !important; }
+
 @media (max-width: 768px) {
   .bx-participate { padding: 40px 0 44px !important; }
   .bx-participate h2 { font-size: 24px !important; line-height: 32px !important; margin-bottom: 18px !important; }
-  .bx-home-hero .bx-lt { padding-bottom: 40px !important; }
+  
 }
 /* articolul principal: titlul rămâne navy la hover (doar chenarul și „Citiți mai mult” devin cyan) */
 .bx-home-news .home_posts .posts .main_post:hover .imag_wrap .data h2 { color: var(--bx-navy) !important; }
@@ -1674,44 +1637,6 @@ header.site-header .header_content .center nav ul.menu-wrapper li.menu-item-has-
 .bx-participate .bx-part { transition: transform .18s, box-shadow .18s, border-color .18s; }
 .bx-home-news .home_posts .posts .main_post:hover { box-shadow: 0 16px 32px -20px rgba(20, 26, 61, .35) !important; }
 
-/* ---------- Calendarul din hero, pe mobil: progres, „Etapa X din N”, marcaje rotunde, etapa următoare în card, listă pliată ---------- */
-.bx-lt-prog, .bx-lt-of, .bx-lt-more { display: none; }
-@media (max-width: 600px) {
-  .bx-home-hero .bx-lt { display: flex; flex-direction: column; }
-  .bx-home-hero .bx-lt-head { display: contents; }
-  .bx-home-hero .bx-lt-head h2 { order: 0; margin: 0 0 12px !important; }
-  .bx-home-hero .bx-lt-prog { order: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
-  .bx-lt-prog span { height: 4px; border-radius: 4px; background: rgba(255, 255, 255, .16); }
-  .bx-lt-prog .is-done { background: #5AB4EE; }
-  .bx-lt-prog .is-next { background: #F5B83D; }
-  .bx-home-hero .bx-lt-of { order: 2; display: block; margin: 0 0 18px; font-size: 14px; line-height: 20px; color: rgba(255, 255, 255, .72); }
-  .bx-home-hero .bx-lt ol { order: 3; display: flex !important; flex-direction: column; gap: 14px !important; }
-  .bx-home-hero .bx-lt:not(.is-all) .bx-lt-step.is-planned, .bx-home-hero .bx-lt:not(.is-all) .bx-lt-step.is-old { display: none; }
-  .bx-home-hero .bx-lt-step { position: relative; display: flex; flex-flow: row wrap; align-items: baseline; padding-left: 36px; }
-  .bx-home-hero .bx-lt-step::before {
-    content: ""; position: absolute; left: 0; top: 0; width: 22px; height: 22px; box-sizing: border-box; border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, .28);
-  }
-  .bx-home-hero .bx-lt-step.is-done::before {
-    border: 0; background: #5AB4EE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231A2266' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 12px no-repeat;
-  }
-  .bx-home-hero .bx-lt-step.is-next { padding: 16px 16px 14px 52px; border: 1px solid #F5B83D; border-radius: 14px; background: rgba(255, 255, 255, .05); }
-  .bx-home-hero .bx-lt-step.is-next::before { left: 16px; top: 16px; border: 2px solid #F5B83D; background: radial-gradient(circle, #F5B83D 0 4px, transparent 4.5px); }
-  .bx-home-hero .bx-lt-bar, .bx-home-hero .bx-lt-status svg { display: none !important; }
-  .bx-home-hero .bx-lt-status { margin: 0 !important; font-size: 14px !important; line-height: 22px !important; }
-  .bx-home-hero .bx-lt-step time { margin: 0 !important; font-size: 14px !important; line-height: 22px !important; font-weight: 600; }
-  .bx-home-hero .bx-lt-step time::before { content: "\00a0· "; }
-  .bx-home-hero .bx-lt-step.is-done time { color: #7DD3FC !important; }
-  .bx-home-hero .bx-lt-step.is-next time { color: #F5B83D !important; }
-  .bx-home-hero .bx-lt-title { flex: 0 0 100%; margin-top: 2px !important; font-size: 17px !important; line-height: 24px !important; }
-  .bx-home-hero .bx-lt .bx-tl-cta { flex: 0 0 100%; margin-top: 10px !important; font-size: 14px !important; }
-  .bx-home-hero .bx-lt-more {
-    order: 4; display: block; width: 100%; height: 48px; margin-top: 18px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 10px;
-    background: transparent; font: inherit; font-size: 15px; font-weight: 600; color: #fff; cursor: pointer;
-  }
-  .bx-home-hero .bx-lt-more:hover { border-color: #fff; }
-  .bx-home-hero .bx-lt-head a { order: 5; margin-top: 20px; font-size: 15px !important; font-weight: 700 !important; }
-}
 /* logo-ul din antet (SVG, cadru 2048 × 587) păstrează proporțiile pe orice lățime – tema îi forța 100px lățime pe mobil */
 header.site-header .header_content .left_side img.custom-logo { width: auto !important; height: 36px !important; max-width: none !important; aspect-ratio: 2048 / 587; object-fit: contain; }
 @media (max-width: 600px) { header.site-header .header_content .left_side img.custom-logo { height: 32px !important; } }
@@ -1814,10 +1739,6 @@ html[lang^="uk"] footer.site-footer.bx-footer .bx-f-bottom p { font-weight: 500 
 /* ultimul cuvânt + săgeata din „Structura acționariatului →” păstrează stilul linkului (nu al etichetelor gri) */
 .bx-trust-row .bx-trust-link .bx-nowrap { color: inherit !important; font: inherit !important; }
 /* mobil: etapele din afara cardului „Urmează” – cercul și textul pe aceeași verticală ca în card (chenar 1px + 16px / 52px) */
-@media (max-width: 600px) {
-  .bx-home-hero .bx-lt-step:not(.is-next) { padding-left: 53px; padding-right: 17px; }
-  .bx-home-hero .bx-lt-step:not(.is-next)::before { left: 17px; }
-}
 
 /* ---------- Banda de sus: pe ecranele înguste, mesajul curge continuu spre stânga (bandă de știri); „Pre-lansare” rămâne fix ---------- */
 .bx-status-left .bx-strip { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; }
@@ -1908,17 +1829,9 @@ header.site-header .header_content .center nav ul.menu-wrapper li.bx-menu-contac
   }
 }
 
-/* ---------- Hero: două butoane – principal „Aplicați pentru admitere →” (albastru plin), secundar „Prezentare generală” (contur alb) ---------- */
+/* ---------- Hero: un singur buton, „Prezentare generală”, cu stilul de buton principal ---------- */
 .bx-home-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-.bx-home-cta.bx-home-cta-2 {
-  background: transparent !important; color: #fff !important; border: 1.5px solid rgba(255, 255, 255, .55); box-sizing: border-box;
-}
-.bx-home-cta.bx-home-cta-2:hover, .bx-home-cta.bx-home-cta-2:focus-visible { background: rgba(255, 255, 255, .1) !important; border-color: #fff; }
-/* mobil: rămâne doar „Prezentare generală”, ca până acum (admiterea e în calendar și în meniu) */
-@media (max-width: 600px) {
-  .bx-home-actions .bx-home-apply { display: none !important; }
-  .bx-home-cta.bx-home-cta-2 { width: 100%; justify-content: center; background: #1DB0F0 !important; border-color: #1DB0F0; }
-}
+
 /* meniul mobil (și pe tabletă): butoanele nu moștenesc marginea linkurilor din meniul desktop */
 @media (max-width: 1199px) {
   header.site-header .header_content .center nav ul.menu-wrapper > li.hide_desktop > a,
@@ -1952,8 +1865,7 @@ header.site-header .header_content .center nav ul.menu-wrapper li.bx-menu-contac
                        padding-top: 40px !important; padding-bottom: 24px !important; }
   .bx-home-art { width: 200px !important; max-width: 200px !important; margin: 24px 0 0 !important; }
   .bx-home-art-img img { max-width: 200px !important; max-height: 210px !important; }
-  /* „Vizualizați calendarul complet →” în dreapta titlului calendarului, ca pe desktop */
-  .bx-home-hero .bx-lt-head { flex-direction: row !important; align-items: center !important; justify-content: space-between !important; }
+  
 }
 /* logo-ul din subsol: varianta deschisă (bimx-logo-light.svg), la aceeași înălțime ca logo-ul din antet */
 footer.site-footer.bx-footer .bx-f-logo img { display: block; height: 36px !important; width: auto !important; margin: 0 !important; }
@@ -2149,7 +2061,7 @@ footer.site-footer.bx-footer .bx-f-risk { padding-top: 8px; }
   }
   header.site-header .header_content .center nav ul.menu-wrapper > li.bx-dd > ul.sub-menu:before { display: none !important; }
   header.site-header .header_content .center nav ul.menu-wrapper > li.bx-dd-cols > ul.sub-menu { grid-template-columns: repeat(var(--bx-cols, 3), minmax(200px, max-content)); }
-  header.site-header .header_content .center nav ul.menu-wrapper > li.bx-dd-piata > ul.sub-menu { --bx-cols: 3; }
+  header.site-header .header_content .center nav ul.menu-wrapper > li.bx-dd-piata > ul.sub-menu { --bx-cols: 2; }   /* 3 când revine grupul „Instrumente listate” */
   header.site-header .header_content .center nav ul.menu-wrapper > li.bx-dd-despre > ul.sub-menu { --bx-cols: 2; }
   header.site-header .header_content .center nav ul.menu-wrapper > li.bx-dd-admitere > ul.sub-menu { --bx-cols: 3; }
   /* Admitere: două acțiuni în bara de jos, fiecare sub coloana publicului ei (companii | intermediari) */
@@ -3467,6 +3379,9 @@ a.bxd-news-i:focus-visible { border-color: #1DB0F0; }
 .em-col { padding: 24px 28px 28px; }
 .em-col + .em-col { border-left: 1px solid var(--a-line); }
 .em-col h4 { margin-bottom: 8px; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #6B7099; }
+/* MTF, acțiuni: documentele pe două etape – subtitlul fiecărei etape */
+.em-col h5.em-stage { margin: 18px 0 2px; padding-top: 16px; border-top: 1px solid var(--a-line); font-size: 16px; line-height: 1.45; font-weight: 600; color: var(--a-navy); }
+.em-col .em-txt + h5.em-stage { margin-top: 4px; }
 .em-txt { padding: 10px 0; font-size: 16px; line-height: 1.6; color: var(--a-navy); }
 .em-docs li { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: 1px solid var(--a-line); font-size: 16px; line-height: 1.5; color: var(--a-navy); }
 .em-docs li:first-child { border-top: 0; }
@@ -3571,3 +3486,36 @@ a.bxd-news-i:focus-visible { border-color: #1DB0F0; }
 /* sub hero, pe primii 8 px ai paginii: aceeași culoare ca hero-ul. Dacă stratul animat al hero-ului e desenat cu un pixel mai jos,
    dedesubt se vede tot bleumarin, nu fundalul alb al paginii. */
 .bxd:has(> .bxd-hero:first-child) { background-image: linear-gradient(#141A4F, #141A4F); background-repeat: no-repeat; background-size: 100% 8px; background-position: 0 0; }
+
+/* Lista intermediarilor admiși: cele două blocuri unul sub altul; intermediarii într-o listă derulantă (un rând per intermediar) */
+.main_indicators_wrap .main_indicators .items.bx-int-items { flex-direction: column; gap: 24px; }
+.main_indicators_wrap .main_indicators .items.bx-int-items .item { width: 100%; margin-bottom: 0; }
+.bx-int-list h4 { margin-bottom: 8px !important; }
+.bx-int { border-top: 1px solid #E5E7EB; }
+.bx-int:last-child { border-bottom: 1px solid #E5E7EB; }
+.bx-int summary { display: flex; align-items: center; gap: 16px; padding: 18px 4px; cursor: pointer; list-style: none; }
+.bx-int summary::-webkit-details-marker { display: none; }
+.bx-int-name { flex: 1 1 auto; font-weight: 600; font-size: 17px; line-height: 1.4; color: #1A2266; }
+.bx-int-mkt { flex: 0 0 auto; padding: 3px 10px; border-radius: 999px; background: #EAF6FD; color: #0E5E8C; font-size: 13px; font-weight: 500; line-height: 20px; white-space: nowrap; }
+.bx-int-chev { flex: 0 0 20px; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A2266' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / 20px no-repeat; transition: transform .2s ease; }
+.bx-int[open] .bx-int-chev { transform: rotate(180deg); }
+.bx-int summary:hover .bx-int-name { color: #1DB0F0; }
+.bx-int summary:focus-visible { outline: 2px solid #1DB0F0; outline-offset: 2px; border-radius: 6px; }
+.bx-int-body { margin: 0 4px 20px; }
+.bx-int-row { display: grid; grid-template-columns: 240px 1fr; gap: 16px; padding: 10px 0; border-top: 1px solid #F1F2F6; }
+.bx-int-row:first-child { border-top: 0; }
+.bx-int-row dt { font-size: 14px; line-height: 22px; color: #6A7181; }
+.bx-int-row dd { margin: 0; font-size: 15px; line-height: 22px; color: #1A2266; }
+.bx-int-row dd a { color: #1DB0F0; text-decoration: none; }
+.bx-int-row dd a:hover { text-decoration: underline; }
+.main_indicators_wrap .main_indicators .items .item ul.bx-int-svc li { margin-bottom: 4px; font-size: 15px; line-height: 22px; color: #1A2266; }
+@media (max-width: 768px) {
+  .bx-int summary { flex-wrap: wrap; gap: 6px 12px; }
+  .bx-int-name { flex-basis: calc(100% - 36px); }
+  .bx-int-chev { order: 2; }
+  .bx-int-mkt { order: 3; }
+  .bx-int-row { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* Lista intermediarilor admiși: linkul spre „Admiterea intermediarilor” rămâne în frază (tema face linkurile din bandă blocuri centrate) */
+.new_call_to_action p a { display: inline; font-size: inherit; line-height: inherit; font-weight: 600; color: #1EB1F1; }

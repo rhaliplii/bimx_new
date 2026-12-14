@@ -111,7 +111,7 @@ def build_search():
     pages = {lang: [] for lang in SITE_LANGS}
     for f in sorted(DIST.rglob("*.html")):
         rel = f.relative_to(DIST)
-        if rel.parts[0] in ("assets", "wp-content", "wp-includes"):
+        if rel.parts[0] in ("assets", "wp-content", "wp-includes") or "trading-calendar" in rel.parts:   # calendarul: ascuns
             continue
         entry = _page(f)
         if entry:

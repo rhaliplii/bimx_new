@@ -22,7 +22,8 @@ from .config import DIST, LANG_PREFIX, LOCALES, SITE_LANGS, SITE_URL, TEST_COPY,
 from .fixes import FACEBOOK, LINKEDIN
 
 SKIP = ("assets", "wp-content", "wp-includes")
-NOINDEX_KEYS = {"autentificare"}          # formularul de autentificare nu funcționează pe site-ul static
+NOINDEX_KEYS = {"autentificare",          # formularul de autentificare nu funcționează pe site-ul static
+                "trading-calendar"}       # Calendarul de tranzacționare: ascuns din 13.12.2026 (fără linkuri, în afara sitemap-ului)
 REFRESH = re.compile(r'<meta http-equiv="refresh" content="0; url=([^"]*)">')
 ROBOTS = re.compile(r'\s*<meta name=["\']robots["\'][^>]*>')
 HEAD_LINKS = re.compile(r'\s*<link\b[^>]*\brel=["\'](?:canonical|alternate|shortlink)["\'][^>]*>')

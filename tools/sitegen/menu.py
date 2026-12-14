@@ -50,10 +50,10 @@ L = {   # eticheta: (RO, EN, RU, UK)
     "servicii": ("Servicii de listare", "Listing Services", "Услуги листинга", "Послуги з лістингу"),
     "tarife": ("Tarifele Bursei", "Exchange Fees", "Тарифы биржи", "Тарифи біржі"),
     "admitere_e": ("Admiterea emitenților", "Issuer Admission", "Допуск эмитентов", "Допуск емітентів"),
-    "admitere_p": ("Admiterea participanților", "Participant Admission", "Допуск Участников", "Допуск Учасників"),
+    "admitere_p": ("Admiterea intermediarilor", "Intermediary Admission", "Допуск посредников", "Допуск посередників"),
     "atestare": ("Atestarea brokerilor", "Broker Certification", "Аттестация брокеров", "Атестація брокерів"),   # RO: „agenților de bursă” (fixes)
     "lista_e": ("Lista emitenților", "List of Issuers", "Список эмитентов", "Перелік емітентів"),
-    "lista": ("Lista participanților", "List of Participants", "Список участников", "Перелік учасників"),
+    "lista": ("Lista intermediarilor", "List of Intermediaries", "Список посредников", "Перелік посередників"),
     "resurse": ("Resurse educaționale", "Learning Resources", "Образовательные ресурсы", "Освітні ресурси"),
     "glosar": ("Glosar", "Glossary", "Глоссарий", "Глосарій"),
     "formare": ("Cursuri și instruire", "Courses and training", "Курсы и обучение", "Курси та навчання"),
@@ -85,7 +85,7 @@ L = {   # eticheta: (RO, EN, RU, UK)
                   "Для компаній і муніципалітетів"),
     "c_listare": ("Aplicați pentru listare", "Apply for listing", "Подать заявку на листинг", "Подати заявку на лістинг"),
     "f_membri": ("Pentru societăți de investiții", "For investment firms", "Для инвестиционных компаний", "Для інвестиційних компаній"),
-    "c_membri": ("Deveniți Participant BIMx", "Become a BIMx Participant", "Станьте Участником BIMx", "Станьте Учасником BIMx"),
+    "c_membri": ("Deveniți intermediar BIMx", "Become a BIMx Intermediary", "Станьте посредником BIMx", "Станьте посередником BIMx"),
     "f_academy": ("Educație financiară pentru investitori", "Financial education for investors", "Финансовое образование для инвесторов",
                   "Фінансова освіта для інвесторів"),
     "f_noutati": ("Contact presă: office@bimx.md", "Press contact: office@bimx.md", "Контакт для прессы: office@bimx.md",
@@ -117,9 +117,12 @@ MENUS = [
     ("piata", "408", "cols", [
         ("g_real", [_l("cotatii", "cotatii-in-timp-real"), _l("indici", "indicii-bursei")], (1, 1)),
         ("g_analiza", [_l("rapoarte", "rapoarte"), _l("datepiata", "date-de-piata")], (1, 2)),
-        ("g_instr", [_l("actiuni", "actiuni"), _l("oblig", "obligatiuni"), _l("fise", "fise-detaliate")], (2, 1)),
-        ("g_tranz", [_l("program", "program-de-tranzactionare"), _l("calendar", "trading-calendar"), _l("platforma", "platforma-de-tranzactionare"),
-                     _l("compensare", "compensare-si-decontare"), _l("model", "model-operational")], (3, 1)),
+        # ascuns temporar (13.12.2026): instrumentele admise se văd pe „Lista emitenților admiși” din meniul Admitere.
+        # Pentru a-l repune: se scoate „#” de pe rândul de mai jos, „Tranzacționare” revine la (3, 1), iar --bx-cols la 3 (site.css, .bx-dd-piata).
+        # ("g_instr", [_l("actiuni", "actiuni"), _l("oblig", "obligatiuni"), _l("fise", "fise-detaliate")], (2, 1)),
+        # „Calendarul de tranzacționare” (_l("calendar", "trading-calendar")) scos din grup; pagina rămâne, ascunsă
+        ("g_tranz", [_l("program", "program-de-tranzactionare"), _l("platforma", "platforma-de-tranzactionare"),
+                     _l("compensare", "compensare-si-decontare"), _l("model", "model-operational")], (2, 1)),
     ], "f_piata", ("prezentare", "prezentare-generala")),
     # Admitere: companiile (listare) și intermediarii (membri) într-un singur meniu; tarifele și regulile, comune, în a treia coloană;
     # bara de jos are câte o acțiune pentru fiecare public, sub coloana lui

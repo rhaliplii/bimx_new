@@ -187,7 +187,7 @@ T = {
                       "допущенные участники и инструменты, допущенные или приостановленные. Первые уведомления появятся с допуском первых участников.",
                       "Тут публікуватимуться ринкові повідомлення: зміни правил, комісії, торговельний календар і неторговельні дні, "
                       "допущені учасники та інструменти, допущені або призупинені. Перші повідомлення з’являться з допуском перших учасників."),
-    "calendar": ("Calendarul de tranzacționare", "Trading calendar", "Календарь торгов", "Календар торгів"),
+    "program": ("Program de tranzacționare", "Trading schedule", "Расписание торгов", "Розклад торгів"),
     "empty_bimx": ("Vedeți anunțurile BIMx", "See BIMx announcements", "Смотреть объявления BIMx", "Переглянути оголошення BIMx"),
     "empty_listing": ("Procesul de listare", "Listing process", "Процесс листинга", "Процес лістингу"),
     "press_h": ("Contact pentru presă", "Press contact", "Контакты для прессы", "Контакти для преси"),
@@ -305,7 +305,7 @@ def empty_html(pg, tab):
     i = IDX[pg.lang]
     if tab == "avize":
         icon, head, body, hint, second = (ICON_CHART, T["avize_empty_h"][i], T["avize_empty_p"][i], "",
-                                          (T["calendar"][i], "trading-calendar/index.html"))
+                                          (T["program"][i], "program-de-tranzactionare/index.html"))
     else:
         icon, head, body, hint, second = (ICON_BUILDING, T["empty_h"][i], T["empty_p"][i], T["empty_hint"][i],
                                           (T["empty_listing"][i], "admiterea-emitentilor/index.html"))

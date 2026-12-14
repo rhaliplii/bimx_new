@@ -5,31 +5,12 @@ compoziția: hero-ul prezintă BIMx (titlul și descrierea din pagina „Identit
 mic cu dată, vizualul e semnul „x” din logo ca nod al fluxurilor pieței, iar la bază stă calendarul scurt (aceleași date
 ca pe pagina calendarului, din comunicările oficiale BIMx).
 """
-import datetime
 import re
 
 from .config import pick
 
 IDX = {"ro": 0, "en": 1, "ru": 2, "uk": 3}
 
-TODAY = datetime.date.today()
-
-# Aceleași etape ca pe pagina „Calendarul de tranzacționare” (fixes.CALENDAR), în formă scurtă.
-MILESTONES = [
-    (datetime.date(2026, 8, 21), ("21 august 2026", "Licența de operator de piață obținută de la CNPF"), ("21 August 2026", "Market operator licence obtained from the CNPF"),
-                                 ("21 августа 2026", "Лицензия оператора рынка получена от НКФР"),
-                                 ("21 серпня 2026", "Ліцензію оператора ринку отримано від НКФР")),
-    (datetime.date(2026, 9, 28), ("28 septembrie 2026", "Începe admiterea brokerilor și a emitenților"),
-                                 ("28 September 2026", "Admission of brokers and issuers opens"),
-                                 ("28 сентября 2026", "Начинается допуск брокеров и эмитентов"),
-                                 ("28 вересня 2026", "Розпочинається допуск брокерів і емітентів")),
-    (datetime.date(2026, 10, 1), ("Octombrie 2026", "Platforma ARENA, sistemul de tranzacționare BIMx, intră în producție"), ("October 2026", "ARENA, the BIMx trading system, goes live"),
-                                ("Октябрь 2026", "Платформа ARENA, торговая система BIMx, вводится в эксплуатацию"),
-                                ("Жовтень 2026", "Платформа ARENA, торговельна система BIMx, починає роботу")),
-    (None, ("Până la sfârșitul anului 2026", "Prima listare și prima ședință de tranzacționare"), ("By the end of 2026", "First listing and first trading session"),
-           ("До конца 2026 года", "Первый листинг и первая торговая сессия"),
-           ("До кінця 2026 року", "Перший лістинг і перша торгова сесія")),
-]
 ICON_MAIL = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
              'stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6.5 9 6.5 9-6.5"/></svg>')
 ICON_CLOCK = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
@@ -42,105 +23,75 @@ HOURS = {"ro": ("Program:", "Lun – Vin: 09:00 – 18:00", "Weekend și sărbă
 ICON_PHONE = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
               'stroke-linejoin="round" aria-hidden="true"><path d="M21.5 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.6 4.2 2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L7.5 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg>')
 HERO_W, HERO_H = 1056, 1100      # dimensiunile imaginii hero-x.webp (BIMx-hero-X-sharp-3816x3936.png)
-TL_LABELS = {
-    "ro": {"title": "Calendarul lansării", "full": "Vizualizați calendarul complet", "done": "Finalizat", "next": "Urmează", "open": "Deschis",
-           "planned": "Planificat", "day": "în 1 zi", "days": "în {n} zile", "today": "astăzi"},
-    "en": {"title": "Launch calendar", "full": "View the full calendar", "done": "Completed", "next": "Next", "open": "Open",
-           "planned": "Planned", "day": "in 1 day", "days": "in {n} days", "today": "today"},
-    "ru": {"title": "Календарь запуска", "full": "Смотреть полный календарь", "done": "Завершено", "next": "Следующий этап", "open": "Открыт",
-           "planned": "Запланировано", "day": "через {n} день", "days": "через {n} дней", "few": "через {n} дня",
-           "today": "сегодня"},
-    "uk": {"title": "Календар запуску", "full": "Переглянути повний календар", "done": "Завершено", "next": "Наступний етап", "open": "Відкрито",
-           "planned": "Заплановано", "day": "через {n} день", "days": "через {n} днів", "few": "через {n} дні",
-           "today": "сьогодні"},
-}
-# numai pe mobil: bara de progres, „Etapa X din N” și lista pliată (ultima etapă finalizată + următoarea)
-M_LABELS = {
-    "ro": {"step": "Etapa {i} din {n} spre prima tranzacție", "all": "Afișați toate etapele ({n})", "less": "Afișați mai puține etape"},
-    "en": {"step": "Step {i} of {n} towards the first trade", "all": "View all steps ({n})", "less": "Show fewer steps"},
-    "ru": {"step": "Этап {i} из {n} на пути к первой сделке", "all": "Смотреть все этапы ({n})", "less": "Показать меньше этапов"},
-    "uk": {"step": "Етап {i} з {n} на шляху до першої угоди", "all": "Переглянути всі етапи ({n})", "less": "Показати менше етапів"},
-}
-LABELS = {"ro": {"calendar": "Calendar", "full": "Vizualizați calendarul"},
-          "en": {"calendar": "Calendar", "full": "View calendar"},
-          "ru": {"calendar": "Календарь", "full": "Смотреть календарь"},
-          "uk": {"calendar": "Календар", "full": "Переглянути календар"}}
 ARROW = ('<svg width="16" height="16" viewBox="0 0 17 17" fill="none" aria-hidden="true"><path d="M3.5 8.4h9.8M8.4 3.5l4.9 4.9-4.9 4.9" '
          'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-
-
-def milestone_state(date):
-    if date is None:
-        return "planned"
-    return "done" if date <= TODAY else "upcoming"
 
 
 # ---------------------------------------------------------------- vizualul: semnul „x” BIMx ca nod al pieței
 
 INTRO = {  # eticheta din subsolul original; titlul și descrierea formulate de BIMx (25.09.2026)
-    "ro": ("Bursa Internațională a Moldovei (BIMx)", "Intrăm în etapa de lansare",
+    "ro": ("Bursa Internațională a Moldovei (BIMx)", "BIMx este deschisă pentru tranzacții",
            "O piață reglementată care oferă capital pentru companii și oportunități pentru investitori.",
            ("Prezentare generală", "prezentare-generala/index.html")),
-    "uk": ("Міжнародна фондова біржа Молдови (BIMx)", "Ми вступаємо в етап запуску",
+    "uk": ("Міжнародна фондова біржа Молдови (BIMx)", "BIMx відкрита для торгів",
            "Регульований ринок, що відкриває компаніям доступ до капіталу, а інвесторам — нові можливості.",
            ("Загальний огляд", "prezentare-generala/index.html")),
-    "ru": ("Международная фондовая биржа Молдовы (BIMx)", "Мы вступаем в этап запуска",
+    "ru": ("Международная фондовая биржа Молдовы (BIMx)", "BIMx открыта для торгов",
            "Регулируемый рынок, который открывает компаниям доступ к капиталу, а инвесторам — новые возможности.",
            ("Общий обзор", "prezentare-generala/index.html")),
-    "en": ("Moldova International Stock Exchange (BIMx)", "Entering the launch phase",
+    "en": ("Moldova International Stock Exchange (BIMx)", "BIMx is open for trading",
            "A regulated market that provides capital for companies and opportunities for investors.",
            ("Overview", "prezentare-generala/index.html")),
 }
-NEXT_CTA = {"ro": ("Pregătiți dosarul de admitere", "atestarea-brokerilor/index.html"),
-            "en": ("Prepare your admission file", "atestarea-brokerilor/index.html"),
-            "ru": ("Подготовьте документы для допуска", "atestarea-brokerilor/index.html"),
-            "uk": ("Підготуйте документи для допуску", "atestarea-brokerilor/index.html")}
 # „Cum doriți să participați?” – înlocuiește blocul „Pentru cine este BIMx?” (text stabilit de BIMx, 25.09.2026)
 PATHS = {
     "ro": ("Cum puteți să participați?", [
         ("Emitenți", "Listați compania", "Criterii de admitere, costuri și calendarul primei listări.",
          "Verificați etapele", "admiterea-emitentilor/index.html", None),
-        ("Brokeri și intermediari", "Deveniți membru BIMx", "Documente necesare, conectare tehnică la ARENA și termene.",
-         "Aplicați pentru admitere", "atestarea-brokerilor/index.html", "Se deschide 28.09"),
-        ("Investitori", "Investiți la BIMx", "Cum puteți cumpăra acțiuni și obligațiuni prin brokeri licențiați.",
+        ("Intermediari și agenții acestora", "Deveniți intermediar BIMx", "Documente necesare, conectare tehnică la ARENA și termene.",
+         "Aplicați pentru admitere", "admiterea-participantilor/index.html", None),
+        ("Investitori", "Investiți la BIMx", "Cum puteți cumpăra acțiuni și obligațiuni prin {intermediarii admiși la BIMx}.",
          "Ghidul investitorului", "academy/publicatii/ghidul-investitorului-incepator.html", None)]),
     "uk": ("Як ви можете взяти участь?", [
         ("Емітенти", "Розмістіть акції компанії", "Критерії допуску, тарифи та календар першого лістингу.",
          "Ознайомитися з етапами", "admiterea-emitentilor/index.html", None),
-        ("Брокери та посередники", "Станьте учасником BIMx", "Необхідні документи, технічне підключення до ARENA та строки.",
-         "Подати заявку на допуск", "atestarea-brokerilor/index.html", "Відкриття 28.09"),
-        ("Інвестори", "Інвестуйте на BIMx", "Як купити акції та облігації через ліцензованих брокерів.",
+        ("Посередники та їхні агенти", "Станьте посередником BIMx", "Необхідні документи, технічне підключення до ARENA та строки.",
+         "Подати заявку на допуск", "admiterea-participantilor/index.html", None),
+        ("Інвестори", "Інвестуйте на BIMx", "Як купити акції та облігації через {посередників, допущених на BIMx}.",
          "Посібник інвестора", "academy/publicatii/ghidul-investitorului-incepator.html", None)]),
     "ru": ("Как вы можете принять участие?", [
         ("Эмитенты", "Разместите акции компании", "Критерии допуска, тарифы и календарь первого листинга.",
          "Ознакомиться с этапами", "admiterea-emitentilor/index.html", None),
-        ("Брокеры и посредники", "Станьте участником BIMx", "Необходимые документы, техническое подключение к ARENA и сроки.",
-         "Подать заявку на допуск", "atestarea-brokerilor/index.html", "Открытие 28.09"),
-        ("Инвесторы", "Инвестируйте на BIMx", "Как купить акции и облигации через лицензированных брокеров.",
+        ("Посредники и их агенты", "Станьте посредником BIMx", "Необходимые документы, техническое подключение к ARENA и сроки.",
+         "Подать заявку на допуск", "admiterea-participantilor/index.html", None),
+        ("Инвесторы", "Инвестируйте на BIMx", "Как купить акции и облигации через {посредников, допущенных на BIMx}.",
          "Руководство инвестора", "academy/publicatii/ghidul-investitorului-incepator.html", None)]),
     "en": ("How can you take part?", [
         ("Issuers", "List your company", "Admission criteria, costs and the timeline for the first listing.",
          "Review the steps", "admiterea-emitentilor/index.html", None),
-        ("Brokers and intermediaries", "Become a BIMx member", "Required documents, technical connection to ARENA and deadlines.",
-         "Apply for admission", "atestarea-brokerilor/index.html", "Opens 28.09"),
-        ("Investors", "Invest on BIMx", "How you can buy shares and bonds through licensed brokers.",
+        ("Intermediaries and their agents", "Become a BIMx intermediary", "Required documents, technical connection to ARENA and deadlines.",
+         "Apply for admission", "admiterea-participantilor/index.html", None),
+        ("Investors", "Invest on BIMx", "How you can buy shares and bonds through {intermediaries admitted to BIMx}.",
          "Investor guide", "academy/publicatii/ghidul-investitorului-incepator.html", None)]),
 }
 
 
-# hero: butonul principal (admiterea); „Prezentare generală” devine butonul secundar
-APPLY = {"ro": "Aplicați pentru admitere", "en": "Apply for admission", "ru": "Подать заявку на допуск", "uk": "Подати заявку на допуск"}
 OPEN_LABEL = {"ro": "Deschis", "en": "Open", "ru": "Открыт", "uk": "Відкрито"}
+
+
+def part_desc(desc, pg):
+    """{text} din descrierea unui card devine link spre Lista intermediarilor admiși."""
+    return re.sub(r"\{([^}]*)\}", lambda m: f'<a href="{pg.link("lista-societatilor/index.html")}">{m.group(1)}</a>', desc)
 
 
 def paths_section(pg):
     title, cards = PATHS[pg.lang]
     out = []
-    for who, h, desc, cta, href, badge in cards:
+    for i, (who, h, desc, cta, href, badge) in enumerate(cards):
         badge_html = (f'<span class="bx-part-badge" data-date="2026-09-28" data-after="{OPEN_LABEL[pg.lang]}">{badge}</span>'
                       if badge else "")
-        out.append(f'<article class="bx-part{" is-featured" if badge else ""}"><p class="bx-part-who">{who}{badge_html}</p>'
-                   f'<h3>{h}</h3><p class="bx-part-desc">{desc}</p>'
+        out.append(f'<article class="bx-part{" is-featured" if i == 1 else ""}"><p class="bx-part-who">{who}{badge_html}</p>'
+                   f'<h3>{h}</h3><p class="bx-part-desc">{part_desc(desc, pg)}</p>'
                    f'<a class="bx-part-cta" href="{pg.link(href)}">{cta}{ARROW}</a></article>')
     return (f'<section class="bx-participate" aria-labelledby="bx-part-h"><div class="container">'
             f'<h2 id="bx-part-h">{title}</h2><div class="bx-part-grid">{"".join(out)}</div></div></section>')
@@ -467,7 +418,6 @@ def nowrap_last(label):
 
 
 def restructure_home(text, pg):
-    lab = LABELS[pg.lang]
     m = re.search(r'<div class="container_fluid">\s*<div class="main_section"[^>]*>([\s\S]*?)</div>\s*</div>\s*</div>\s*</div>', text)
     if not m:
         return text
@@ -481,40 +431,7 @@ def restructure_home(text, pg):
     lines = [x.strip() for x in re.split(r"<br\s*/?>", p.group(1)) if x.strip()]
     lead, detail = lines[0], (lines[1] if len(lines) > 1 else "")
 
-    # stările sunt fixe (stabilite de BIMx): etapele 1 și 3 (ARENA în producție) finalizate, etapa 2 (admiterea) deschisă, în galben,
-    # etapa 4 planificată. Etapa 2 nu are numărătoare inversă; eticheta ei e „Urmează” până la 28.09 și „Deschis” de la 28.09 (replica.js).
-    states = ["done", "upcoming", "done", "planned"]
-    next_i = 1
-    cta_label, cta_path = NEXT_CTA[pg.lang]
-    head, _, last = cta_label.rpartition(" ")     # săgeata rămâne lipită de ultimul cuvânt
-    L = TL_LABELS[pg.lang]
-    steps = []
-    check = ('<svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" '
-             'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-    for i, (row, st) in enumerate(zip(MILESTONES, states)):
-        date, (d, title) = row[0], row[1 + IDX[pg.lang]]
-        kind = "done" if st == "done" else ("next" if i == next_i else "planned")
-        if kind == "done":
-            status = f'{check}{L["done"]}'
-        elif kind == "next":
-            iso = date.isoformat() if date else ""
-            status = L["open"] if date and date <= TODAY else L["next"]
-        else:
-            status = L["planned"]
-        cta_html = (f'<a class="bx-tl-cta" href="{pg.link(cta_path)}">{head} <span class="bx-nowrap">{last}{ARROW}</span></a>'
-                    if kind == "next" else "")
-        steps.append(f'<li class="bx-lt-step is-{kind}" data-date="{date.isoformat() if date else ""}"><span class="bx-lt-bar" aria-hidden="true"></span>'
-                     f'<p class="bx-lt-status">{status}</p><time>{d}</time><p class="bx-lt-title">{title}</p>{cta_html}</li>')
     eyebrow, title, desc, (cta, cta_href) = INTRO[pg.lang]
-    M = M_LABELS[pg.lang]
-    n_steps = len(MILESTONES)
-    cur = next_i + 1 if next_i is not None else n_steps
-    kinds = ["done" if st == "done" else ("next" if i == next_i else "planned") for i, st in enumerate(states)]
-    m_prog = ('<div class="bx-lt-prog" aria-hidden="true">' + "".join(f'<span class="is-{k}"></span>' for k in kinds) + "</div>"
-              f'<p class="bx-lt-of" data-tpl="{M["step"]}">{M["step"].format(i=cur, n=n_steps)}</p>')
-    m_all = M["all"].format(n=n_steps)
-    m_more = (f'<button class="bx-lt-more" type="button" aria-expanded="false" data-all="{m_all}" data-less="{M["less"]}">'
-              f'{m_all}</button>')
     trust = "".join(
         f'<li><strong>{name}</strong>'
         + (f'<a class="bx-trust-link" href="{h if h.startswith("http") else pg.link(h)}"'
@@ -528,20 +445,10 @@ def restructure_home(text, pg):
       <p class="bx-home-eyebrow">{eyebrow}</p>
       <h1 id="bx-home-title">{title}</h1>
       <p class="bx-home-lead">{desc}</p>
-      <div class="bx-home-actions"><a class="bx-home-cta bx-home-apply" href="{pg.link("atestarea-brokerilor/index.html")}">{APPLY[pg.lang]}{ARROW}</a><a class="bx-home-cta bx-home-cta-2" href="{pg.link(cta_href)}">{cta}</a></div>
+      <div class="bx-home-actions"><a class="bx-home-cta" href="{pg.link(cta_href)}">{cta}{ARROW}</a></div>
     </div>
     <div class="bx-home-art bx-home-art-img">
       <span class="bx-tilt"><span class="bx-sheen" aria-hidden="true"></span><img src="{pg.asset("assets/img/hero-x.webp")}" alt="" width="{HERO_W}" height="{HERO_H}" fetchpriority="high" decoding="async"></span>
-    </div>
-  </div>
-  <div class="container">
-    <div class="bx-lt" role="region" aria-labelledby="bx-lt-h" data-done="{L["done"]}" data-next="{L["next"]}" data-open="{L["open"]}" data-planned="{L["planned"]}" data-fixed="1"
-         data-one="{L["day"]}" data-many="{L["days"]}" data-few="{L.get("few", "")}" data-today="{L["today"]}">
-      <div class="bx-lt-head"><h2 id="bx-lt-h">{L["title"]}</h2>
-        <a href="{pg.link("trading-calendar/index.html")}">{L["full"]}{ARROW}</a></div>
-      {m_prog}
-      <ol>{"".join(steps)}</ol>
-      {m_more}
     </div>
   </div>
 </section>

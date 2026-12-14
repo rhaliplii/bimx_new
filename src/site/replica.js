@@ -205,53 +205,11 @@
     // Stările din calendare se recalculează la fiecare vizită (site-ul e static): finalizat / urmează / planificat
     var today = new Date(); today.setHours(0, 0, 0, 0);
     var dayOf = function (iso) { return iso ? new Date(iso + 'T00:00:00') : null; };
-    var CHECK = '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     var states = function (items) {
       var kinds = items.map(function (li) { var d = dayOf(li.getAttribute('data-date')); return d && d <= today ? 'done' : 'todo'; });
       var first = kinds.indexOf('todo');
       return kinds.map(function (k, i) { return k === 'done' ? 'done' : (i === first ? 'next' : 'planned'); });
     };
-    // calendarul din hero
-    document.querySelectorAll('.bx-lt').forEach(function (box) {
-      var items = [].slice.call(box.querySelectorAll('.bx-lt-step'));
-      if (box.hasAttribute('data-fixed')) {
-        // stări fixe: doar eticheta etapei curente se schimbă din „Urmează” în „Deschis” la data ei; fără numărătoare
-        items.forEach(function (li) {
-          if (!li.classList.contains('is-next')) return;
-          var d = dayOf(li.getAttribute('data-date')), st = li.querySelector('.bx-lt-status');
-          st.textContent = box.getAttribute(d && d <= today ? 'data-open' : 'data-next');
-        });
-      } else states(items).forEach(function (k, i) {
-        var li = items[i], st = li.querySelector('.bx-lt-status');
-        li.classList.remove('is-done', 'is-next', 'is-planned'); li.classList.add('is-' + k);
-        if (k === 'done') { st.innerHTML = CHECK + box.getAttribute('data-done'); return; }
-        if (k === 'planned') { st.textContent = box.getAttribute('data-planned'); return; }
-        var d = dayOf(li.getAttribute('data-date')), extra = '';
-        if (d) {
-          var n = Math.round((d - today) / 86400000);
-          var few = box.getAttribute('data-few'), d10 = n % 10, d100 = n % 100;
-          var form = !few ? (n === 1 ? 'data-one' : 'data-many')                      // rusă / ucraineană: „через 1 день / 3 дня / 5 дней”
-            : (d10 === 1 && d100 !== 11) ? 'data-one' : (d10 >= 2 && d10 <= 4 && (d100 < 12 || d100 > 14)) ? 'data-few' : 'data-many';
-          extra = n === 0 ? box.getAttribute('data-today') : box.getAttribute(form).replace('{n}', n);
-        }
-        st.innerHTML = box.getAttribute('data-next') + (extra ? '<span class="bx-lt-days">' + extra + '</span>' : '');
-      });
-      // mobil: progresul, „Etapa X din N”, lista pliată (ultima etapă finalizată + următoarea)
-      var ks = box.hasAttribute('data-fixed')
-        ? items.map(function (li) { return li.classList.contains('is-done') ? 'done' : li.classList.contains('is-next') ? 'next' : 'planned'; })
-        : states(items);
-      var nxt = ks.indexOf('next'), lastDone = ks.lastIndexOf('done');
-      items.forEach(function (li, i) { li.classList.toggle('is-old', ks[i] === 'done' && i !== lastDone); });
-      box.querySelectorAll('.bx-lt-prog span').forEach(function (s, i) { s.className = 'is-' + (ks[i] || 'planned'); });
-      var of = box.querySelector('.bx-lt-of');
-      if (of) of.textContent = of.getAttribute('data-tpl').replace('{i}', nxt < 0 ? items.length : nxt + 1).replace('{n}', items.length);
-      var more = box.querySelector('.bx-lt-more');
-      if (more) more.addEventListener('click', function () {
-        var all = box.classList.toggle('is-all');
-        more.setAttribute('aria-expanded', all ? 'true' : 'false');
-        more.textContent = more.getAttribute(all ? 'data-less' : 'data-all');
-      });
-    });
     // pagina calendarului
     document.querySelectorAll('.bx-timeline[data-done]').forEach(function (ol) {
       var items = [].slice.call(ol.querySelectorAll('.bx-step'));

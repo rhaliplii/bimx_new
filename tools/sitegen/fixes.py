@@ -83,7 +83,7 @@ TXT = {
                   "Admiterea brokerilor: din 28 septembrie 2026"],
         "read_more": "Citiți mai mult", "pdf": "PDF", "new_tab": "(se deschide într-o filă nouă)",
         "doc_download": "Descărcați", "in_prep": "Pagina este în pregătire.",
-        "section": {"piata": "Piață", "despre": "Despre noi", "juridic": "Juridic și conformitate", "servicii": "Servicii", "listare": "Listare", "membri": "Membri", "admitere": "Admitere"},
+        "section": {"piata": "Piață", "despre": "Despre noi", "juridic": "Juridic și conformitate", "servicii": "Servicii", "listare": "Listare", "membri": "Membri", "admitere": "Admitere", "emitenti": "Emitenți", "intermediari": "Intermediari"},
     },
     "en": {
         "prelaunch": "Pre-launch", "prelaunch_more": " · The ARENA trading platform goes live on 1 October 2026",
@@ -104,7 +104,7 @@ TXT = {
                   "Admission of brokers: from 28 September 2026"],
         "read_more": "Read more", "pdf": "PDF", "new_tab": "(opens in a new tab)",
         "doc_download": "Download", "in_prep": "This page is being prepared.",
-        "section": {"piata": "Market", "despre": "About us", "juridic": "Legal &amp; Compliance", "servicii": "Services", "listare": "Listing", "membri": "Members", "admitere": "Admission"},
+        "section": {"piata": "Market", "despre": "About us", "juridic": "Legal &amp; Compliance", "servicii": "Services", "listare": "Listing", "membri": "Members", "admitere": "Admission", "emitenti": "Issuers", "intermediari": "Intermediaries"},
     },
     "ru": {
         "prelaunch": "Подготовка к запуску", "prelaunch_more": " · Торговая платформа ARENA вводится в эксплуатацию 1 октября 2026 г.",
@@ -125,7 +125,7 @@ TXT = {
                   "Допуск брокеров: с 28 сентября 2026 г."],
         "read_more": "Подробнее", "pdf": "PDF", "new_tab": "(откроется в новой вкладке)",
         "doc_download": "Скачать", "in_prep": "Страница находится в разработке.",
-        "section": {"piata": "Рынок", "despre": "О нас", "juridic": "Право и комплаенс", "servicii": "Услуги", "listare": "Листинг", "membri": "Участники", "admitere": "Допуск"},
+        "section": {"piata": "Рынок", "despre": "О нас", "juridic": "Право и комплаенс", "servicii": "Услуги", "listare": "Листинг", "membri": "Участники", "admitere": "Допуск", "emitenti": "Эмитенты", "intermediari": "Посредники"},
     },
     "uk": {
         "prelaunch": "Підготовка до запуску", "prelaunch_more": " · Торговельна платформа ARENA запрацює 1 жовтня 2026 р.",
@@ -146,7 +146,7 @@ TXT = {
                   "Допуск брокерів: з 28 вересня 2026 р."],
         "read_more": "Детальніше", "pdf": "PDF", "new_tab": "(відкриється в новій вкладці)",
         "doc_download": "Завантажити", "in_prep": "Сторінка готується.",
-        "section": {"piata": "Ринок", "despre": "Про нас", "juridic": "Право та комплаєнс", "servicii": "Послуги", "listare": "Лістинг", "membri": "Учасники", "admitere": "Допуск"},
+        "section": {"piata": "Ринок", "despre": "Про нас", "juridic": "Право та комплаєнс", "servicii": "Послуги", "listare": "Лістинг", "membri": "Учасники", "admitere": "Допуск", "emitenti": "Емітенти", "intermediari": "Посередники"},
     },
 }
 
@@ -295,6 +295,8 @@ CRUMB_SECTION = {"regulamente-si-acte-normative": "despre", "parteneri-instituti
                  "atestarea-brokerilor": "admitere", "admiterea-participantilor": "admitere", "admiterea-emitentilor": "admitere", "lista-emitentilor": "admitere",
                  "lista-societatilor": "admitere", "tarifele-bursei": "admitere",
                  "consiliul-diasporei": "despre"}
+# al doilea nivel (text, fără pagină proprie), după secțiune: Acasă › Admitere › Emitenți › Admiterea emitenților
+CRUMB_SUB = {"admiterea-emitentilor": "emitenti", "admiterea-participantilor": "intermediari"}
 
 
 # breadcrumbs: fiecare nivel de secțiune duce la pagina principală a secțiunii (etichete în toate limbile, fără majuscule)
@@ -394,15 +396,14 @@ def fix_header(text, pg):
     text = re.sub(r'(<div class="modal_search_form"[^>]*>\s*<div class="container">\s*)<div class="close">',
                   rf'\1<div class="close" role="button" tabindex="0" aria-label="{t["search_close"]}">', text, count=1)
     text = re.sub(r'<div class="close">', f'<div class="close" role="button" tabindex="0" aria-label="{t["close"]}">', text)
-    # meniul Piață: grupul „Tranzacționare” (programul și calendarul de tranzacționare)
+    # meniul Piață: grupul „Tranzacționare” (programul de tranzacționare; calendarul e ascuns din 13.12.2026)
     if "bx-nav-trading" not in text:
         L = pg.lang
         group = (f'<li class="not_click menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children bx-nav-trading">'
                  f'<a href="#">{pick(L, "Tranzacționare", "Trading", "Торги", "Торги")}</a><ul class="sub-menu">'
                  f'<li class="menu-item"><a href="{pg.link("program-de-tranzactionare/index.html")}">{pick(L, "Program de tranzacționare", "Trading schedule", "Расписание торгов", "Розклад торгів")}</a></li>'
-                 f'<li class="menu-item"><a href="{pg.link("trading-calendar/index.html")}">{pick(L, "Calendarul de tranzacționare", "Trading calendar", "Торговый календарь", "Календар торгів")}</a></li>'
                  f'</ul></li>\n\t')
-        cur = {"program-de-tranzactionare": "program-de-tranzactionare/index.html", "trading-calendar": "trading-calendar/index.html"}.get(pg.key)
+        cur = {"program-de-tranzactionare": "program-de-tranzactionare/index.html"}.get(pg.key)
         if cur:   # pagina curentă e în grupul nou: marcată în meniu, iar „Piață” devine secțiunea activă
             group = group.replace(f'<li class="menu-item"><a href="{pg.link(cur)}">', f'<li class="menu-item current-menu-item"><a href="{pg.link(cur)}" aria-current="page">', 1)
             text = re.sub(r'(<li id="menu-item-408" class=")', r"\1current-menu-ancestor ", text, count=1)
@@ -600,6 +601,12 @@ def fix_common(text, pg):
         if section:
             ul = re.sub(r'<li><span(?: class="without_click")?>[^<]*</span></li>',
                         f'<li><span class="without_click">{t["section"][section]}</span></li>', ul, count=1)
+            sub = CRUMB_SUB.get(pg.key)
+            sep = re.search(r'<li aria-hidden="true">[\s\S]*?</li>', ul)
+            if sub and sep:
+                sec_li = f'<li><span class="without_click">{t["section"][section]}</span></li>'
+                ul = ul.replace(sec_li, sec_li + "\n                    " + sep.group(0) +
+                                f'\n                    <li><span class="without_click">{t["section"][sub]}</span></li>', 1)
         ul = ul.replace(">Despre Noi<", ">Despre noi<").replace(">About Us<", ">About us<")
         return f'<nav aria-label="{t["breadcrumb"]}">{ul}</nav>'
     if not pg.academy:
