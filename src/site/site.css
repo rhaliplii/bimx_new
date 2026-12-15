@@ -2579,6 +2579,8 @@ footer.site-footer.bx-footer .bx-f-risk { padding-top: 8px; }
 .bx-pr-text figure.wp-block-table tbody tr:last-child td { border-bottom: 0; }
 .bx-pr-text h3.wp-block-heading { margin: 32px 0 14px; font-size: 22px; line-height: 30px; }
 @media (max-width: 900px) { .bx-pr-text figure.wp-block-table table { min-width: 760px; } }
+/* listele de instrumente admise (comunicatul din 15.12.2026): pe desktop, instrumentul și rata dobânzii trec pe două rânduri, ca tabelul să încapă */
+@media (min-width: 901px) { .bx-pr-text figure.wp-block-table table.bx-adm td:nth-child(2), .bx-pr-text figure.wp-block-table table.bx-adm td:last-child { white-space: normal; } }
 /* varianta verticală (o singură emisiune): denumirea în stânga, valoarea în dreapta, ca în comunicatul oficial */
 .bx-pr-text figure.wp-block-table table.bx-vms-v th { width: 42%; padding: 11px 16px; text-align: left; background: #F5F6FA; border-bottom: 1px solid #E3E6EE; border-right: 1px solid #E3E6EE; font-size: 15px; line-height: 21px; }
 .bx-pr-text figure.wp-block-table table.bx-vms-v td { padding: 11px 16px; text-align: left; font-size: 15px; line-height: 23px; white-space: normal; font-weight: 400; color: #2F3550; min-width: 0; }

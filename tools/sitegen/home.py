@@ -99,6 +99,10 @@ def paths_section(pg):
 
 # Știrile de pe prima pagină: titlu și categorie reale pentru fiecare articol (după adresă), în RO și EN
 NEWS_EDIT = {
+    "bimx-a-admis-90-de-instrumente": (("Listare", "BIMx a admis 90 de instrumente financiare pe Piața Reglementată"),
+                                       ("Listing", "BIMx admits 90 financial instruments to the Regulated Market"),
+                                       ("Листинг", "BIMx допустила 90 финансовых инструментов на Регулируемый рынок"),
+                                       ("Лістинг", "BIMx допустила 90 фінансових інструментів на Регульований ринок")),
     "bimx-a-reunit-16-intermediari": (("Evenimente", "BIMx a reunit 16 intermediari pentru pregătirea lansării tranzacționării"),
                                       ("Events", "BIMx brings together 16 intermediaries to prepare for the launch of trading"),
                                       ("События", "BIMx собрала 16 посредников для подготовки к запуску торгов"),
@@ -155,6 +159,15 @@ NEWS_EDIT = {
 
 # rezumatul complet al articolului principal (fără trunchiere „…”)
 NEWS_EXCERPT = {
+    "bimx-a-admis-90-de-instrumente": (
+        "Bursa Internațională a Moldovei (BIMx) a admis pe Piața Reglementată 90 de instrumente financiare emise de două bănci "
+        "comerciale, șase autorități publice locale și Ministerul Finanțelor.",
+        "The Moldova International Stock Exchange (BIMx) has admitted to the Regulated Market 90 financial instruments issued by two "
+        "commercial banks, six local public authorities and the Ministry of Finance.",
+        "Международная фондовая биржа Молдовы (BIMx) допустила на Регулируемый рынок 90 финансовых инструментов, выпущенных двумя "
+        "коммерческими банками, шестью органами местного публичного управления и Министерством финансов.",
+        "Міжнародна фондова біржа Молдови (BIMx) допустила на Регульований ринок 90 фінансових інструментів, випущених двома "
+        "комерційними банками, шістьма органами місцевого публічного управління та Міністерством фінансів."),
     "bimx-a-reunit-16-intermediari": (
         "Bursa Internațională a Moldovei (BIMx), cu sprijinul CNPF, a organizat workshopul „Mai mult decât un ordin: rolul brokerului "
         "pe o piață de capital”, care a reunit 16 intermediari.",
@@ -244,7 +257,9 @@ LATEST = [("2026/09/28/bimx-a-initiat-procesul-de-admitere-a-participantilor/ind
           ("2026/11/18/bimx-anunta-listarea-unei-noi-emisiuni-de-obligatiuni-de-stat/index.html",
            ("18 noiembrie 2026", "18 November 2026", "18 ноября 2026", "18 листопада 2026")),
           ("2026/12/14/bimx-a-reunit-16-intermediari-pentru-pregatirea-lansarii-tranzactionarii/index.html",
-           ("14 decembrie 2026", "14 December 2026", "14 декабря 2026", "14 грудня 2026"))]
+           ("14 decembrie 2026", "14 December 2026", "14 декабря 2026", "14 грудня 2026")),
+          ("2026/12/15/bimx-a-admis-90-de-instrumente-financiare-pe-piata-reglementata/index.html",
+           ("15 decembrie 2026", "15 December 2026", "15 декабря 2026", "15 грудня 2026"))]
 
 
 def feature_latest(block, lang, latest):

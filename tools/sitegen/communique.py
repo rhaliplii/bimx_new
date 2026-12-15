@@ -95,7 +95,7 @@ h1 { margin: 10pt 0 14pt; font-size: 16.5pt; line-height: 1.3; font-weight: 700;
 .text ul, .text ol { margin: 0 0 8pt; padding-left: 18pt; }
 .text li { margin-bottom: 3pt; }
 .text figure { margin: 6pt 0 10pt; }
-.text table { width: 100%%; border-collapse: collapse; font-size: 7.6pt; line-height: 1.35; text-align: center; break-inside: avoid; }
+.text table { width: 100%%; border-collapse: collapse; font-size: 7.6pt; line-height: 1.35; text-align: center; break-inside: avoid; hyphens: none; }
 .text th { background: #F3F5F8; color: #1A2266; font-weight: 600; padding: 4pt 3pt; border: .5pt solid #C9CEDA; }
 .text td { padding: 4pt 3pt; border: .5pt solid #C9CEDA; }
 /* tabelul vertical (o singură emisiune): denumirea pe rând (th în tbody), valoarea alături, aliniate la stânga */

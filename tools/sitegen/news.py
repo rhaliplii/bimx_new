@@ -33,6 +33,11 @@ CATS = {
 # comunicatele BIMx, de la cel mai nou: (cale, dată, categorie, cheia din home.NEWS_EDIT, rezumat RO/EN/RU/UK, fotografie)
 # fotografia (fișier, text alternativ, legendă) apare doar în articol și ca imagine de partajare, nu în listă
 NEWS = [
+    ("2026/12/15/bimx-a-admis-90-de-instrumente-financiare-pe-piata-reglementata", "2026-12-15", "listare", "bimx-a-admis-90-de-instrumente",
+     ("Acțiuni, obligațiuni corporative, municipale și de stat, emise de două bănci comerciale, șase autorități publice locale și Ministerul Finanțelor.",
+      "Shares and corporate, municipal and government bonds issued by two commercial banks, six local public authorities and the Ministry of Finance.",
+      "Акции, а также корпоративные, муниципальные и государственные облигации двух коммерческих банков, шести органов местного публичного управления и Министерства финансов.",
+      "Акції, а також корпоративні, муніципальні й державні облігації двох комерційних банків, шести органів місцевого публічного управління та Міністерства фінансів."), None),
     ("2026/12/14/bimx-a-reunit-16-intermediari-pentru-pregatirea-lansarii-tranzactionarii", "2026-12-14", "evenimente", "bimx-a-reunit-16-intermediari",
      ("Workshopul BIMx, organizat cu sprijinul CNPF, a abordat pregătirile pentru lansarea tranzacționării, serviciile de intermediere și atragerea investitorilor din diaspora.",
       "The BIMx workshop, organised with the support of the CNPF, covered preparations for the launch of trading, brokerage services and attracting diaspora investors.",
