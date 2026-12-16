@@ -10,7 +10,7 @@ import re
 import shutil
 from pathlib import Path
 
-from . import chrome, issuer_docs
+from . import chrome, issuer_docs, launch
 from .legal import LEAD as LEGAL_LEAD, legal_html
 from .tariffs import build_tariffs_page, create_tariffs_pages, rename_cost_links
 from .gallery import build_gallery_page, create_gallery_pages
@@ -28,9 +28,6 @@ TARIFE = f"{UPLOADS}/2026/11/Tarifele-Bursei-BIMx.pdf"   # tarifele aprobate de 
 LINKEDIN = "https://linkedin.com/company/moldova-international-stock-exchange-bursa-internationala-a-moldovei"
 FACEBOOK = "https://www.facebook.com/BIMx.MD/"
 
-# UI-02 / UI-22: tickerul (date demonstrative) rămâne doar pe paginile de piață, nu și pe prima pagină
-TICKER_PAGES = {"cotatii-in-timp-real", "indicii-bursei", "actiuni", "obligatiuni", "fise-detaliate",
-                "date-istorice", "rapoarte", "valori-mobiliare", "date-de-piata", "prezentare-generala"}
 
 # UI-13: rute duplicate → o singură adresă (redirecționare); UI-01: „Indici” → pagina existentă „Indicii Bursei”
 # Știrile au devenit pagina de ansamblu „Noutăți & Comunicate” (sitegen/news.py)
@@ -57,7 +54,8 @@ DOWNLOADS = [
     f"{UPLOADS}/2026/06/Raportul-audit-financiar-BIMx-anul-2025.pdf",
     f"{UPLOADS}/2026/09/Regulile-PR-Final.pdf",
     f"{UPLOADS}/2026/09/Regulile-MTF-Final.pdf",
-    None, None,                                              # regulamentul și procedura de atestare
+    f"{UPLOADS}/2026/12/Regulamentul_de_atestare_a_agentilor_de_bursa_BIMx.pdf",
+    f"{UPLOADS}/2026/12/Procedura_de_organizare_a_evaluarii_agentilor_de_bursa_BIMx.pdf",
     f"{UPLOADS}/2026/12/Decizia-Consiliului-BIMx-nr-69-2026-admiterea-Participantilor.pdf",   # Deciziile Consiliului BIMx (cele mai recente primele)
     TARIFE, NOMENCLATOR,                                     # tarifele în vigoare; nomenclatorul abrogat
     None, None, None, None, None, None, None,                # formulare și contracte
@@ -70,8 +68,6 @@ TXT = {
         "skip": "Salt la conținut", "home": "Acasă", "breadcrumb": "Breadcrumb",
         "search_open": "Căutați pe site", "search_close": "Închide căutarea", "menu": "Deschide meniul", "close": "Închide",
         "soon": "În curând", "demo": "Date demonstrative", "pause": "Pauză", "play": "Porniți",
-        "ticker_label": "Bandă cu cotații demonstrative",
-        "popup": "Notificare privind datele de piață",
         "stay": "Rămâi informat", "stay_p": "Urmăriți BIMx pe LinkedIn și Facebook pentru anunțuri, comunicate și noutăți despre lansarea pieței.",
         "address": "str. Vlaicu Pârcălab 63, MD-2012, Chișinău, Republica Moldova",
         "copyright": "© 2026 Bursa Internațională a Moldovei. Operator de piață licențiat de CNPF la 21 august 2026 pentru "
@@ -91,8 +87,6 @@ TXT = {
         "skip": "Skip to content", "home": "Home", "breadcrumb": "Breadcrumb",
         "search_open": "Search the site", "search_close": "Close search", "menu": "Open menu", "close": "Close",
         "soon": "Coming soon", "demo": "Demo data", "pause": "Pause", "play": "Play",
-        "ticker_label": "Ticker with demonstration quotes",
-        "popup": "Notice on market data",
         "stay": "Stay informed", "stay_p": "Follow BIMx on LinkedIn and Facebook for announcements, press releases and news about the market launch.",
         "address": "63 Vlaicu Pârcălab St., MD-2012, Chișinău, Republic of Moldova",
         "copyright": "© 2026 Moldova International Stock Exchange. Market operator licensed by the CNPF on 21 August 2026 for "
@@ -112,8 +106,6 @@ TXT = {
         "skip": "Перейти к содержанию", "home": "Главная", "breadcrumb": "Навигационная цепочка",
         "search_open": "Поиск по сайту", "search_close": "Закрыть поиск", "menu": "Открыть меню", "close": "Закрыть",
         "soon": "Скоро", "demo": "Демонстрационные данные", "pause": "Пауза", "play": "Запустить",
-        "ticker_label": "Бегущая строка с демонстрационными котировками",
-        "popup": "Уведомление о рыночных данных",
         "stay": "Будьте в курсе", "stay_p": "Следите за BIMx в LinkedIn и Facebook: объявления, пресс-релизы и новости о запуске рынка.",
         "address": "ул. Влайку Пыркэлаб, 63, MD-2012, Кишинёв, Республика Молдова",
         "copyright": "© 2026 Международная фондовая биржа Молдовы. Оператор рынка, лицензированный НКФР 21 августа 2026 г. для "
@@ -133,8 +125,6 @@ TXT = {
         "skip": "Перейти до вмісту", "home": "Головна", "breadcrumb": "Навігаційний ланцюжок",
         "search_open": "Пошук на сайті", "search_close": "Закрити пошук", "menu": "Відкрити меню", "close": "Закрити",
         "soon": "Незабаром", "demo": "Демонстраційні дані", "pause": "Пауза", "play": "Запустити",
-        "ticker_label": "Рядок із демонстраційними котируваннями",
-        "popup": "Повідомлення щодо ринкових даних",
         "stay": "Будьте в курсі", "stay_p": "Стежте за BIMx у LinkedIn і Facebook: оголошення, прес-релізи та новини про запуск ринку.",
         "address": "вул. Влайку Пиркелаб, 63, MD-2012, Кишинів, Республіка Молдова",
         "copyright": "© 2026 Міжнародна фондова біржа Молдови. Оператор ринку, ліцензований НКФР 21 серпня 2026 р. для "
@@ -576,23 +566,6 @@ def fix_common(text, pg):
         if pg.lang == "ro":
             text = text.replace(">Nu gasesc actiuni<", ">Nu găsesc acțiuni<").replace(">Vreau sa imi public compania<", ">Vreau să îmi listez compania<")
 
-    # UI-16: avertizarea apare imediat, cu buton de închidere tradus și nume de dialog
-    text = text.replace('"open_delay":"3"', '"open_delay":"0"')
-    if pg.lang == "ro":
-        text = text.replace('"close_content":"Close"', '"close_content":"Închide"')
-    text = re.sub(r'<div class="ds-popup" id="ds-popup-1" role="dialog" aria-label="[^"]*">',
-                  f'<div class="ds-popup" id="ds-popup-1" role="dialog" aria-modal="true" aria-label="{t["popup"]}">', text)
-    # iconița: aceeași plăcuță cu scut ca în sistemul de iconițe al site-ului (în locul PNG-ului)
-    from .siteicons import svg as site_svg
-    text = re.sub(r'<h2>(<img [^>]*wp-image-243[^>]*>)</h2>',
-                  lambda m: f'<div class="ds-popup-icon"><span class="bx-ic-plate">{site_svg("shield-check")}</span></div>', text)
-    text = text.replace('<button class="ds-button ds-close-popup is-medium is-fullwidth" style="color:#ffffff; background:rgb(26,34,102)">',
-                        '<button class="ds-button ds-close-popup bx-popup-ok" type="button">')
-    # butonul de închidere generat de plugin: „×” fin, ca în căutare
-    text = text.replace('"close_type":"-icon"', '"close_type":"-text"').replace('"close_content":"Închide"', '"close_content":"×"').replace('"close_content":"Close"', '"close_content":"×"')
-    text = re.sub(r'"close_css":\{[^}]*\}', '"close_css":{"font-size":"28px","color":"#1A2266"}', text)
-    text = text.replace('"height":"450px"', '"height":"auto"')
-
     # UI-11 / UI-12: breadcrumbs – „Acasă” duce acasă, nivelul de secțiune e text, nav + aria-current
     def crumbs(m):
         ul = m.group(0)
@@ -616,17 +589,8 @@ def fix_common(text, pg):
     if not pg.academy:
         text = re.sub(r'<ul class="breadcrumbs">[\s\S]*?</ul>', crumbs, text)
 
-    # UI-02 / UI-22: tickerul doar pe paginile de piață, marcat „Date demonstrative”, cu buton de pauză
-    ticker = re.compile(r'<div class="bimx-ticker-wrap">\s*<div class="bimx-ticker" id="bimx-ticker-content">\s*</div>\s*</div>')
-    if pg.key in TICKER_PAGES:
-        text = ticker.sub(
-            f'<div class="bimx-ticker-wrap bx-ticker" role="region" aria-label="{t["ticker_label"]}">'
-            f'<span class="bx-ticker-label">{t["demo"]}</span>'
-            f'<div class="bimx-ticker" id="bimx-ticker-content"></div>'
-            f'<button type="button" class="bx-ticker-toggle" aria-pressed="false" data-pause="{t["pause"]}" data-play="{t["play"]}">'
-            f'{t["pause"]}</button></div>', text)
-    else:
-        text = ticker.sub("", text)
+    # tranzacționarea a început: fără banda cu prețuri demonstrative și fără notificarea despre datele demonstrative (sitegen/launch.py)
+    text = launch.drop_demo(text)
 
     # UI-26: toate PDF-urile se deschid în filă nouă; un singur Nomenclator; linkurile PDF goale devin „În curând”
     text = text.replace(NOMENCLATOR_OLD.split("/")[-1] + '"', NOMENCLATOR.split("/")[-1] + '"')
@@ -848,10 +812,10 @@ STATUS_BLOCKS = {
                 "The list of shares admitted to trading, with reference data and market classification, will be published once the first issuers are admitted. The first listing is planned by the end of 2026.",
                "Список акций, допущенных к торгам, с базовыми данными и распределением по рынкам будет опубликован после допуска первых эмитентов. Первый листинг запланирован до конца 2026 года.",
                "Перелік акцій, допущених до торгів, із довідковими даними та розподілом за ринками буде опубліковано після допуску перших емітентів. Перший лістинг заплановано до кінця 2026 року."),
-    "cotatii-in-timp-real": ("Cotațiile vor fi publicate după începerea tranzacționării, care urmează primei listări (planificată până la sfârșitul anului 2026).",
-                             "Quotes will be published once trading begins, following the first listing (planned by the end of 2026).",
-                            "Котировки будут публиковаться после начала торгов, которые последуют за первым листингом (запланирован до конца 2026 года).",
-                            "Котирування публікуватимуться після початку торгів, які розпочнуться після першого лістингу (запланованого до кінця 2026 року)."),
+    "cotatii-in-timp-real": ("Tabelul de cotații de pe site este în pregătire. Pentru prețurile curente și pentru a cumpăra sau a vinde, contactați unul dintre intermediarii din [[lista-societatilor|Lista intermediarilor]]. Rezultatele fiecărei ședințe se publică după închidere, în secțiunea [[rapoarte|Rapoarte proprii BIMx]].",
+        "The quotes table on this website is in preparation. For current prices and to buy or sell, contact one of the intermediaries in the [[lista-societatilor|List of Intermediaries]]. The results of each session are published after the close, in the [[rapoarte|BIMx Reports]] section.",
+        "Таблица котировок на сайте находится в подготовке. Чтобы узнать текущие цены, купить или продать, обратитесь к одному из посредников на странице [[lista-societatilor|Список посредников]]. Результаты каждой сессии публикуются после закрытия в разделе [[rapoarte|Собственные отчёты BIMx]].",
+        "Таблиця котирувань на сайті перебуває в підготовці. Щоб дізнатися поточні ціни, купити або продати, зверніться до одного з посередників на сторінці [[lista-societatilor|Перелік посередників]]. Результати кожної сесії публікуються після закриття в розділі [[rapoarte|Власні звіти BIMx]]."),
     "fise-detaliate": ("Fișele detaliate devin active odată cu admiterea primelor instrumente la tranzacționare.",
                        "Detailed factsheets go live once the first instruments are admitted to trading.",
                       "Подробные карточки станут доступны с допуском первых инструментов к торгам.",
@@ -860,10 +824,10 @@ STATUS_BLOCKS = {
                        "Indices will be calculated once trading provides a sufficient basis. The methodology of each index will be published before it is launched.",
                       "Индексы будут рассчитываться, когда объём торгов обеспечит достаточную базу для расчёта. Методика каждого индекса будет опубликована до его запуска.",
                       "Індекси розраховуватимуться, коли обсяг торгів забезпечить достатню базу для розрахунку. Методику кожного індексу буде опубліковано до його запуску."),
-    "rapoarte": ("Rapoartele proprii BIMx devin disponibile după începerea tranzacționării.",
-                 "BIMx's own reports become available once trading begins.",
-                "Собственные отчёты BIMx станут доступны после начала торгов.",
-                "Власні звіти BIMx стануть доступними після початку торгів."),
+    "rapoarte": ("Raportul zilnic de tranzacționare se publică după închiderea fiecărei ședințe.",
+        "The daily trading report is published after the close of each session.",
+        "Ежедневный отчёт о торгах публикуется после закрытия каждой сессии.",
+        "Щоденний звіт про торги публікується після закриття кожної сесії."),
     "valori-mobiliare": ("Datele de tranzacționare vor fi publicate în secțiunea „Cotații în timp real” după începerea tranzacționării.",
                          "Trading data will be published in the “Real-Time Quotes” section once trading begins.",
                         "Торговые данные будут публиковаться в разделе «Котировки в режиме реального времени» после начала торгов.",
@@ -929,27 +893,6 @@ def fix_ro_text(text, pg):
         text = text.replace("<span>FEATURED</span>", "<span>RECOMANDAT</span>")
     # C-27: forma juridică a acționarului, ca în comunicat și pe /fondatori/
     return text.replace("Premier Energy S.A.", "Premier Energy PLC")
-
-
-# C-31: decontarea T+2 e prezentată ca funcțională, dar conectarea la DCU e în curs – notă de stare sub ciclul de decontare
-SETTLEMENT_NOTE = {
-    "ro": ("Stadiu", "Conectarea sistemului BIMx la sistemul Depozitarului Central Unic (DCU) este în curs. "
-                     "Ciclul de decontare T+2 urmează să fie confirmat prin Regulile BIMx."),
-    "en": ("Status", "The connection of the BIMx system to the Central Securities Depository (DCU) is in progress. "
-                     "The T+2 settlement cycle is to be confirmed in the BIMx Rules."),
-    "ru": ("Статус", "Подключение системы BIMx к системе Единого центрального депозитария (ЕЦД) находится в процессе. "
-                     "Расчётный цикл T+2 будет подтверждён Правилами BIMx."),
-    "uk": ("Статус", "Підключення системи BIMx до системи Єдиного центрального депозитарію (ЄЦД) триває. "
-                     "Розрахунковий цикл T+2 буде підтверджено Правилами BIMx."),
-}
-
-
-def fix_settlement(text, pg):
-    if pg.key != "compensare-si-decontare" or "bx-update-note" in text:
-        return text
-    label, note = SETTLEMENT_NOTE[pg.lang]
-    return re.sub(r'(<div class="date_section">[\s\S]*?<div class="right_side">\s*<p>[\s\S]*?</p>)',
-                  lambda m: f'{m.group(1)}\n<p class="bx-update-note"><strong>{label}:</strong> {note}</p>', text, count=1)
 
 
 # Butoanele „Distribuie” din articole: aceleași iconițe pline și aceeași formă ca linkurile sociale din subsol,
@@ -1212,7 +1155,7 @@ def fix_content(text, pg):
         else:
             texts = STATUS_BLOCKS.get(pg.key)
             label, value = pick(pg.lang, ("Stare", "În pregătire"), ("Status", "In preparation"), ("Статус", "В подготовке"), ("Статус", "У підготовці"))
-            desc = texts[IDX[pg.lang]] if texts else None
+            desc = launch.links(texts[IDX[pg.lang]], pg) if texts else None
         block = re.sub(r"(<h6[^>]*>)[\s\S]*?(</h6>)", rf"\g<1>{label}\2", block, count=1)
         block = re.sub(r"<h2>[^<]*</h2>", f"<h2>{value}</h2>", block, count=1)
         if desc:
@@ -1540,7 +1483,7 @@ def apply_fixes():
             new = fix_home(new, pg)
         new = fix_news_titles(new, pg)
         new = fix_ro_text(new, pg)
-        new = fix_settlement(new, pg)
+        new = launch.apply_launch(new, pg, human_size)   # textele pentru începerea tranzacționării (17.12.2026)
         new = build_news_page(new, pg)
         new = diaspora_news(new, pg)          # Consiliul Diasporei: ultimele comunicate BIMx
         new = article_photo(new, pg)        # fotografia comunicatului, doar în articol

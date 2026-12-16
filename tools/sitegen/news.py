@@ -176,14 +176,10 @@ T = {
     "read_aviz": ("Citiți avizul", "Read the notice", "Читать уведомление", "Читати повідомлення"),
     "empty_h": ("Încă nu există anunțuri ale emitenților", "No issuer announcements yet",
                 "Объявлений эмитентов пока нет", "Оголошень емітентів поки немає"),
-    "empty_p": ("Anunțurile companiilor admise la tranzacționare (raportări curente, rapoarte financiare și hotărâri ale adunărilor "
-                "generale) vor fi publicate aici după primele listări, planificate până la sfârșitul anului 2026.",
-                "Announcements by companies admitted to trading (current reports, financial reports and general meeting resolutions) "
-                "will be published here after the first listings, planned by the end of 2026.",
-                "Объявления компаний, допущенных к торгам (текущие отчёты, финансовые отчёты и решения общих собраний), будут "
-                "публиковаться здесь после первых листингов, запланированных до конца 2026 года.",
-                "Оголошення компаній, допущених до торгів (поточні звіти, фінансові звіти та рішення загальних зборів), "
-                "публікуватимуться тут після перших лістингів, запланованих до кінця 2026 року."),
+    "empty_p": ("Aici se publică anunțurile emitenților admiși la tranzacționare: raportări curente, rapoarte financiare și hotărâri ale adunărilor generale.",
+                "Announcements by issuers admitted to trading are published here: current reports, financial reports and general meeting resolutions.",
+                "Здесь публикуются объявления эмитентов, допущенных к торгам: текущие отчёты, финансовые отчёты и решения общих собраний.",
+                "Тут публікуються оголошення емітентів, допущених до торгів: поточні звіти, фінансові звіти та рішення загальних зборів."),
     "empty_hint": ("Le veți putea filtra după emitent, tipul raportului și perioadă.",
                    "You will be able to filter them by issuer, report type and period.",
                    "Их можно будет фильтровать по эмитенту, типу отчёта и периоду.",
@@ -199,7 +195,7 @@ T = {
                       "допущені учасники та інструменти, допущені або призупинені. Перші повідомлення з’являться з допуском перших учасників."),
     "program": ("Program de tranzacționare", "Trading schedule", "Расписание торгов", "Розклад торгів"),
     "empty_bimx": ("Vedeți anunțurile BIMx", "See BIMx announcements", "Смотреть объявления BIMx", "Переглянути оголошення BIMx"),
-    "empty_listing": ("Procesul de listare", "Listing process", "Процесс листинга", "Процес лістингу"),
+    "empty_listing": ("Admiterea emitenților", "Issuer Admission", "Допуск эмитентов", "Допуск емітентів"),
     "press_h": ("Contact pentru presă", "Press contact", "Контакты для прессы", "Контакти для преси"),
     "press_p": ("Întrebări despre anunțurile BIMx și solicitări de interviu.",
                 "Questions about BIMx announcements and interview requests.",
@@ -298,12 +294,13 @@ def tabs_html(pg, current):
     i = IDX[pg.lang]
     labels = {"toate": T["tab_all"][i], "bimx": T["tab_bimx"][i], "avize": T["tab_avize"][i], "emitenti": T["tab_issuers"][i]}
     out = []
-    for k, path in TABS:
+    tabs = [(k, p) for k, p in TABS if k != "avize" or NOTICES or current == "avize"]   # „Avize de piață” reapare la primul aviz
+    for k, path in tabs:
         cur = ' aria-current="page"' if k == current else ""
         out.append(f'<a class="bx-news-tab" href="{pg.link(path)}"{cur}>{labels[k]}</a>')
     nav = f'<nav class="bx-news-tabs" aria-label="{T["tabs_label"][i]}">{"".join(out)}</nav>'
     # pe mobil, taburile devin un select (navighează la schimbare; replica.js)
-    opts = "".join(f'<option value="{pg.link(path)}"{" selected" if k == current else ""}>{labels[k]}</option>' for k, path in TABS)
+    opts = "".join(f'<option value="{pg.link(path)}"{" selected" if k == current else ""}>{labels[k]}</option>' for k, path in tabs)
     nav += (f'<label class="bx-news-year bx-news-tabsel"><span class="bx-vh">{T["tabs_label"][i]}</span>'
             f'<select data-nav="tab">{opts}</select></label>')
     filters = cat_html(pg, current) + year_html(pg, current)

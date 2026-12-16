@@ -79,8 +79,6 @@ L = {   # eticheta: (RO, EN, RU, UK)
     "descarcare": ("Centru de descărcare", "Download Centre", "Центр загрузок", "Центр завантажень"),
     "prezentare": ("Prezentare generală", "Overview", "Общий обзор", "Загальний огляд"),
     # bara de jos
-    "f_piata": ("Date demonstrative până la începerea tranzacționării", "Demo data until trading begins",
-                "Демонстрационные данные до начала торгов", "Демонстраційні дані до початку торгів"),
     "f_listare": ("Pentru companii și municipalități", "For companies and municipalities", "Для компаний и муниципалитетов",
                   "Для компаній і муніципалітетів"),
     "c_listare": ("Aplicați pentru listare", "Apply for listing", "Подать заявку на листинг", "Подати заявку на лістинг"),
@@ -123,7 +121,7 @@ MENUS = [
         # „Calendarul de tranzacționare” (_l("calendar", "trading-calendar")) scos din grup; pagina rămâne, ascunsă
         ("g_tranz", [_l("program", "program-de-tranzactionare"), _l("platforma", "platforma-de-tranzactionare"),
                      _l("compensare", "compensare-si-decontare"), _l("model", "model-operational")], (2, 1)),
-    ], "f_piata", ("prezentare", "prezentare-generala")),
+    ], None, ("prezentare", "prezentare-generala")),   # fără „Date demonstrative…” (17.12.2026); rămâne doar linkul
     # Admitere: companiile (listare) și intermediarii (membri) într-un singur meniu; tarifele și regulile, comune, în a treia coloană;
     # bara de jos are câte o acțiune pentru fiecare public, sub coloana lui
     ("admitere", "409", "cols", [
@@ -136,7 +134,8 @@ MENUS = [
                 _l("evenimente", "academy/index.html#evenimente"), _l("publicatii", "academy/index.html#publicatii")], None),
     ], None, None, ("feat_academy", "f_academy", "academy")),
     ("noutati", "411", "list", [
-        (None, [_l("anunturi", "category/anunturi-bimx"), _l("avize", "category/avize-de-piata"),
+        # „Avize de piață” scos din meniu și din filtre (17.12.2026) până la primul aviz; se repune aici: _l("avize", "category/avize-de-piata")
+        (None, [_l("anunturi", "category/anunturi-bimx"),
                 _l("emitenti", "category/anunturi-ale-emitentilor"), _l("galerie", "galerie-foto")], None),
     ], "f_noutati", ("c_noutati", "noutati")),
 ]
@@ -186,13 +185,13 @@ def build_menu(text, pg, toggle, back):
             cols.append(f'<li class="not_click menu-item menu-item-has-children bx-nav-col"{pos}><a class="bx-group-label">{title}</a>'
                         f'<ul class="sub-menu">{"".join(items)}</ul></li>')
         # bara de jos: un context cu acțiunea lui sau, ca la Admitere, o listă de perechi (context, acțiune), una sub fiecare coloană
-        for n, (f, c) in enumerate(foot if isinstance(foot, list) else [(foot, cta)] if foot else []):
+        for n, (f, c) in enumerate(foot if isinstance(foot, list) else [(foot, cta)] if foot or cta else []):
             action = f'<a class="bx-dd-cta" href="{_href(pg, c[1])}">{L[c[0]][i]}{ARR}</a>' if c else ""
-            ctx = L[f][i]
+            ctx = L[f][i] if f else ""
             if f in FOOT_LINK:                     # contextul poate duce spre pagina lui (ex. licența → Regulamente)
                 ctx = f'<a class="bx-dd-foot-link" href="{_href(pg, FOOT_LINK[f])}">{ctx}</a>'
             part = f" bx-dd-foot-{n + 1}" if isinstance(foot, list) else ""
-            cols.append(f'<li class="bx-dd-foot{part} menu-item"><span>{ctx}</span>{action}</li>')
+            cols.append(f'<li class="bx-dd-foot{part} menu-item">{f"<span>{ctx}</span>" if ctx else ""}{action}</li>')
         # secțiunea curentă: o pagină din meniu, plus Academy și paginile de noutăți / articolele
         inner = str(pg.inner)
         active |= (key == "academy" and pg.academy) or (key == "noutati" and inner.startswith(("noutati/", "category/", "galerie-foto/", "2026/")))

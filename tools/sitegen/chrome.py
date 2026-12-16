@@ -38,7 +38,7 @@ IDX = {"ro": 0, "en": 1, "ru": 2, "uk": 3}
 T = {
     "ro": {
         "ev_title": "Lansarea Consiliului Diasporei", "ev_when": "vineri, 18 decembrie 2026 · online", "ev_cta": "Înregistrare →", "ev_short": "18 dec",
-        "live": "Piață deschisă", "live_text": "Tranzacționarea la BIMx a început pe 17 decembrie 2026", "prelaunch": "Pre-lansare", "strip_text": "Tranzacționarea începe până la sfârșitul anului 2026", "licence": "Licență CNPF", "register": "vezi în registru", "prelaunch_title": "Tranzacționarea nu a început; platforma ARENA intră în producție la 1 octombrie 2026",
+        "live": "Piață deschisă", "closed": "Piață închisă", "live_text": "Tranzacționarea la BIMx a început pe 17 decembrie 2026", "prelaunch": "Pre-lansare", "strip_text": "Tranzacționarea începe până la sfârșitul anului 2026", "licence": "Licență CNPF", "register": "vezi în registru", "prelaunch_title": "Tranzacționarea nu a început; platforma ARENA intră în producție la 1 octombrie 2026",
         "lang": "Limba", "close": "Închideți căutarea", "search_hint": "Apăsați Esc pentru a închide",
         "about": "Bursa Internațională a Moldovei (BIMx) — o piață transparentă și reglementată din 2026.",
         "address": "str. Vlaicu Pârcălab 63, MD-2012, Chișinău, Republica Moldova",
@@ -64,19 +64,15 @@ T = {
                       ("Centru media", "centru-media/index.html")],
         "resources_h": "Resurse",
         "partners": "Parteneri instituționali",
-        "disclaimer_h": "Notificare privind datele de piață",
         "risk_h": "Avertizare privind riscurile",
         "risk": "Informațiile de pe acest site au caracter informativ și nu constituie consultanță de investiții, recomandare sau ofertă de vânzare ori cumpărare a instrumentelor financiare. Investițiile implică riscuri, inclusiv pierderea parțială sau totală a capitalului investit; rezultatele din trecut nu garantează rezultate viitoare.",
-        "disclaimer": "Vă informăm că datele de piață prezentate pe această platformă au, în această etapă, caracter pur demonstrativ. "
-                      "Valorile, indicii, variațiile procentuale și statisticile afișate sunt generate în scop ilustrativ, pentru a demonstra "
-                      "funcționalitățile platformei, și nu reflectă tranzacții reale sau cotații în timp real ale valorilor mobiliare.",
         "accessibility": "Accesibilitate",
         "partner_names": {"invest": "Invest Moldova", "oda": "ODA – Organizația pentru Dezvoltarea Antreprenoriatului",
                           "cnpf": "CNPF – Comisia Națională a Pieței Financiare"},
     },
     "en": {
         "ev_title": "Launch of the Diaspora Council", "ev_when": "Friday, 18 December 2026 · online", "ev_cta": "Register →", "ev_short": "18 Dec",
-        "live": "Market open", "live_text": "Trading on BIMx began on 17 December 2026", "prelaunch": "Pre-launch", "strip_text": "Trading starts by the end of 2026", "licence": "CNPF licence", "register": "see the register", "prelaunch_title": "Trading has not started; the ARENA platform goes live on 1 October 2026",
+        "live": "Market open", "closed": "Market closed", "live_text": "Trading on BIMx began on 17 December 2026", "prelaunch": "Pre-launch", "strip_text": "Trading starts by the end of 2026", "licence": "CNPF licence", "register": "see the register", "prelaunch_title": "Trading has not started; the ARENA platform goes live on 1 October 2026",
         "lang": "Language", "close": "Close search", "search_hint": "Press Esc to close",
         "about": "Moldova International Stock Exchange (BIMx) — a transparent, regulated market since 2026.",
         "address": "63 Vlaicu Pârcălab St., MD-2012, Chișinău, Republic of Moldova",
@@ -102,19 +98,15 @@ T = {
                       ("Media Centre", "centru-media/index.html")],
         "resources_h": "Resources",
         "partners": "Institutional partners",
-        "disclaimer_h": "Market data notice",
         "risk_h": "Risk warning",
         "risk": "The information on this website is provided for information purposes only and does not constitute investment advice, a recommendation or an offer to sell or buy financial instruments. Investing involves risks, including the partial or total loss of the capital invested; past performance is no guarantee of future results.",
-        "disclaimer": "Please note that, at this stage, the market data shown on this platform is for demonstration purposes only. "
-                      "The values, indices, percentage changes and statistics displayed are generated for illustrative purposes, to "
-                      "demonstrate the platform's features, and do not reflect real transactions or real-time quotes of securities.",
         "accessibility": "Accessibility",
         "partner_names": {"invest": "Invest Moldova", "oda": "ODA – Organisation for Entrepreneurship Development",
                           "cnpf": "CNPF – National Commission for Financial Markets"},
     },
     "ru": {
         "ev_title": "Запуск Совета диаспоры", "ev_when": "пятница, 18 декабря 2026 г. · онлайн", "ev_cta": "Регистрация →", "ev_short": "18 дек.",
-        "live": "Рынок открыт", "live_text": "Торги на BIMx начались 17 декабря 2026 года", "prelaunch": "Подготовка к запуску", "strip_text": "Торги начнутся до конца 2026 года", "licence": "Лицензия НКФР", "register": "смотреть в реестре", "prelaunch_title": "Торги ещё не начались; платформа ARENA вводится в эксплуатацию 1 октября 2026 г.",
+        "live": "Рынок открыт", "closed": "Рынок закрыт", "live_text": "Торги на BIMx начались 17 декабря 2026 года", "prelaunch": "Подготовка к запуску", "strip_text": "Торги начнутся до конца 2026 года", "licence": "Лицензия НКФР", "register": "смотреть в реестре", "prelaunch_title": "Торги ещё не начались; платформа ARENA вводится в эксплуатацию 1 октября 2026 г.",
         "lang": "Язык", "close": "Закрыть поиск", "search_hint": "Нажмите Esc, чтобы закрыть",
         "about": "Международная фондовая биржа Молдовы (BIMx) — прозрачный регулируемый рынок с 2026 года.",
         "address": "ул. Влайку Пыркэлаб, 63, MD-2012, Кишинёв, Республика Молдова",
@@ -140,20 +132,15 @@ T = {
                       ("Медиацентр", "centru-media/index.html")],
         "resources_h": "Ресурсы",
         "partners": "Институциональные партнёры",
-        "disclaimer_h": "Уведомление о рыночных данных",
         "risk_h": "Предупреждение о рисках",
         "risk": "Информация на этом сайте носит информационный характер и не является инвестиционной консультацией, рекомендацией или предложением о продаже либо покупке финансовых инструментов. Инвестиции сопряжены с рисками, включая частичную или полную потерю вложенного капитала; результаты, полученные в прошлом, не гарантируют будущих результатов.",
-        "disclaimer": "Обращаем ваше внимание, что на данном этапе рыночные данные, представленные на этой платформе, носят исключительно "
-                      "демонстрационный характер. Отображаемые значения, индексы, процентные изменения и статистика сформированы в "
-                      "иллюстративных целях, чтобы продемонстрировать возможности платформы, и не отражают реальные сделки или котировки "
-                      "ценных бумаг в режиме реального времени.",
         "accessibility": "Доступность",
         "partner_names": {"invest": "Invest Moldova", "oda": "ODA — Организация по развитию предпринимательства",
                           "cnpf": "НКФР — Национальная комиссия по финансовому рынку"},
     },
     "uk": {
         "ev_title": "Запуск Ради діаспори", "ev_when": "п’ятниця, 18 грудня 2026 р. · онлайн", "ev_cta": "Реєстрація →", "ev_short": "18 груд.",
-        "live": "Ринок відкрито", "live_text": "Торги на BIMx розпочалися 17 грудня 2026 року", "prelaunch": "Підготовка до запуску", "strip_text": "Торги розпочнуться до кінця 2026 року", "licence": "Ліцензія НКФР", "register": "переглянути в реєстрі", "prelaunch_title": "Торги ще не розпочалися; платформа ARENA запрацює 1 жовтня 2026 р.",
+        "live": "Ринок відкрито", "closed": "Ринок закрито", "live_text": "Торги на BIMx розпочалися 17 грудня 2026 року", "prelaunch": "Підготовка до запуску", "strip_text": "Торги розпочнуться до кінця 2026 року", "licence": "Ліцензія НКФР", "register": "переглянути в реєстрі", "prelaunch_title": "Торги ще не розпочалися; платформа ARENA запрацює 1 жовтня 2026 р.",
         "lang": "Мова", "close": "Закрити пошук", "search_hint": "Натисніть Esc, щоб закрити",
         "about": "Міжнародна фондова біржа Молдови (BIMx) — прозорий регульований ринок із 2026 року.",
         "address": "вул. Влайку Пиркелаб, 63, MD-2012, Кишинів, Республіка Молдова",
@@ -179,13 +166,8 @@ T = {
                       ("Медіацентр", "centru-media/index.html")],
         "resources_h": "Ресурси",
         "partners": "Інституційні партнери",
-        "disclaimer_h": "Повідомлення щодо ринкових даних",
         "risk_h": "Попередження про ризики",
         "risk": "Інформація на цьому сайті має інформаційний характер і не є інвестиційною консультацією, рекомендацією чи пропозицією щодо продажу або купівлі фінансових інструментів. Інвестиції пов’язані з ризиками, зокрема з частковою або повною втратою вкладеного капіталу; результати, отримані в минулому, не гарантують майбутніх результатів.",
-        "disclaimer": "Звертаємо вашу увагу, що на цьому етапі ринкові дані, представлені на платформі, мають виключно "
-                      "демонстраційний характер. Відображені значення, індекси, відсоткові зміни та статистика сформовані з "
-                      "ілюстративною метою, щоб продемонструвати можливості платформи, і не відображають реальних угод чи котирувань "
-                      "цінних паперів у реальному часі.",
         "accessibility": "Доступність",
         "partner_names": {"invest": "Invest Moldova", "oda": "ODA — Організація з розвитку підприємництва",
                           "cnpf": "НКФР — Національна комісія з фінансового ринку"},
@@ -227,6 +209,7 @@ def menu_extras(pg, login_li):
     return apply_li + "\n" + login_li + "\n" + contact_li
 
 
+LOGIN_BUTTON = False
 CURRENT = ' aria-current="true"'
 
 
@@ -242,11 +225,17 @@ def lang_menu(pg, t):
             f'<ul class="bx-lang-menu" id="bx-lang-menu" hidden>{items}</ul></div>')
 
 
-# Lansarea tranzacționării: de la această oră (Moldova), în browser, fără un nou build: banda de stare trece la „Piață deschisă”
-# (elementele cu data-live primesc textul din atribut), iar elementele cu data-prelaunch (notificarea despre datele
-# demonstrative și fraza despre ARENA din subsol) dispar. După lansare, textele noi se pot scrie direct și scriptul se scoate.
+# Lansarea tranzacționării: de la această oră (Moldova), în browser, fără un nou build: banda de stare trece de la „Pre-lansare”
+# la starea pieței, iar elementele cu data-prelaunch (fraza despre ARENA din subsol) dispar; elementele cu data-live primesc
+# textul din atribut. Starea: „Piață deschisă” luni–vineri, 10:00–14:00, ora Moldovei (Europe/Chisinau), oriunde s-ar afla
+# vizitatorul; în rest „Piață închisă”. Sărbătorile legale nu sunt excluse (regula BIMx din 16.12.2026).
 LAUNCH = "2026-12-17T10:00:00+02:00"
-LAUNCH_JS = ('<script>(function(){var t=Date.parse("' + LAUNCH + '");function go(){if(Date.now()<t)return;'
+LAUNCH_JS = ('<script>(function(){var t=Date.parse("' + LAUNCH + '"),on;'
+             'function open(){var p={};new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Chisinau",weekday:"short",hour:"2-digit",hourCycle:"h23"})'
+             '.formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});var h=+p.hour;return p.weekday!=="Sat"&&p.weekday!=="Sun"&&h>=10&&h<14}'
+             'function state(){[].forEach.call(document.querySelectorAll("[data-open]"),function(e){var s=e.getAttribute(open()?"data-open":"data-closed");'
+             'if(e.textContent!==s)e.textContent=s})}'
+             'function go(){if(Date.now()<t)return;state();if(!on)on=setInterval(state,15000);'
              '[].forEach.call(document.querySelectorAll("[data-live]"),function(e){e.textContent=e.getAttribute("data-live");e.removeAttribute("data-live")});'
              '[].forEach.call(document.querySelectorAll("[data-prelaunch]"),function(e){e.parentNode.removeChild(e)})}'
              'window.bxLaunch=go;go();var d=t-Date.now();'
@@ -272,7 +261,7 @@ def header(text, pg):
     # banda de stare deasupra meniului: pre-lansare (stânga) și licența CNPF cu link spre registru (dreapta)
     lic = f'{t["licence"]} {pick(pg.lang, "nr.", "No.", "№", "№")} {LICENCE_NO}' if LICENCE_NO else t["licence"]
     strip = (f'<div class="bx-status-strip"><div class="container bx-status-inner">'
-             f'<p class="bx-status-left"><span class="bx-status-dot" aria-hidden="true"></span><strong data-live="{t["live"]}">{t["prelaunch"]}</strong>'
+             f'<p class="bx-status-left"><span class="bx-status-dot" aria-hidden="true"></span><strong data-open="{t["live"]}" data-closed="{t["closed"]}">{t["prelaunch"]}</strong>'
              f'<span class="bx-strip"><span class="bx-strip-move"><span class="bx-strip-item">'
              f'<span class="bx-strip-text" data-live="{t["live_text"]}">{t["strip_text"]}</span></span></span></span></p>'
              f'<a class="bx-status-right" href="{CNPF_REGISTER}" target="_blank" rel="noopener">{lic} — {t["register"]} ↗</a>'
@@ -293,6 +282,10 @@ def header(text, pg):
     for mid, labels in NAV.items():
         head = re.sub(rf'(<li id="menu-item-{mid}"[^>]*><a [^>]*>)[^<]*(</a>)', rf"\g<1>{labels[IDX[pg.lang]]}\2", head, count=1)
     head = re.sub(r'(\s*<a href="[^"]*" class="btn1 bx-login")', lambda m: "\n                    " + lang_menu(pg, t) + m.group(1), head, count=1)
+    # butonul „Intrați în cont” e ascuns temporar (17.12.2026), pe desktop și pe mobil; pagina /autentificare/ rămâne publicată
+    if not LOGIN_BUTTON:
+        head = re.sub(r'\s*<a href="[^"]*" class="btn1 bx-login"[^>]*>[^<]*</a>', "", head)
+        head = re.sub(r'\s*<li id="menu-item-252"[^>]*>[\s\S]*?</li>', "", head)
     # căutarea: butonul de închidere e un „×” clar, cu nume accesibil
     head = re.sub(r'(<div class="close" role="button" tabindex="0" aria-label=")[^"]*(">)\s*<svg[\s\S]*?</svg>',
                   rf'\g<1>{t["close"]}\2{ICON_CLOSE}', head, count=1)
@@ -371,7 +364,6 @@ def footer(text, pg):
     </div>
     {resources}
     <div class="bx-f-partners"><h2>{t["partners"]}</h2><div>{partners}</div></div>
-    <div class="bx-f-disclaimer" data-prelaunch>{ICON_INFO}<p><strong>{t["disclaimer_h"]}.</strong> {t["disclaimer"]}</p></div>
     <div class="bx-f-disclaimer bx-f-risk">{ICON_INFO}<p><strong>{t["risk_h"]}:</strong> {t["risk"]}</p></div>
     <div class="bx-f-bottom">
       <p>{prelaunch_sentence(bottom.group(1).strip()) if bottom else ""} <span class="bx-f-ai">{AI_NOTE[pg.lang]}</span></p>
