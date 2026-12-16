@@ -1180,14 +1180,26 @@ section.market_overview + .container {
   function set(el, n) { if (el && +el.dataset.n !== n) { el.dataset.n = n; el.textContent = label(n, !!el.dataset.adm); } }
   var total = {};
   root.querySelectorAll('.bx-iss-panel').forEach(function (p) {
-    p.querySelectorAll('.bx-iss-card').forEach(function (c) { var n = c.querySelectorAll('tbody tr').length; if (n) set(c.querySelector('.bx-iss-n'), n); else c.remove(); });
-    var n = p.querySelectorAll('.bx-iss-card tbody tr').length, e = p.querySelector('.bx-iss-empty');
+    p.querySelectorAll('.bx-iss-card').forEach(function (c) { var n = c.querySelectorAll('tbody tr:not(.bx-iss-dr)').length; if (n) set(c.querySelector('.bx-iss-n'), n); else c.remove(); });
+    var n = p.querySelectorAll('.bx-iss-card tbody tr:not(.bx-iss-dr)').length, e = p.querySelector('.bx-iss-empty');
     if (e && !n) e.hidden = false;
     total[p.dataset.m] = (total[p.dataset.m] || 0) + n;
     var chip = root.querySelector('.em-chips[data-m="' + p.dataset.m + '"] .em-chip[data-i="' + p.dataset.i + '"]');
     if (chip && +chip.dataset.n !== n) { chip.dataset.n = n; chip.textContent = chip.textContent.replace(/\(\d+\)\s*$/, '(' + n + ')'); }
   });
   Object.keys(total).forEach(function (m) { set(root.querySelector('.em-mk[data-m="' + m + '"] .bx-iss-n'), total[m]); });
+  // documentele instrumentului: se deschid și se închid la apăsarea pe rând (pe mobil, pe card); pot fi deschise mai multe
+  root.querySelectorAll('.bx-iss-has').forEach(function (r) {
+    var b = r.querySelector('.bx-iss-tg'), box = document.getElementById(b.getAttribute('aria-controls'));
+    r.addEventListener('click', function (e) {
+      if (e.target.closest('a, .bx-iss-dl')) return;
+      if (!e.target.closest('button') && String(getSelection())) return;   // se copiază text din rând, de ex. codul ISIN
+      var open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      r.classList.toggle('is-open', open);
+      box.classList.toggle('is-open', open);
+    });
+  });
   show();
   reveal(false);
 })();

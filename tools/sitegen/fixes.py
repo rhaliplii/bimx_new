@@ -10,7 +10,7 @@ import re
 import shutil
 from pathlib import Path
 
-from . import chrome
+from . import chrome, issuer_docs
 from .legal import LEAD as LEGAL_LEAD, legal_html
 from .tariffs import build_tariffs_page, create_tariffs_pages, rename_cost_links
 from .gallery import build_gallery_page, create_gallery_pages
@@ -1273,6 +1273,10 @@ def fix_downloads(text, pg):
         t_pdf = pg.t["pdf"]
         body = re.sub(r'<a href="[^"]*"(?: target="_blank" rel="noopener")?>\s*([^<]*?)\s*</a>', item, text[start:end])
         text = text[:start] + body + text[end:]
+        if pg.lang == "ro":                                  # deciziile Organului executiv: doar în română
+            text = issuer_docs.add_decisions(text, pg, human_size)
+    if pg.key == "lista-emitentilor" and pg.lang == "ro":    # documentele instrumentelor: doar în română
+        text = issuer_docs.add_instrument_docs(text, pg, human_size)
     if pg.key == "regulamente-si-acte-normative":
         def label(m):
             href = m.group(1)

@@ -3579,3 +3579,33 @@ a.bxd-news-i:focus-visible { border-color: #1DB0F0; }
 
 /* Centrul de descărcare: ancora #decizii-consiliu nu intră sub antetul fix */
 .categorie_documente[id] { scroll-margin-top: 100px; }
+
+/* Lista emitenților admiși: documentele instrumentului, deschise la apăsarea pe rând (pe mobil, în interiorul cardului).
+   Fără JavaScript listele rămân deschise. */
+.em-js .bx-iss-dr:not(.is-open), .em-js .bx-iss-dm:not(.is-open) { display: none; }
+.em-js .bx-iss-has { cursor: pointer; }
+.bx-iss-t td.bx-iss-tc { width: 32px; text-align: right; }
+.bx-iss .bx-iss-tg { display: none; }
+.em-js .bx-iss-tg { display: inline-block; flex: none; width: 32px; height: 32px; margin: -5px 0; padding: 0; border: 0 !important; border-radius: 8px; cursor: pointer;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9h12l-6 7z' fill='%23141A4F'/%3E%3C/svg%3E") center / 20px no-repeat !important; }
+.em-js .bx-iss-tg[aria-expanded="true"] { transform: rotate(180deg); }
+.bx-iss .bx-iss-tg:focus-visible { outline: 2px solid #1DB0F0; outline-offset: 1px; }
+.bx-iss-t tr.bx-iss-has.is-open td { border-bottom-color: transparent; background: #F7F8FB; }
+.bx-iss-t tr.bx-iss-dr td { padding-top: 0; padding-bottom: 20px; background: #F7F8FB; }
+.em-js .bx-iss-t tr.bx-iss-has:nth-last-child(2):not(.is-open) td { border-bottom: 0; }
+.bx-iss-dl { display: grid; gap: 16px; }
+.bx-iss .bx-iss-dh { margin: 0 0 4px !important; font-size: 13px !important; line-height: 20px !important; font-weight: 600; color: #4A5080 !important; }
+.bx-iss .bx-iss-dl ul { margin: 0; padding: 0; list-style: none; }
+.bx-iss .bx-iss-dl li { margin: 0; padding: 0; }
+.bx-iss .bx-iss-dl a { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; font-size: 15px; line-height: 24px; font-weight: 500; color: #141A4F; text-decoration: none; }
+.bx-iss-pdf { flex: none; color: #1580B8; }
+.bx-iss-ds { font-size: 13px; font-weight: 400; color: #4A5080; white-space: nowrap; }
+.bx-iss .bx-iss-dl a:hover .bx-iss-dn { color: #1580B8; text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) { .em-js .bx-iss-t tr.bx-iss-has:hover td { background: #F7F8FB; } }
+@media (max-width: 767px) {
+  .bx-iss .bx-iss-em-h { align-items: center; }
+  .bx-iss .bx-iss-em-h .bx-iss-tg { margin: -5px -6px -5px 8px; }
+  .bx-iss-em-h span { margin-left: auto; }
+  .bx-iss .bx-iss-dm { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: #F7F8FB; gap: 12px; cursor: default; }
+  .bx-iss .bx-iss-dm a { min-height: 44px; box-sizing: border-box; padding: 10px 0; font-size: 14px; }
+}
