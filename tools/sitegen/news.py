@@ -33,6 +33,11 @@ CATS = {
 # comunicatele BIMx, de la cel mai nou: (cale, dată, categorie, cheia din home.NEWS_EDIT, rezumat RO/EN/RU/UK, fotografie)
 # fotografia (fișier, text alternativ, legendă) apare doar în articol și ca imagine de partajare, nu în listă
 NEWS = [
+    ("2026/12/16/statul-investeste-inca-5-9-milioane-de-lei-in-bursa-internationala-a-moldovei", "2026-12-16", "actionari", "statul-investeste-inca",
+     ("Guvernul a aprobat alocarea a 5,895 milioane de lei pentru majorarea capitalului social al BIMx. Statul își menține participația, în condiții egale cu ceilalți acționari.",
+      "The Government has approved the allocation of MDL 5.895 million to increase the share capital of BIMx. The State maintains its holding on equal terms with the other shareholders.",
+      "Правительство одобрило выделение 5,895 млн леев на увеличение уставного капитала BIMx. Государство сохраняет свою долю на равных условиях с остальными акционерами.",
+      "Уряд схвалив виділення 5,895 млн леїв на збільшення статутного капіталу BIMx. Держава зберігає свою частку на рівних умовах з іншими акціонерами."), None),
     ("2026/12/15/bimx-a-admis-90-de-instrumente-financiare-pe-piata-reglementata", "2026-12-15", "listare", "bimx-a-admis-90-de-instrumente",
      ("Acțiuni, obligațiuni corporative, municipale și de stat, emise de două bănci comerciale, șase autorități publice locale și Ministerul Finanțelor.",
       "Shares and corporate, municipal and government bonds issued by two commercial banks, six local public authorities and the Ministry of Finance.",

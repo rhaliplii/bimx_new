@@ -2581,6 +2581,22 @@ footer.site-footer.bx-footer .bx-f-risk { padding-top: 8px; }
 @media (max-width: 900px) { .bx-pr-text figure.wp-block-table table { min-width: 760px; } }
 /* listele de instrumente admise (comunicatul din 15.12.2026): pe desktop, instrumentul și rata dobânzii trec pe două rânduri, ca tabelul să încapă */
 @media (min-width: 901px) { .bx-pr-text figure.wp-block-table table.bx-adm td:nth-child(2), .bx-pr-text figure.wp-block-table table.bx-adm td:last-child { white-space: normal; } }
+/* aceleași liste pe mobil, fără derulare orizontală: emitentul și instrumentul pe rânduri întregi, dedesubt ISIN, scadența și rata
+   (capul de tabel are aceeași așezare); lista obligațiunilor de stat (bx-adm-n) rămâne tabel și încape pe ecran */
+@media (max-width: 900px) {
+  .bx-pr-text figure.wp-block-table table.bx-adm { min-width: 0; font-size: 13px; line-height: 18px; }
+  .bx-pr-text figure.wp-block-table table.bx-adm td { white-space: normal; }
+  .bx-pr-text figure.wp-block-table table.bx-adm:not(.bx-adm-n), .bx-pr-text figure.wp-block-table table.bx-adm:not(.bx-adm-n) :is(thead, tbody) { display: block; }
+  .bx-pr-text figure.wp-block-table table.bx-adm:not(.bx-adm-n) tr { display: grid; grid-template-columns: 110px 78px minmax(0, 1fr); gap: 2px 12px; padding: 11px 12px; border-bottom: 1px solid #EEF0F5; }
+  .bx-pr-text figure.wp-block-table table.bx-adm:not(.bx-adm-n) thead tr { background: #F5F6FA; border-bottom-color: #E3E6EE; }
+  .bx-pr-text figure.wp-block-table table.bx-adm:not(.bx-adm-n) tbody tr:last-child { border-bottom: 0; }
+  .bx-pr-text figure.wp-block-table table.bx-adm:not(.bx-adm-n) :is(th, td) { display: block; min-width: 0; padding: 0; border: 0; background: none; text-align: left; }
+  .bx-pr-text figure.wp-block-table table.bx-adm:not(.bx-adm-n) :is(th, td):nth-child(-n+2) { grid-column: 1 / -1; }
+  .bx-pr-text figure.wp-block-table table.bx-adm:not(.bx-adm-n) :is(th, td):nth-child(4):last-child { grid-column: 2 / -1; }
+  .bx-pr-text figure.wp-block-table table.bx-adm-n :is(th, td) { padding: 10px 6px; text-align: left; }
+  .bx-pr-text figure.wp-block-table table.bx-adm-n :is(th, td):first-child { width: 40px; min-width: 0; padding-left: 12px; }
+  .bx-pr-text figure.wp-block-table table.bx-adm-n :is(th, td):last-child { padding-right: 12px; text-align: right; }
+}
 /* varianta verticală (o singură emisiune): denumirea în stânga, valoarea în dreapta, ca în comunicatul oficial */
 .bx-pr-text figure.wp-block-table table.bx-vms-v th { width: 42%; padding: 11px 16px; text-align: left; background: #F5F6FA; border-bottom: 1px solid #E3E6EE; border-right: 1px solid #E3E6EE; font-size: 15px; line-height: 21px; }
 .bx-pr-text figure.wp-block-table table.bx-vms-v td { padding: 11px 16px; text-align: left; font-size: 15px; line-height: 23px; white-space: normal; font-weight: 400; color: #2F3550; min-width: 0; }

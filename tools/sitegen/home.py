@@ -99,6 +99,10 @@ def paths_section(pg):
 
 # Știrile de pe prima pagină: titlu și categorie reale pentru fiecare articol (după adresă), în RO și EN
 NEWS_EDIT = {
+    "statul-investeste-inca": (("Acționari", "Statul investește încă 5,9 milioane de lei în Bursa Internațională a Moldovei"),
+                               ("Shareholders", "State invests a further MDL 5.9 million in the Moldova International Stock Exchange"),
+                               ("Акционеры", "Государство инвестирует ещё 5,9 млн леев в Международную фондовую биржу Молдовы"),
+                               ("Акціонери", "Держава інвестує ще 5,9 млн леїв у Міжнародну фондову біржу Молдови")),
     "bimx-a-admis-90-de-instrumente": (("Listare", "BIMx a admis 90 de instrumente financiare pe Piața Reglementată"),
                                        ("Listing", "BIMx admits 90 financial instruments to the Regulated Market"),
                                        ("Листинг", "BIMx допустила 90 финансовых инструментов на Регулируемый рынок"),
@@ -159,6 +163,11 @@ NEWS_EDIT = {
 
 # rezumatul complet al articolului principal (fără trunchiere „…”)
 NEWS_EXCERPT = {
+    "statul-investeste-inca": (
+        "Guvernul a aprobat, la inițiativa Agenției Proprietății Publice, alocarea a 5 milioane 895 de mii de lei pentru majorarea capitalului social al Bursei Internaționale a Moldovei (BIMx). Lansarea tranzacțiilor bursiere este planificată pentru 17 decembrie.",
+        "At the initiative of the Public Property Agency, the Government has approved the allocation of MDL 5,895,000 to increase the share capital of the Moldova International Stock Exchange (BIMx). The launch of exchange trading is planned for 17 December.",
+        "Правительство по инициативе Агентства публичной собственности одобрило выделение 5 миллионов 895 тысяч леев на увеличение уставного капитала Международной фондовой биржи Молдовы (BIMx). Запуск биржевых торгов запланирован на 17 декабря.",
+        "Уряд за ініціативою Агентства публічної власності схвалив виділення 5 мільйонів 895 тисяч леїв на збільшення статутного капіталу Міжнародної фондової біржі Молдови (BIMx). Запуск біржових торгів заплановано на 17 грудня."),
     "bimx-a-admis-90-de-instrumente": (
         "Bursa Internațională a Moldovei (BIMx) a admis pe Piața Reglementată 90 de instrumente financiare emise de două bănci "
         "comerciale, șase autorități publice locale și Ministerul Finanțelor.",
@@ -259,7 +268,9 @@ LATEST = [("2026/09/28/bimx-a-initiat-procesul-de-admitere-a-participantilor/ind
           ("2026/12/14/bimx-a-reunit-16-intermediari-pentru-pregatirea-lansarii-tranzactionarii/index.html",
            ("14 decembrie 2026", "14 December 2026", "14 декабря 2026", "14 грудня 2026")),
           ("2026/12/15/bimx-a-admis-90-de-instrumente-financiare-pe-piata-reglementata/index.html",
-           ("15 decembrie 2026", "15 December 2026", "15 декабря 2026", "15 грудня 2026"))]
+           ("15 decembrie 2026", "15 December 2026", "15 декабря 2026", "15 грудня 2026")),
+          ("2026/12/16/statul-investeste-inca-5-9-milioane-de-lei-in-bursa-internationala-a-moldovei/index.html",
+           ("16 decembrie 2026", "16 December 2026", "16 декабря 2026", "16 грудня 2026"))]
 
 
 def feature_latest(block, lang, latest):
