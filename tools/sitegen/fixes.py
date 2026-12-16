@@ -561,6 +561,9 @@ def fix_common(text, pg):
     # UI-07: scripturile Contact Form 7 și MailPoet cer un server WordPress (404 + excepție pe fiecare pagină)
     text = re.sub(r'<script[^>]*\sid="(?:swv-js|contact-form-7-js[\w-]*|wp-hooks-js|wp-i18n-js[\w-]*|mailpoet_public-js[\w-]*)"[^>]*>[\s\S]*?</script>\s*', "", text)
     text = re.sub(r"<link rel='stylesheet' id='mailpoet_public-css'[^>]*>\s*", "", text)
+    # fără urme WordPress: versiunea din <meta name="generator"> și stilurile pentru emoji (scriptul lor nu mai există)
+    text = re.sub(r'<meta name="generator" content="WordPress[^"]*"\s*/?>\s*', "", text)
+    text = re.sub(r'<style id="wp-emoji-styles-inline-css">[\s\S]*?</style>\s*', "", text)
     # UI-08: formularul de contact validează câmpurile obligatorii (replica.js oprește trimiterea)
     if "wpcf7-form" in text:
         text = text.replace('class="wpcf7-form init" aria-label', 'class="wpcf7-form init bx-validate" aria-label')
