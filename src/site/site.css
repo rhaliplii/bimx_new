@@ -3576,3 +3576,6 @@ a.bxd-news-i:focus-visible { border-color: #1DB0F0; }
 
 /* Lista intermediarilor admiși: linkul spre „Admiterea intermediarilor” rămâne în frază (tema face linkurile din bandă blocuri centrate) */
 .new_call_to_action p a { display: inline; font-size: inherit; line-height: inherit; font-weight: 600; color: #1EB1F1; }
+
+/* Centrul de descărcare: ancora #decizii-consiliu nu intră sub antetul fix */
+.categorie_documente[id] { scroll-margin-top: 100px; }

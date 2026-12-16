@@ -58,6 +58,7 @@ DOWNLOADS = [
     f"{UPLOADS}/2026/09/Regulile-PR-Final.pdf",
     f"{UPLOADS}/2026/09/Regulile-MTF-Final.pdf",
     None, None,                                              # regulamentul și procedura de atestare
+    f"{UPLOADS}/2026/12/Decizia-Consiliului-BIMx-nr-69-2026-admiterea-Participantilor.pdf",   # Deciziile Consiliului BIMx (cele mai recente primele)
     TARIFE, NOMENCLATOR,                                     # tarifele în vigoare; nomenclatorul abrogat
     None, None, None, None, None, None, None,                # formulare și contracte
     None, None,                                              # prezentări
