@@ -38,7 +38,7 @@ IDX = {"ro": 0, "en": 1, "ru": 2, "uk": 3}
 T = {
     "ro": {
         "ev_title": "Lansarea Consiliului Diasporei", "ev_when": "vineri, 18 decembrie 2026 · online", "ev_cta": "Înregistrare →", "ev_short": "18 dec",
-        "prelaunch": "Pre-lansare", "strip_text": "Tranzacționarea începe până la sfârșitul anului 2026", "licence": "Licență CNPF", "register": "vezi în registru", "prelaunch_title": "Tranzacționarea nu a început; platforma ARENA intră în producție la 1 octombrie 2026",
+        "live": "Piață deschisă", "live_text": "Tranzacționarea la BIMx a început pe 17 decembrie 2026", "prelaunch": "Pre-lansare", "strip_text": "Tranzacționarea începe până la sfârșitul anului 2026", "licence": "Licență CNPF", "register": "vezi în registru", "prelaunch_title": "Tranzacționarea nu a început; platforma ARENA intră în producție la 1 octombrie 2026",
         "lang": "Limba", "close": "Închideți căutarea", "search_hint": "Apăsați Esc pentru a închide",
         "about": "Bursa Internațională a Moldovei (BIMx) — o piață transparentă și reglementată din 2026.",
         "address": "str. Vlaicu Pârcălab 63, MD-2012, Chișinău, Republica Moldova",
@@ -76,7 +76,7 @@ T = {
     },
     "en": {
         "ev_title": "Launch of the Diaspora Council", "ev_when": "Friday, 18 December 2026 · online", "ev_cta": "Register →", "ev_short": "18 Dec",
-        "prelaunch": "Pre-launch", "strip_text": "Trading starts by the end of 2026", "licence": "CNPF licence", "register": "see the register", "prelaunch_title": "Trading has not started; the ARENA platform goes live on 1 October 2026",
+        "live": "Market open", "live_text": "Trading on BIMx began on 17 December 2026", "prelaunch": "Pre-launch", "strip_text": "Trading starts by the end of 2026", "licence": "CNPF licence", "register": "see the register", "prelaunch_title": "Trading has not started; the ARENA platform goes live on 1 October 2026",
         "lang": "Language", "close": "Close search", "search_hint": "Press Esc to close",
         "about": "Moldova International Stock Exchange (BIMx) — a transparent, regulated market since 2026.",
         "address": "63 Vlaicu Pârcălab St., MD-2012, Chișinău, Republic of Moldova",
@@ -114,7 +114,7 @@ T = {
     },
     "ru": {
         "ev_title": "Запуск Совета диаспоры", "ev_when": "пятница, 18 декабря 2026 г. · онлайн", "ev_cta": "Регистрация →", "ev_short": "18 дек.",
-        "prelaunch": "Подготовка к запуску", "strip_text": "Торги начнутся до конца 2026 года", "licence": "Лицензия НКФР", "register": "смотреть в реестре", "prelaunch_title": "Торги ещё не начались; платформа ARENA вводится в эксплуатацию 1 октября 2026 г.",
+        "live": "Рынок открыт", "live_text": "Торги на BIMx начались 17 декабря 2026 года", "prelaunch": "Подготовка к запуску", "strip_text": "Торги начнутся до конца 2026 года", "licence": "Лицензия НКФР", "register": "смотреть в реестре", "prelaunch_title": "Торги ещё не начались; платформа ARENA вводится в эксплуатацию 1 октября 2026 г.",
         "lang": "Язык", "close": "Закрыть поиск", "search_hint": "Нажмите Esc, чтобы закрыть",
         "about": "Международная фондовая биржа Молдовы (BIMx) — прозрачный регулируемый рынок с 2026 года.",
         "address": "ул. Влайку Пыркэлаб, 63, MD-2012, Кишинёв, Республика Молдова",
@@ -153,7 +153,7 @@ T = {
     },
     "uk": {
         "ev_title": "Запуск Ради діаспори", "ev_when": "п’ятниця, 18 грудня 2026 р. · онлайн", "ev_cta": "Реєстрація →", "ev_short": "18 груд.",
-        "prelaunch": "Підготовка до запуску", "strip_text": "Торги розпочнуться до кінця 2026 року", "licence": "Ліцензія НКФР", "register": "переглянути в реєстрі", "prelaunch_title": "Торги ще не розпочалися; платформа ARENA запрацює 1 жовтня 2026 р.",
+        "live": "Ринок відкрито", "live_text": "Торги на BIMx розпочалися 17 грудня 2026 року", "prelaunch": "Підготовка до запуску", "strip_text": "Торги розпочнуться до кінця 2026 року", "licence": "Ліцензія НКФР", "register": "переглянути в реєстрі", "prelaunch_title": "Торги ще не розпочалися; платформа ARENA запрацює 1 жовтня 2026 р.",
         "lang": "Мова", "close": "Закрити пошук", "search_hint": "Натисніть Esc, щоб закрити",
         "about": "Міжнародна фондова біржа Молдови (BIMx) — прозорий регульований ринок із 2026 року.",
         "address": "вул. Влайку Пиркелаб, 63, MD-2012, Кишинів, Республіка Молдова",
@@ -242,6 +242,22 @@ def lang_menu(pg, t):
             f'<ul class="bx-lang-menu" id="bx-lang-menu" hidden>{items}</ul></div>')
 
 
+# Lansarea tranzacționării: de la această oră (Moldova), în browser, fără un nou build: banda de stare trece la „Piață deschisă”
+# (elementele cu data-live primesc textul din atribut), iar elementele cu data-prelaunch (notificarea despre datele
+# demonstrative și fraza despre ARENA din subsol) dispar. După lansare, textele noi se pot scrie direct și scriptul se scoate.
+LAUNCH = "2026-12-17T10:00:00+02:00"
+LAUNCH_JS = ('<script>(function(){var t=Date.parse("' + LAUNCH + '");function go(){if(Date.now()<t)return;'
+             '[].forEach.call(document.querySelectorAll("[data-live]"),function(e){e.textContent=e.getAttribute("data-live");e.removeAttribute("data-live")});'
+             '[].forEach.call(document.querySelectorAll("[data-prelaunch]"),function(e){e.parentNode.removeChild(e)})}'
+             'window.bxLaunch=go;go();var d=t-Date.now();'
+             'if(d>0&&d<2e9)setTimeout(function(){go();window.dispatchEvent(new Event("resize"))},d+500)})()</script>')
+
+
+def prelaunch_sentence(copy):
+    """Fraza „Platforma ARENA intră în producție…; prima listare este planificată…” din nota de copyright, marcată ca să dispară la lansare."""
+    return re.sub(r"\s+([^.]*ARENA[\s\S]*)$", r'<span data-prelaunch> \1</span>', copy, count=1)
+
+
 def header(text, pg):
     t = T[pg.lang]
     h0 = text.find('<header id="masthead"')
@@ -256,9 +272,9 @@ def header(text, pg):
     # banda de stare deasupra meniului: pre-lansare (stânga) și licența CNPF cu link spre registru (dreapta)
     lic = f'{t["licence"]} {pick(pg.lang, "nr.", "No.", "№", "№")} {LICENCE_NO}' if LICENCE_NO else t["licence"]
     strip = (f'<div class="bx-status-strip"><div class="container bx-status-inner">'
-             f'<p class="bx-status-left"><span class="bx-status-dot" aria-hidden="true"></span><strong>{t["prelaunch"]}</strong>'
+             f'<p class="bx-status-left"><span class="bx-status-dot" aria-hidden="true"></span><strong data-live="{t["live"]}">{t["prelaunch"]}</strong>'
              f'<span class="bx-strip"><span class="bx-strip-move"><span class="bx-strip-item">'
-             f'<span class="bx-strip-text">{t["strip_text"]}</span></span></span></span></p>'
+             f'<span class="bx-strip-text" data-live="{t["live_text"]}">{t["strip_text"]}</span></span></span></span></p>'
              f'<a class="bx-status-right" href="{CNPF_REGISTER}" target="_blank" rel="noopener">{lic} — {t["register"]} ↗</a>'
              f'</div></div>')
     # banda evenimentului (Consiliul Diasporei, 18.12.2026), deasupra benzii de stare; după data evenimentului se ascunde singură
@@ -270,7 +286,7 @@ def header(text, pg):
              f'<a class="bx-ev-cta" href="{DIASPORA_FORM}" target="_blank" rel="noopener">{t["ev_cta"]}</a></div>'
              '<script>(function(b){if(b&&Date.now()>Date.parse(b.getAttribute("data-until")))b.remove()})'
              '(document.currentScript.previousElementSibling)</script>')
-    head = head.replace('<div class="header_mask">', event + strip + '\n    <div class="header_mask">', 1)
+    head = head.replace('<div class="header_mask">', event + strip + LAUNCH_JS + '\n    <div class="header_mask">', 1)
     # comutatorul RO/EN al temei originale (în meniul mobil) dispare: limba se alege din selectorul nou din antet
     head = re.sub(r'\s*<li id="menu-item-253"[^>]*class="pll-parent-menu-item[\s\S]*?</ul>\s*</li>', "", head, count=1)
     head = re.sub(r'(<li id="menu-item-252"[^>]*>[\s\S]*?</li>)', lambda m: menu_extras(pg, m.group(1)), head, count=1)
@@ -355,13 +371,14 @@ def footer(text, pg):
     </div>
     {resources}
     <div class="bx-f-partners"><h2>{t["partners"]}</h2><div>{partners}</div></div>
-    <div class="bx-f-disclaimer">{ICON_INFO}<p><strong>{t["disclaimer_h"]}.</strong> {t["disclaimer"]}</p></div>
+    <div class="bx-f-disclaimer" data-prelaunch>{ICON_INFO}<p><strong>{t["disclaimer_h"]}.</strong> {t["disclaimer"]}</p></div>
     <div class="bx-f-disclaimer bx-f-risk">{ICON_INFO}<p><strong>{t["risk_h"]}:</strong> {t["risk"]}</p></div>
     <div class="bx-f-bottom">
-      <p>{bottom.group(1).strip() if bottom else ""} <span class="bx-f-ai">{AI_NOTE[pg.lang]}</span></p>
+      <p>{prelaunch_sentence(bottom.group(1).strip()) if bottom else ""} <span class="bx-f-ai">{AI_NOTE[pg.lang]}</span></p>
       <div class="bx-f-bottom-links">{lang}</div>
     </div>
   </div>
+  <script>window.bxLaunch&&bxLaunch()</script>
   {modal.group(0) if modal else ""}
 '''
     return text[:f0] + new + text[f1:]

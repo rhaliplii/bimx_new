@@ -315,6 +315,38 @@ def _similar(item, lang, root):
     return "".join(cards)
 
 
+def _mobile_tables(text):
+    """Listele de instrumente (table.bx-adm cu emitent și instrument), pregătite pentru mobil, în limba paginii: fiecare valoare
+    primește eticheta coloanei (data-label), iar emitentul apare o singură dată, ca titlu de grup. Dacă toată lista are același
+    emitent și instrument, acestea trec în <caption>. Pe desktop tabelul rămâne complet (stilurile sunt în site.css)."""
+    def table(m):
+        html = m.group(0)
+        labels = re.findall(r"<th[^>]*>([\s\S]*?)</th>", html)
+        rows = [re.findall(r"<td[^>]*>([\s\S]*?)</td>", r) for r in re.findall(r"<tr[^>]*>([\s\S]*?)</tr>", html)]
+        rows = [r for r in rows if r]
+        # valoarea nominală („VN 20.000 lei”, ultima parte a denumirii): pe desktop trece pe rândul al doilea
+        for name in {r[1] for r in rows if ", " in r[1]}:
+            kind, nominal = name.rsplit(", ", 1)
+            if ", " in kind:                                     # „clasa I” nu se rupe pe două rânduri
+                kind = "&nbsp;".join(kind.rsplit(" ", 1))
+            html = html.replace(f"<td>{name}</td>", f'<td>{kind}<span class="bx-nv-s">, </span><span class="bx-nv">{nominal}</span></td>')
+        if len(rows) > 1 and len({tuple(r[:2]) for r in rows}) == 1:
+            html = html.replace('class="bx-vms bx-adm"', 'class="bx-vms bx-adm bx-adm-one"', 1)
+            return html.replace("<thead>", f"<caption><b>{rows[0][0]}</b> <span>{rows[0][1]}</span></caption><thead>", 1)
+        html = html.replace('class="bx-vms bx-adm"', 'class="bx-vms bx-adm bx-adm-g"', 1)
+        prev = [None]
+
+        def row(r):
+            cells = re.findall(r"<td[^>]*>([\s\S]*?)</td>", r.group(1))
+            if not cells:
+                return r.group(0)
+            first, prev[0] = cells[0] != prev[0], cells[0]
+            tds = "".join(f"<td>{c}</td>" if i < 2 else f'<td data-label="{_plain(labels[i])}">{c}</td>' for i, c in enumerate(cells))
+            return f'<tr{" class=" + chr(34) + "bx-first" + chr(34) if first else ""}>{tds}</tr>'
+        return re.sub(r"<tr[^>]*>([\s\S]*?)</tr>", row, html)
+    return re.sub(r'<table class="bx-vms bx-adm">[\s\S]*?</table>', table, text)
+
+
 def _redesign(text, lang, item, pdf_name):
     """Pagina comunicatului după macheta „E”: antet alb (tip · loc și dată, titlu, lead), textul pe o coloană cu „Despre BIMx”
     la final, cardul lateral (PDF + Distribuiți), comunicate similare și contactul pentru presă."""
@@ -375,7 +407,7 @@ def _redesign(text, lang, item, pdf_name):
             f'<section class="bx-pr-head"><div class="container">{crumbs}{meta}<h1>{title}</h1><p class="bx-pr-lead">{lead}</p>{byline}</div></section>'
             f'<div class="container bx-pr-main"><article class="bx-pr-article"><div class="bx-pr-text">{body}</div>{about}</article>{aside}</div>'
             f'{similar}{contact}</div>')
-    return text[:start] + page + text[end:]
+    return _mobile_tables(text[:start] + page + text[end:])
 
 
 def build_communiques():
