@@ -163,6 +163,8 @@ LOGOS = {
     "B.C. „Moldova-Agroindbank” S.A.": ("maib.svg", 156, 44, True),
     "B.C. „Victoriabank” S.A.": ("victoriabank.png", 172, 40, True),
 }
+# comunicatul de admitere al instrumentelor din 15.12.2026 (cuprinde toate cele 90); la o admitere nouă se dă com=… pe rând
+COM = "../2026/12/15/bimx-a-admis-90-de-instrumente-financiare-pe-piata-reglementata/index.html"
 # cele 3 emisiuni de stat admise înainte de 17.12.2026 (rămân neschimbate: graficul complet al plăților și comunicatul)
 VMS_OLD = [
     ("MD4004002763", "Obligațiuni de stat cu dobândă fixă, 2 ani", "7,75%", "09.10.2028",
@@ -210,7 +212,7 @@ def plural(n, adm=False):
     return f"{n} {de}emisiuni" + (" admise" if adm else "")
 
 
-def row(isin, instr, adm, rate=None, due=None, pay=None, com=None, shares=None, nominal=None, rate_now=None):
+def row(isin, instr, adm, rate=None, due=None, pay=None, com=COM, shares=None, nominal=None, rate_now=None):
     return dict(isin=isin, instr=instr, adm=adm, rate=rate, due=due, pay=pay, com=com, shares=shares, nominal=nominal,
                 rate_now=rate_now)
 

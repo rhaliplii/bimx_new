@@ -3477,6 +3477,8 @@ a.bxd-news-i:focus-visible { border-color: #1DB0F0; }
 .bx-iss-panels { margin-top: 20px; display: grid; gap: 24px; }
 .em-js .bx-iss-panels { gap: 0; }
 .bx-iss-panel[hidden] { display: none !important; }
+/* fiecare emitent e un bloc separat; panoul care îi grupează nu are chenar propriu */
+.em-panel.bx-iss-panel { overflow: visible; border: 0; border-radius: 0; background: none; }
 .bx-iss .bx-iss-ph { margin: 0 0 10px; font-size: 15px; font-weight: 600; color: #4A5080; }
 .em-js .bx-iss-ph { display: none; }
 .bx-iss .bx-iss-empty { margin: 0 !important; padding: 28px 24px; border: 1px dashed #C9CDDC; border-radius: 12px; background: #fff; font-size: 15px; color: #4A5080; text-align: center; }
@@ -3507,6 +3509,11 @@ a.bxd-news-i:focus-visible { border-color: #1DB0F0; }
 .bx-iss-rate-now { display: block; margin-top: 4px; font-size: 15px; line-height: 22px; font-weight: 600; color: #141A4F; }
 .bx-iss-t .bx-iss-pay { display: grid; grid-template-columns: auto auto; column-gap: 14px; justify-content: start; font-size: 13px; line-height: 20px; color: #4A5080; }
 .bx-iss-t a, .bx-iss-em > a { color: #1DB0F0; font-weight: 500; }
+/* „Comunicat”: deschide altă pagină, deci e subliniat mereu și are hover propriu, separat de cel al rândului (care deschide documentele) */
+.bx-iss .bx-iss-t td > a { display: inline-block; margin: -9px -12px; padding: 9px 12px; border-radius: 8px; text-decoration: underline 1px rgba(29, 176, 240, .5) !important;
+  text-underline-offset: 4px; transition: background-color .15s, text-decoration-color .15s; }
+.bx-iss .bx-iss-t td > a:focus-visible { outline: 2px solid #1DB0F0; outline-offset: -2px; }
+@media (hover: hover) { .bx-iss .bx-iss-t td > a:hover { background: #E3F4FD; text-decoration: underline 2px currentColor !important; } }
 .bx-iss-cards { display: none; }
 .bx-iss .bx-iss-note { margin: 16px 0 0 !important; font-size: 14px; line-height: 20px; color: #4A5080; }
 /* bannerul de contact, ca pe Admiterea emitenților */
@@ -3595,9 +3602,11 @@ a.bxd-news-i:focus-visible { border-color: #1DB0F0; }
 .em-js .bx-iss-has { cursor: pointer; }
 .bx-iss-t td.bx-iss-tc { width: 32px; text-align: right; }
 .bx-iss .bx-iss-tg { display: none; }
-.em-js .bx-iss-tg { display: inline-block; flex: none; width: 32px; height: 32px; margin: -5px 0; padding: 0; border: 0 !important; border-radius: 8px; cursor: pointer;
-  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9h12l-6 7z' fill='%23141A4F'/%3E%3C/svg%3E") center / 20px no-repeat !important; }
-.em-js .bx-iss-tg[aria-expanded="true"] { transform: rotate(180deg); }
+.em-js .bx-iss-tg { display: inline-block; flex: none; width: 32px; height: 32px; margin: -5px 0; padding: 0; border: 1px solid #D5DAE8 !important; border-radius: 50%; cursor: pointer;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141A4F' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9.5 6 6 6-6'/%3E%3C/svg%3E") center / 18px no-repeat !important;
+  transition: transform .2s, border-color .15s, background-color .15s; }
+.em-js .bx-iss-tg[aria-expanded="true"] { transform: rotate(180deg); border-color: #1DB0F0 !important; background-color: #E3F4FD !important; }
+@media (prefers-reduced-motion: reduce) { .em-js .bx-iss-tg { transition: none; } }
 .bx-iss .bx-iss-tg:focus-visible { outline: 2px solid #1DB0F0; outline-offset: 1px; }
 .bx-iss-t tr.bx-iss-has.is-open td { border-bottom-color: transparent; background: #F7F8FB; }
 .bx-iss-t tr.bx-iss-dr td { padding-top: 0; padding-bottom: 20px; background: #F7F8FB; }
@@ -3610,10 +3619,14 @@ a.bxd-news-i:focus-visible { border-color: #1DB0F0; }
 .bx-iss-pdf { flex: none; color: #1580B8; }
 .bx-iss-ds { font-size: 13px; font-weight: 400; color: #4A5080; white-space: nowrap; }
 .bx-iss .bx-iss-dl a:hover .bx-iss-dn { color: #1580B8; text-decoration: underline; text-underline-offset: 3px; }
-@media (hover: hover) { .em-js .bx-iss-t tr.bx-iss-has:hover td { background: #F7F8FB; } }
+@media (hover: hover) {
+  .em-js .bx-iss-t tr.bx-iss-has:not(:has(td > a:hover)):hover td { background: #F7F8FB; }
+  .bx-iss .bx-iss-t tr:not(.is-open):has(td > a:hover) td { background: #fff !important; }
+  .em-js tr.bx-iss-has:not(:has(td > a:hover)):hover .bx-iss-tg { border-color: #1DB0F0 !important; background-color: #E3F4FD !important; }
+}
 @media (max-width: 767px) {
   .bx-iss .bx-iss-em-h { align-items: center; }
-  .bx-iss .bx-iss-em-h .bx-iss-tg { margin: -5px -6px -5px 8px; }
+  .bx-iss .bx-iss-em-h .bx-iss-tg { width: 28px; height: 28px; margin: -6px 0 0 8px; background-size: 16px !important; }
   .bx-iss-em-h span { margin-left: auto; }
   .bx-iss .bx-iss-dm { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: #F7F8FB; gap: 12px; cursor: default; }
   .bx-iss .bx-iss-dm a { min-height: 44px; box-sizing: border-box; padding: 10px 0; font-size: 14px; }

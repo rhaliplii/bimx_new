@@ -117,7 +117,7 @@ def add_instrument_docs(text, pg, size):
         return s[:s.rindex("</div>")] + f'<div class="bx-iss-dl bx-iss-dm" id="{did}">{_list(cats, pg, size)}</div>\n</div>'
 
     text = re.sub(r'<table class="bx-iss-t">[\s\S]*?</table>', table, text)
-    return re.sub(r'<div class="bx-iss-em"((?: data-due="[^"]*")?)>\s*<p class="bx-iss-em-h"><b>(\w+)</b>[\s\S]*?</dl>(?:\s*<a [^>]*>[^<]*</a>)?\s*</div>', mobile, text)
+    return re.sub(r'<div class="bx-iss-em"((?: data-due="[^"]*")?)>\s*<p class="bx-iss-em-h"><b>(\w+)</b>[\s\S]*?</dl>(?:\s*<a [^>]*>[^<]*(?:<span[^>]*>[^<]*</span>)?</a>)?\s*</div>', mobile, text)
 
 
 def add_decisions(text, pg, size):

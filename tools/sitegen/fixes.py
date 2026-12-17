@@ -1218,6 +1218,9 @@ def fix_downloads(text, pg):
         text = text[:start] + body + text[end:]
         if pg.lang == "ro":                                  # deciziile Organului executiv: doar în română
             text = issuer_docs.add_decisions(text, pg, human_size)
+    if pg.key == "lista-emitentilor":                        # „Comunicat” (și pe mobil): filă nouă, ca lista să rămână deschisă
+        text = re.sub(r'(<td><a |</dl>\s*<a )(href="[^"]*/20\d\d/\d\d/\d\d/[^"]*")>([^<]*)</a>',
+                      lambda m: f'{m.group(1)}{m.group(2)} target="_blank" rel="noopener">{m.group(3)}<span class="screen-reader-text"> {pg.t["new_tab"]}</span></a>', text)
     if pg.key == "lista-emitentilor" and pg.lang == "ro":    # documentele instrumentelor: doar în română
         text = issuer_docs.add_instrument_docs(text, pg, human_size)
     if pg.key == "regulamente-si-acte-normative":
