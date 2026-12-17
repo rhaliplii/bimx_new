@@ -81,7 +81,7 @@ PRINT_CSS = """
 @page :first { @top-left { content: none; border: 0; } @top-right { content: none; border: 0; } }
 html, body { margin: 0; background: #fff; }
 body { font: 10.5pt/1.55 Prompt, sans-serif; color: #1F2333; }
-a { color: #0E5E8C; text-decoration: none; }
+a { color: #1DB0F0; text-decoration: none; }
 .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 18pt; }
 .head img { height: 30pt; width: auto; }
 .head div { text-align: right; font-size: 8.5pt; line-height: 1.5; color: #4A4F63; white-space: pre-line; }
@@ -101,6 +101,7 @@ h1 { margin: 10pt 0 14pt; font-size: 16.5pt; line-height: 1.3; font-weight: 700;
 /* tabelul vertical (o singură emisiune): denumirea pe rând (th în tbody), valoarea alături, aliniate la stânga */
 .text tbody th { width: 38%%; padding: 5pt 8pt; text-align: left; font-size: 9pt; line-height: 1.4; }
 .text tbody th + td { padding: 5pt 8pt; text-align: left; font-size: 9.5pt; line-height: 1.45; }
+.text table:has(tbody th) thead th { padding: 5pt 8pt; text-align: left; font-size: 9pt; }
 .text blockquote { margin: 10pt 0; padding-left: 12pt; border-left: 2pt solid #1DB0F0; }
 .text p.bx-quote { margin: 12pt 0; padding-left: 11pt; border-left: 1.5pt solid #1DB0F0; break-inside: avoid; }
 .text p.bx-quote em, .text blockquote p { font-style: italic; }
@@ -372,6 +373,8 @@ def _redesign(text, lang, item, pdf_name):
     # sub lead, deasupra liniei: doar locul și data („Chișinău, 5 octombrie 2026”)
     byline = f'<p class="bx-pr-byline"><span>{place}</span></p>'
     body = _clean(body.group(1))
+    # subtitlul comunicatului, dacă e chiar lead-ul, nu se repetă în text (în PDF rămâne, acolo nu există lead)
+    body = re.sub(rf'^\s*<p[^>]*>\s*<strong>{re.escape(lead)}</strong>\s*</p>\s*', "", body)
     styles = "".join(re.findall(r"<style>[\s\S]*?</style>", old))   # stilurile temei din bloc (ticker) rămân
     # breadcrumb-ul original al paginii (Acasă › Noutăți & Comunicate › titlul scurt), în stilul antetului alb
     ul = re.search(r'<ul class="breadcrumbs">([\s\S]*?)</ul>', old).group(1)

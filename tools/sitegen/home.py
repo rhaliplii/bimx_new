@@ -99,6 +99,10 @@ def paths_section(pg):
 
 # Știrile de pe prima pagină: titlu și categorie reale pentru fiecare articol (după adresă), în RO și EN
 NEWS_EDIT = {
+    "deschide-prima-sedinta": (("Evenimente", "Bursa Internațională a Moldovei deschide prima ședință de tranzacționare"),
+                              ("Events", "Moldova International Stock Exchange opens its first trading session"),
+                              ("События", "Международная фондовая биржа Молдовы открывает первую торговую сессию"),
+                              ("Події", "Міжнародна фондова біржа Молдови відкриває першу торгову сесію")),
     "statul-investeste-inca": (("Acționari", "Statul investește încă 5,9 milioane de lei în Bursa Internațională a Moldovei"),
                                ("Shareholders", "State invests a further MDL 5.9 million in the Moldova International Stock Exchange"),
                                ("Акционеры", "Государство инвестирует ещё 5,9 млн леев в Международную фондовую биржу Молдовы"),
@@ -163,6 +167,11 @@ NEWS_EDIT = {
 
 # rezumatul complet al articolului principal (fără trunchiere „…”)
 NEWS_EXCERPT = {
+    "deschide-prima-sedinta": (
+        "Bursa Internațională a Moldovei (BIMx) deschide astăzi, 17 decembrie, la ora 10:00, prima ședință de tranzacționare. Prin intermediarii autorizați admiși la bursă, investitorii pot plasa ordine de cumpărare și vânzare pentru acțiunile maib și Victoriabank, precum și pentru 25 de emisiuni de obligațiuni maib, cu scadențe în 2027, 2028 și 2029. Ceremonia oficială de lansare a tranzacționării va avea loc în aceeași zi, la ora 12:30.",
+        "The Moldova International Stock Exchange (BIMx) opens its first trading session today, 17 December, at 10:00. Through the authorised intermediaries admitted to the exchange, investors can place buy and sell orders for maib and Victoriabank shares, as well as for 25 issues of maib bonds maturing in 2027, 2028 and 2029. The official ceremony marking the launch of trading will take place on the same day, at 12:30.",
+        "Международная фондовая биржа Молдовы (BIMx) открывает сегодня, 17 декабря, в 10:00 первую торговую сессию. Через уполномоченных посредников, допущенных к бирже, инвесторы могут подавать заявки на покупку и продажу акций maib и Victoriabank, а также облигаций maib 25 выпусков со сроками погашения в 2027, 2028 и 2029 годах. Официальная церемония запуска торгов состоится в тот же день в 12:30.",
+        "Міжнародна фондова біржа Молдови (BIMx) відкриває сьогодні, 17 грудня, о 10:00 першу торгову сесію. Через уповноважених посередників, допущених до біржі, інвестори можуть подавати заявки на купівлю та продаж акцій maib і Victoriabank, а також облігацій maib 25 випусків зі строками погашення у 2027, 2028 і 2029 роках. Офіційна церемонія запуску торгів відбудеться того самого дня о 12:30."),
     "statul-investeste-inca": (
         "Guvernul a aprobat, la inițiativa Agenției Proprietății Publice, alocarea a 5 milioane 895 de mii de lei pentru majorarea capitalului social al Bursei Internaționale a Moldovei (BIMx). Lansarea tranzacțiilor bursiere este planificată pentru 17 decembrie.",
         "At the initiative of the Public Property Agency, the Government has approved the allocation of MDL 5,895,000 to increase the share capital of the Moldova International Stock Exchange (BIMx). The launch of exchange trading is planned for 17 December.",
@@ -270,7 +279,9 @@ LATEST = [("2026/09/28/bimx-a-initiat-procesul-de-admitere-a-participantilor/ind
           ("2026/12/15/bimx-a-admis-90-de-instrumente-financiare-pe-piata-reglementata/index.html",
            ("15 decembrie 2026", "15 December 2026", "15 декабря 2026", "15 грудня 2026")),
           ("2026/12/16/statul-investeste-inca-5-9-milioane-de-lei-in-bursa-internationala-a-moldovei/index.html",
-           ("16 decembrie 2026", "16 December 2026", "16 декабря 2026", "16 грудня 2026"))]
+           ("16 decembrie 2026", "16 December 2026", "16 декабря 2026", "16 грудня 2026")),
+          ("2026/12/17/bursa-internationala-a-moldovei-deschide-prima-sedinta-de-tranzactionare/index.html",
+           ("17 decembrie 2026", "17 December 2026", "17 декабря 2026", "17 грудня 2026"))]
 
 
 def feature_latest(block, lang, latest):

@@ -2414,6 +2414,8 @@ footer.site-footer.bx-footer .bx-f-partners + .bx-f-risk { padding-top: 24px; } 
 /* <pre> din textele comunicatelor („Pentru detalii: …”): stilul original al temei, cu fontul site-ului */
 .bx-pr-text pre { margin: 0 0 12px; font-family: inherit; font-weight: 700; font-size: 16px; line-height: 20px; color: #6A7181; white-space: pre-wrap; background: none; padding: 0; }
 .bx-pr-text pre a { text-decoration: underline !important; }
+.bx-pr-text p a { color: #1DB0F0; text-decoration: underline !important; text-underline-offset: 3px; }
+.bx-pr-text figure.wp-block-table table.bx-vms-v thead th:last-child { border-right: 0; }
 
 /* =====================================================================================================
    „Tarifele Bursei” (sitegen/tariffs.py): tabelul din Nomenclator, cu secțiunile A–E ca în PDF, și descărcarea PDF

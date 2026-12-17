@@ -33,6 +33,11 @@ CATS = {
 # comunicatele BIMx, de la cel mai nou: (cale, dată, categorie, cheia din home.NEWS_EDIT, rezumat RO/EN/RU/UK, fotografie)
 # fotografia (fișier, text alternativ, legendă) apare doar în articol și ca imagine de partajare, nu în listă
 NEWS = [
+    ("2026/12/17/bursa-internationala-a-moldovei-deschide-prima-sedinta-de-tranzactionare", "2026-12-17", "evenimente", "deschide-prima-sedinta",
+     ("Investitorii pot tranzacționa acțiunile maib și Victoriabank, precum și 25 de emisiuni de obligațiuni maib.",
+      "Investors can trade maib and Victoriabank shares, as well as 25 issues of maib bonds.",
+      "Инвесторы могут торговать акциями maib и Victoriabank, а также облигациями maib 25 выпусков.",
+      "Інвестори можуть торгувати акціями maib і Victoriabank, а також облігаціями maib 25 випусків."), None),
     ("2026/12/16/statul-investeste-inca-5-9-milioane-de-lei-in-bursa-internationala-a-moldovei", "2026-12-16", "actionari", "statul-investeste-inca",
      ("Guvernul a aprobat alocarea a 5,895 milioane de lei pentru majorarea capitalului social al BIMx. Statul își menține participația, în condiții egale cu ceilalți acționari.",
       "The Government has approved the allocation of MDL 5.895 million to increase the share capital of BIMx. The State maintains its holding on equal terms with the other shareholders.",
