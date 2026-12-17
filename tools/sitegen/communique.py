@@ -39,22 +39,19 @@ T = {   # textele, în ordinea ro, en, ru, uk
     "page": ("Pagina \" counter(page) \" din \" counter(pages)", "Page \" counter(page) \" of \" counter(pages)",
              "Страница \" counter(page) \" из \" counter(pages)", "Сторінка \" counter(page) \" з \" counter(pages)"),
     "about_t": ("Despre BIMx", "About BIMx", "О BIMx", "Про BIMx"),
-    "about": (
-        "Bursa Internațională a Moldovei (BIMx) este operator de piață licențiat de Comisia Națională a Pieței Financiare (CNPF) "
-        "la 21 august 2026 pentru Piața Reglementată și sistemul multilateral de tranzacționare (MTF). Acționariatul reunește zece "
-        "entități instituționale din Republica Moldova și România; Bursa de Valori București (BVB) este acționar și partener strategic.",
-        "Moldova International Stock Exchange (BIMx) is a market operator licensed by the National Commission for Financial Markets "
-        "(CNPF) on 21 August 2026 for the Regulated Market and the multilateral trading facility (MTF). Its shareholders are ten "
-        "institutional entities from the Republic of Moldova and Romania; the Bucharest Stock Exchange (BVB) is a shareholder and "
-        "strategic partner.",
-        "Международная фондовая биржа Молдовы (BIMx) — оператор рынка, лицензированный Национальной комиссией по финансовому рынку "
-        "(НКФР) 21 августа 2026 г. для регулируемого рынка и многосторонней торговой системы (MTF). Акционерами являются десять "
-        "институциональных организаций из Республики Молдова и Румынии; Бухарестская фондовая биржа (BVB) — акционер и "
-        "стратегический партнёр.",
-        "Міжнародна фондова біржа Молдови (BIMx) — оператор ринку, ліцензований Національною комісією з фінансового ринку (НКФР) "
-        "21 серпня 2026 р. для регульованого ринку та багатосторонньої торговельної системи (MTF). Акціонерами є десять "
-        "інституційних організацій з Республіки Молдова та Румунії; Бухарестська фондова біржа (BVB) — акціонер і стратегічний "
-        "партнер."),
+    "about": (   # textul din comunicatul de lansare (17.12.2026), sub toate comunicatele
+        "BIMx deține licența de operator de piață și autorizațiile pentru administrarea pieței reglementate și sistemului multilateral "
+        "de tranzacționare, acordate de Comisia Națională a Pieței Financiare. Prin dezvoltarea infrastructurii bursiere, BIMx urmărește "
+        "să conecteze piața de capital din Republica Moldova cu piețele europene.",
+        "BIMx holds the market operator licence and the authorisations to operate the regulated market and the multilateral trading "
+        "facility, granted by the National Commission for Financial Markets. By developing the exchange infrastructure, BIMx aims to "
+        "connect the capital market of the Republic of Moldova with European markets.",
+        "BIMx имеет лицензию оператора рынка и разрешения на управление регулируемым рынком и многосторонней торговой системой, выданные "
+        "Национальной комиссией по финансовому рынку. Развивая биржевую инфраструктуру, BIMx стремится соединить рынок капитала "
+        "Республики Молдова с европейскими рынками.",
+        "BIMx має ліцензію оператора ринку та дозволи на управління регульованим ринком і багатосторонньою торговельною системою, видані "
+        "Національною комісією з фінансового ринку. Розвиваючи біржову інфраструктуру, BIMx прагне поєднати ринок капіталу Республіки "
+        "Молдова з європейськими ринками."),
 }
 
 ICON_DOWNLOAD = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
