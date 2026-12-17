@@ -99,6 +99,10 @@ def paths_section(pg):
 
 # Știrile de pe prima pagină: titlu și categorie reale pentru fiecare articol (după adresă), în RO și EN
 NEWS_EDIT = {
+    "a-lansat-tranzactionarea": (("Evenimente", "BIMx a lansat tranzacționarea și a înregistrat primele tranzacții"),
+                                ("Events", "BIMx launches trading and records its first transactions"),
+                                ("События", "BIMx запустила торги и зарегистрировала первые сделки"),
+                                ("Події", "BIMx запустила торги та зареєструвала перші угоди")),
     "deschide-prima-sedinta": (("Evenimente", "Bursa Internațională a Moldovei deschide prima ședință de tranzacționare"),
                               ("Events", "Moldova International Stock Exchange opens its first trading session"),
                               ("События", "Международная фондовая биржа Молдовы открывает первую торговую сессию"),
@@ -167,6 +171,11 @@ NEWS_EDIT = {
 
 # rezumatul complet al articolului principal (fără trunchiere „…”)
 NEWS_EXCERPT = {
+    "a-lansat-tranzactionarea": (
+        "Bursa Internațională a Moldovei (BIMx) a deschis astăzi, la ora 10:00, prima ședință de tranzacționare pe Piața Reglementată, în cadrul căreia au fost realizate și primele tranzacții. Lansarea tranzacționării și listarea celor doi emitenți, MAIB și Victoriabank, au fost marcate printr-o ceremonie simbolică de sunare a clopotului bursier.",
+        "The Moldova International Stock Exchange (BIMx) today opened, at 10:00, its first trading session on the Regulated Market, during which the first transactions were also carried out. The launch of trading and the listing of the two issuers, MAIB and Victoriabank, were marked by a symbolic ringing of the exchange bell.",
+        "Международная фондовая биржа Молдовы (BIMx) сегодня в 10:00 открыла первую торговую сессию на Регулируемом рынке, в ходе которой были заключены и первые сделки. Запуск торгов и листинг двух эмитентов, MAIB и Victoriabank, были отмечены символической церемонией удара в биржевой колокол.",
+        "Міжнародна фондова біржа Молдови (BIMx) сьогодні о 10:00 відкрила першу торгову сесію на Регульованому ринку, під час якої було укладено й перші угоди. Запуск торгів і лістинг двох емітентів, MAIB і Victoriabank, було відзначено символічною церемонією удару в біржовий дзвін."),
     "deschide-prima-sedinta": (
         "Bursa Internațională a Moldovei (BIMx) deschide astăzi, 17 decembrie, la ora 10:00, prima ședință de tranzacționare. Prin intermediarii autorizați admiși la bursă, investitorii pot plasa ordine de cumpărare și vânzare pentru acțiunile maib și Victoriabank, precum și pentru 25 de emisiuni de obligațiuni maib, cu scadențe în 2027, 2028 și 2029. Ceremonia oficială de lansare a tranzacționării va avea loc în aceeași zi, la ora 12:30.",
         "The Moldova International Stock Exchange (BIMx) opens its first trading session today, 17 December, at 10:00. Through the authorised intermediaries admitted to the exchange, investors can place buy and sell orders for maib and Victoriabank shares, as well as for 25 issues of maib bonds maturing in 2027, 2028 and 2029. The official ceremony marking the launch of trading will take place on the same day, at 12:30.",
@@ -281,6 +290,8 @@ LATEST = [("2026/09/28/bimx-a-initiat-procesul-de-admitere-a-participantilor/ind
           ("2026/12/16/statul-investeste-inca-5-9-milioane-de-lei-in-bursa-internationala-a-moldovei/index.html",
            ("16 decembrie 2026", "16 December 2026", "16 декабря 2026", "16 грудня 2026")),
           ("2026/12/17/bursa-internationala-a-moldovei-deschide-prima-sedinta-de-tranzactionare/index.html",
+           ("17 decembrie 2026", "17 December 2026", "17 декабря 2026", "17 грудня 2026")),
+          ("2026/12/17/bimx-a-lansat-tranzactionarea-si-a-inregistrat-primele-tranzactii/index.html",
            ("17 decembrie 2026", "17 December 2026", "17 декабря 2026", "17 грудня 2026"))]
 
 
