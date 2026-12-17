@@ -34,10 +34,10 @@ CATS = {
 # fotografia (fișier, text alternativ, legendă) apare doar în articol și ca imagine de partajare, nu în listă
 NEWS = [
     ("2026/12/17/bimx-a-lansat-tranzactionarea-si-a-inregistrat-primele-tranzactii", "2026-12-17", "evenimente", "a-lansat-tranzactionarea",
-     ("Investitorii pot cumpăra și vinde acțiuni MAIB și Victoriabank, precum și 25 de emisiuni de obligațiuni MAIB, pe Piața Reglementată.",
-      "Investors can buy and sell MAIB and Victoriabank shares, as well as 25 issues of MAIB bonds, on the Regulated Market.",
-      "Инвесторы могут покупать и продавать на Регулируемом рынке акции MAIB и Victoriabank, а также облигации MAIB 25 выпусков.",
-      "Інвестори можуть купувати й продавати на Регульованому ринку акції MAIB і Victoriabank, а також облігації MAIB 25 випусків."), None),
+     ("Investitorii pot cumpăra și vinde acțiuni maib și Victoriabank, precum și 25 de emisiuni de obligațiuni maib, pe Piața Reglementată.",
+      "Investors can buy and sell maib and Victoriabank shares, as well as 25 issues of maib bonds, on the Regulated Market.",
+      "Инвесторы могут покупать и продавать на Регулируемом рынке акции maib и Victoriabank, а также облигации maib 25 выпусков.",
+      "Інвестори можуть купувати й продавати на Регульованому ринку акції maib і Victoriabank, а також облігації maib 25 випусків."), None),
     ("2026/12/17/bursa-internationala-a-moldovei-deschide-prima-sedinta-de-tranzactionare", "2026-12-17", "evenimente", "deschide-prima-sedinta",
      ("Investitorii pot tranzacționa acțiunile maib și Victoriabank, precum și 25 de emisiuni de obligațiuni maib.",
       "Investors can trade maib and Victoriabank shares, as well as 25 issues of maib bonds.",
