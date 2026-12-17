@@ -3,8 +3,9 @@
 Sursa: docs/lansare/Instructiuni_programator_Actualizare_site_lansare.docx (sarcinile cu termenul 17.12.2026, ora 10:00).
 Textele românești sunt cele din document; [[pagină|text]] devine link spre pagină.
 
-Rapoartele zilnice (pagina „Rapoarte proprii BIMx”): se pune fișierul Raport_zilnic_ZZ.LL.AAAA.pdf în
-src/bimx-mirror/shared/wp-content/uploads/rapoarte-zilnice/ și se rulează build-ul; lista se face singură, cele mai noi primele.
+Rapoartele zilnice (pagina „Rapoarte proprii BIMx”): python3 tools/raport_zilnic.py <exportul Excel al ședinței> scrie fișierul
+Raport_zilnic_ZZ.LL.AAAA.pdf în src/bimx-mirror/shared/wp-content/uploads/rapoarte-zilnice/; lista se face singură la build, cele mai
+noi primele. Filtrul pe lună apare de la primul raport.
 """
 import re
 
@@ -133,26 +134,49 @@ DAILY_P = ("Raportul zilnic de tranzacționare se publică după închiderea fie
            "The daily trading report is published after the close of each session.",
            "Ежедневный отчёт о торгах публикуется после закрытия каждой сессии.",
            "Щоденний звіт про торги публікується після закриття кожної сесії.")
-DAILY_ITEM = ("Ședința din {d}", "Session of {d}", "Сессия от {d}", "Сесія від {d}")
+DAILY_ITEM = ("Raport zilnic de tranzacționare", "Daily trading report", "Ежедневный отчёт о торгах", "Щоденний звіт про торги")
+DAILY_MONTH = ("Luna", "Month", "Месяц", "Місяць")
+DAILY_ALL = ("Toate", "All", "Все", "Усі")
+MONTH_NAMES = (   # la nominativ, pentru filtru
+    ("ianuarie", "februarie", "martie", "aprilie", "mai", "iunie", "iulie", "august", "septembrie", "octombrie", "noiembrie", "decembrie"),
+    ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"),
+    ("январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"),
+    ("січень", "лютий", "березень", "квітень", "травень", "червень", "липень", "серпень", "вересень", "жовтень", "листопад", "грудень"))
+DAILY_JS = ('<script>(function(s){var b=document.getElementById("rapoarte-zilnice");s.closest(".bx-daily-f").hidden=false;'
+            's.addEventListener("change",function(){b.querySelectorAll("li").forEach(function(l){l.hidden=!!s.value&&l.getAttribute("data-m")!==s.value})})})'
+            '(document.getElementById("bx-daily-m"))</script>')
 
 
 def daily_reports(text, pg, size):
     from .issuer_docs import PDF_ICON
+    from .news import date_parts
     i = IDX[pg.lang]
     files = []
     for f in (DIST / DAILY).glob("*.pdf"):
         m = re.search(r"(\d{2})\.(\d{2})\.(\d{4})\.pdf$", f.name)
         if not m:
             raise ValueError(f"raport zilnic fără dată în nume (ZZ.LL.AAAA): {f.name}")
-        files.append((m.group(3) + m.group(2) + m.group(1), f"{m.group(1)}.{m.group(2)}.{m.group(3)}", f.name))
+        files.append((f"{m.group(3)}-{m.group(2)}-{m.group(1)}", f.name))
+    files.sort(reverse=True)
     items = "".join(
-        f'<li><a href="{pg.asset(f"{DAILY}/{name}")}" target="_blank" rel="noopener">{PDF_ICON}<span class="bx-iss-dn">{DAILY_ITEM[i].format(d=d)} '
-        f'<span class="bx-iss-ds">PDF, {size(f"{DAILY}/{name}", pg.lang)}</span><span class="screen-reader-text"> {pg.t["new_tab"]}</span></span></a></li>'
-        for _, d, name in sorted(files, reverse=True))
-    body = f"<ul>{items}</ul>" if items else f"<p>{DAILY_P[i]}</p>"
+        f'<li data-m="{iso[:7]}"><a href="{pg.asset(f"{DAILY}/{name}")}" target="_blank" rel="noopener">'
+        f'<time class="bx-daily-d" datetime="{iso}">{date_parts(iso, pg.lang)[1]}</time>{PDF_ICON}<span class="bx-iss-dn">{DAILY_ITEM[i]}</span> '
+        f'<span class="bx-iss-ds">PDF, {size(f"{DAILY}/{name}", pg.lang)}</span><span class="screen-reader-text"> {pg.t["new_tab"]}</span></a></li>'
+        for iso, name in files)
+    months = sorted({iso[:7] for iso, _ in files}, reverse=True)
+    pick = js = ""
+    if months:
+        opts = "".join(f'<option value="{m}">{MONTH_NAMES[i][int(m[5:]) - 1].capitalize()} {m[:4]}</option>' for m in months)
+        pick = f'<label class="bx-daily-f" hidden>{DAILY_MONTH[i]} <select id="bx-daily-m"><option value="">{DAILY_ALL[i]}</option>{opts}</select></label>'
+        js = DAILY_JS
     block = (f'<div class="container"><section class="bx-daily" id="rapoarte-zilnice" aria-labelledby="bx-daily-h">'
-             f'<h2 id="bx-daily-h">{DAILY_H[i]}</h2>{body}</section></div>\n')
-    return sub1(r'(?=<hr>\s*<div class="publicatii_bimx">)', block, text)
+             f'<div class="bx-daily-t"><div><h2 id="bx-daily-h">{DAILY_H[i]}</h2><p>{DAILY_P[i]}</p></div>{pick}</div>'
+             f'{f"<ul>{items}</ul>" if items else ""}</section>{js}</div>\n')
+    text = sub1(r'(?=<hr>\s*<div class="publicatii_bimx">)', block, text)
+    if files:                                       # rapoartele se publică: blocul „Stare: În pregătire” dispare, cu linia lui
+        text = sub1(r'<hr>\s*<div class="container">\s*(?=<div class="date_section bx-status-block">)', "<!--stare-->", text)
+        text = sub1(r"<!--stare-->\s*</div>", "", drop_div(text, '<div class="date_section bx-status-block">'))
+    return text
 
 
 def apply_launch(text, pg, size):
