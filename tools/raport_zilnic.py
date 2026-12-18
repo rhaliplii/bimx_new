@@ -54,7 +54,10 @@ def read(path):
     z = zipfile.ZipFile(path)
     shared = [html.unescape("".join(re.findall(r"<t(?: [^>]*)?>(.*?)</t>", s, flags=re.S)))
               for s in re.findall(r"<si>(.*?)</si>", z.read("xl/sharedStrings.xml").decode("utf-8"), flags=re.S)]
-    rid = re.search(r'<sheet name="summary"[^>]*r:id="(\w+)"', z.read("xl/workbook.xml").decode("utf-8")).group(1)
+    m = re.search(r'<sheet name="summary[^"]*"[^>]*r:id="(\w+)"', z.read("xl/workbook.xml").decode("utf-8"), flags=re.I)
+    if not m:
+        raise SystemExit("Nu găsesc foaia „summary” în export")
+    rid = m.group(1)
     rel = next(r for r in re.findall(r"<Relationship [^>]*>", z.read("xl/_rels/workbook.xml.rels").decode("utf-8")) if f'Id="{rid}"' in r)
     sheet = z.read("xl/" + re.search(r'Target="([^"]+)"', rel).group(1)).decode("utf-8")
     rows = []
@@ -130,7 +133,7 @@ def main(path):
     if len(days) != 1:
         raise SystemExit(f"Fișierul trebuie să conțină o singură zi; are: {sorted(map(str, days))}")
     day = moment(rows[0]["Date"])
-    if f"{day:%d.%m.%Y}" not in Path(path).name:
+    if f"{day:%d.%m.%Y}" not in Path(path).name and f"{day:%d%m%Y}" not in Path(path).name:
         raise SystemExit(f"Data din fișier ({day:%d.%m.%Y}) nu e cea din numele lui: {Path(path).name}")
     chrome = find_chrome()
     if not chrome:
