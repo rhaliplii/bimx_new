@@ -49,6 +49,11 @@ SECTIONS = {
          "Зведені дані за попередній місяць із коментарем про ринок, динамікою за сегментами та важливими корпоративними подіями, які публікуються до 10-го числа наступного місяця.")),
 }
 DAILY_ITEM = ("Raport zilnic de tranzacționare", "Daily trading report", "Ежедневный отчёт о торгах", "Щоденний звіт про торги")
+# rapoartele unei zile, în ordinea de pe rând: începutul numelui fișierului → denumirea
+DAILY_KINDS = (
+    ("Raport_zilnic", DAILY_ITEM),
+    ("Ordine_active", ("Ordine active", "Outstanding orders", "Активные заявки", "Активні заявки")),
+)
 MONTH = ("Luna", "Month", "Месяц", "Місяць")
 ALL = ("Toate", "All", "Все", "Усі")
 MORE = ("Arată toate", "Show all", "Показать все", "Показати всі")
@@ -103,18 +108,28 @@ def row(first, icon, name, note, href, new_tab, attrs=""):
 
 def reports_page(text, pg, size):
     i, tab = IDX[pg.lang], pg.t["new_tab"]
-    files = []
+    days = {}   # data → {tipul: fișierul}
+    kinds = [k for k, _ in DAILY_KINDS]
     for f in (DIST / DAILY).glob("*.pdf"):
-        m = re.search(r"(\d{2})\.(\d{2})\.(\d{4})\.pdf$", f.name)
-        if not m:
-            raise ValueError(f"raport zilnic fără dată în nume (ZZ.LL.AAAA): {f.name}")
-        files.append((f"{m.group(3)}-{m.group(2)}-{m.group(1)}", f"{DAILY}/{f.name}"))
-    if not files:
+        m = re.fullmatch(r"(\w+?)_(\d{2})\.(\d{2})\.(\d{4})\.pdf", f.name)
+        if not m or m.group(1) not in kinds:
+            raise ValueError(f"raport zilnic cu nume necunoscut (Tip_ZZ.LL.AAAA.pdf, tip din {kinds}): {f.name}")
+        days.setdefault(f"{m.group(4)}-{m.group(3)}-{m.group(2)}", {})[m.group(1)] = f"{DAILY}/{f.name}"
+    if not days:
         raise ValueError(f"niciun raport zilnic în {DAILY}")
-    files.sort(reverse=True)
-    daily = "".join(row(f'<time class="bx-daily-d" datetime="{iso}">{date_parts(iso, pg.lang)[1]}</time>', PDF_ICON, DAILY_ITEM[i],
-                        f"PDF, {size(path, pg.lang)}", pg.asset(path), tab, f' data-m="{iso[:7]}"') for iso, path in files)
-    months = sorted({iso[:7] for iso, _ in files}, reverse=True)
+    files = sorted(days, reverse=True)
+
+    def link(kind, name):
+        path = days[iso].get(kind)
+        if not path:
+            return '<span class="bx-day-f" aria-hidden="true"></span>'
+        return (f'<a class="bx-day-f" href="{pg.asset(path)}" target="_blank" rel="noopener">{PDF_ICON}<span class="bx-iss-dn">{name[i]}</span> '
+                f'<span class="bx-iss-ds">PDF, {size(path, pg.lang)}</span><span class="screen-reader-text"> {tab}</span></a>')
+    daily = ""
+    for iso in files:
+        daily += (f'<li class="bx-day" data-m="{iso[:7]}"><time class="bx-daily-d" datetime="{iso}">{date_parts(iso, pg.lang)[1]}</time>'
+                  + "".join(link(k, n) for k, n in DAILY_KINDS) + "</li>")
+    months = sorted({iso[:7] for iso in files}, reverse=True)
     opts = "".join(f'<option value="{m}">{MONTH_NAMES[i][int(m[5:]) - 1].capitalize()} {m[:4]}</option>' for m in months)
     pick = f'<label class="bx-daily-f" hidden>{MONTH[i]} <select id="bx-daily-m"><option value="">{ALL[i]}</option>{opts}</select></label>'
     annual = "".join(row(f'<span class="bx-daily-d">{year}</span>', PDF_ICON, name[i], f"PDF, {size(path, pg.lang)}", pg.asset(path), tab)

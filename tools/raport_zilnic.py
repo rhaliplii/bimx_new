@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Raportul zilnic de tranzacționare: din exportul Excel al ședinței (ARENA, foaia „summary”) face PDF-ul cu antet BIMx.
+"""Rapoartele zilnice: din exportul Excel al ședinței (ARENA) face PDF-ul cu antet BIMx.
 
-    python3 tools/raport_zilnic.py docs/transactions/tranzactiiBIMX17.12.2026.xlsx
+    python3 tools/raport_zilnic.py docs/transactions/tranzactiiBIMX17.12.2026.xlsx     (foaia „summary”: tranzacționarea)
+    python3 tools/raport_zilnic.py docs/transactions/ordineactive18122026.xlsx         (foaia „outstandingOrders”: ordinele active)
 
-Scrie src/bimx-mirror/shared/wp-content/uploads/rapoarte-zilnice/Raport_zilnic_ZZ.LL.AAAA.pdf; lista de pe /rapoarte/ se face
-singură la build (sitegen/launch.py). Valorile sunt exact cele din fișier: fără rotunjiri și fără totaluri adăugate.
+Scrie în src/bimx-mirror/shared/wp-content/uploads/rapoarte-zilnice/ Raport_zilnic_ZZ.LL.AAAA.pdf, respectiv
+Ordine_active_ZZ.LL.AAAA.pdf; lista de pe /rapoarte/ se face singură la build (sitegen/reports.py), câte un rând pe zi. Valorile sunt exact cele din fișier: fără rotunjiri și fără totaluri adăugate.
 Fișierul Excel nu se publică: conține numele autorului și căi de pe calculatorul lui.
 """
 import datetime
@@ -47,17 +48,42 @@ NAMES = {
     "Avg. Change": "Variația prețului mediu",
     "Avg. Change(%)": "Variația prețului mediu (%)",
 }
+# ordinele active (neexecutate sau executate parțial) la momentul exportului
+ORDERS = {
+    "Crt.": "Nr.",
+    "Status": "Stare",
+    "Symbol": "Simbol",
+    "Sym.Type": "Tipul instrumentului",
+    "Market": "Piața",
+    "Effective Time": "Data și ora intrării în vigoare",
+    "Side": "Sens",
+    "Price": "Preț",
+    "Volume": "Volum",
+    "Dirty": "Preț murdar",
+    "Trd.Value": "Valoare de tranzacționare",
+    "Clr.Value": "Valoare pentru compensare",
+    "Term": "Valabilitate",
+    "OrderQty": "Cantitatea ordinului",
+    "LastQty": "Cantitate executată",
+    "OrdStatus": "Starea ordinului",
+}
+# foaia din export → (coloanele, titlul, începutul numelui PDF-ului)
+KINDS = {
+    "summary": (NAMES, "Raport zilnic de tranzacționare", "Raport_zilnic"),
+    "outstandingorders": (ORDERS, "Ordine active", "Ordine_active"),
+}
 
 
 def read(path):
-    """Rândurile foii „summary”: [{coloană: valoare brută}]."""
+    """Tipul exportului (cheia din KINDS) și rândurile foii: [{coloană: valoare brută}]."""
     z = zipfile.ZipFile(path)
     shared = [html.unescape("".join(re.findall(r"<t(?: [^>]*)?>(.*?)</t>", s, flags=re.S)))
               for s in re.findall(r"<si>(.*?)</si>", z.read("xl/sharedStrings.xml").decode("utf-8"), flags=re.S)]
-    m = re.search(r'<sheet name="summary[^"]*"[^>]*r:id="(\w+)"', z.read("xl/workbook.xml").decode("utf-8"), flags=re.I)
+    m = re.search(r'<sheet name="(summary|outstandingOrders)[^"]*"[^>]*r:id="(\w+)"', z.read("xl/workbook.xml").decode("utf-8"), flags=re.I)
     if not m:
-        raise SystemExit("Nu găsesc foaia „summary” în export")
-    rid = m.group(1)
+        raise SystemExit("Nu găsesc în export foaia „summary” sau „outstandingOrders”")
+    kind, rid = m.group(1).lower(), m.group(2)
+    names = KINDS[kind][0]
     rel = next(r for r in re.findall(r"<Relationship [^>]*>", z.read("xl/_rels/workbook.xml.rels").decode("utf-8")) if f'Id="{rid}"' in r)
     sheet = z.read("xl/" + re.search(r'Target="([^"]+)"', rel).group(1)).decode("utf-8")
     rows = []
@@ -72,12 +98,12 @@ def read(path):
             rows.append(cells)
     head, data = rows[0], [r for r in rows[1:] if any(v.strip() for v in r.values())]
     for col, name in head.items():
-        if name not in NAMES and any(r.get(col, "").strip() for r in data):
+        if name not in names and any(r.get(col, "").strip() for r in data):
             raise SystemExit(f"Coloană necunoscută, cu valori, în export: {name}")
-    missing = set(NAMES) - set(head.values())
+    missing = set(names) - set(head.values())
     if missing:
         raise SystemExit(f"Lipsesc coloane din export: {', '.join(sorted(missing))}")
-    return [{name: r.get(col, "").strip() for col, name in head.items()} for r in data]
+    return kind, [{name: r.get(col, "").strip() for col, name in head.items()} for r in data]
 
 
 def moment(v):
@@ -87,7 +113,7 @@ def moment(v):
 def show(key, v):
     if key == "Date":
         return moment(v).strftime("%d.%m.%Y")
-    if key == "Timestamp":
+    if key in ("Timestamp", "Effective Time"):
         return moment(v).strftime("%d.%m.%Y %H:%M:%S")
     if re.fullmatch(r"-?\d+(\.\d+)?([eE][-+]?\d+)?", v):
         s = format(Decimal(repr(float(v))) if "." in v or "e" in v.lower() else Decimal(v), "f")     # valoarea întreagă, fără rotunjire
@@ -98,9 +124,9 @@ def show(key, v):
     return html.escape(v)
 
 
-def page(rows, day):
+def page(kind, rows, day):
     date = date_parts(day.date().isoformat(), "ro")[1]
-    title = "Raport zilnic de tranzacționare"
+    names, title, _ = KINDS[kind]
     logo = (SRC / "site/img/bimx-logo.svg")
     logo = (logo if logo.exists() else next(SRC.rglob("bimx-logo.svg"))).read_text(encoding="utf-8")
     foot = "\\A".join([C._t("company_sa", "ro"), C._t("address", "ro"), "T: +373 22 89 77 00 · E: office@bimx.md · W: bimx.md", C._t("ids", "ro")])
@@ -114,11 +140,11 @@ def page(rows, day):
 .text th { padding: 5pt 2pt; font-size: 6pt; line-height: 1.3; vertical-align: bottom; text-align: center; }
 .text td { padding: 6pt 3pt; text-align: right; white-space: nowrap; } .text td.s { text-align: center; } .text td.b { font-weight: 600; color: #1A2266; }
 """
-    cols = [k for k in rows[0] if k in NAMES]
-    head = "".join(f"<th>{NAMES[k]}<span>{html.escape(k).replace('(', '<wbr>(')}</span></th>" for k in cols)
-    centre = ("Crt.", "Market", "Primary", "Date", "Timestamp")
+    cols = [k for k in rows[0] if k in names]
+    head = "".join(f"<th>{names[k]}<span>{html.escape(k).replace('(', '<wbr>(')}</span></th>" for k in cols)
+    centre = ("Crt.", "Market", "Primary", "Date", "Timestamp", "Status", "Sym.Type", "Effective Time", "Side", "Term", "OrdStatus")
     lines = "".join("<tr>" + "".join(
-        f'<td class="{"s b" if k == "Symbol" else "s" if k in centre else ""}">{show(k, r[k]).replace(" ", "<br>") if k == "Timestamp" else show(k, r[k])}</td>'
+        f'<td class="{"s b" if k == "Symbol" else "s" if k in centre else ""}">{show(k, r[k]).replace(" ", "<br>") if k in ("Timestamp", "Effective Time") else show(k, r[k])}</td>'
         for k in cols) + "</tr>" for r in rows)
     body = f"<table><thead><tr>{head}</tr></thead><tbody>{lines}</tbody></table>"
     licence = C._t("licence", "ro").replace("\\A", "\n")
@@ -128,24 +154,30 @@ def page(rows, day):
 
 
 def main(path):
-    rows = read(path)
-    days = {moment(r["Date"]).date() for r in rows}
-    if len(days) != 1:
-        raise SystemExit(f"Fișierul trebuie să conțină o singură zi; are: {sorted(map(str, days))}")
-    day = moment(rows[0]["Date"])
-    if f"{day:%d.%m.%Y}" not in Path(path).name and f"{day:%d%m%Y}" not in Path(path).name:
-        raise SystemExit(f"Data din fișier ({day:%d.%m.%Y}) nu e cea din numele lui: {Path(path).name}")
+    kind, rows = read(path)
+    m = re.search(r"(\d{2})\.?(\d{2})\.?(\d{4})", Path(path).name)
+    if not m:
+        raise SystemExit(f"Numele fișierului nu are data ședinței (ZZ.LL.AAAA sau ZZLLAAAA): {Path(path).name}")
+    day = datetime.datetime(int(m.group(3)), int(m.group(2)), int(m.group(1)))
+    if kind == "summary":
+        days = {moment(r["Date"]).date() for r in rows}
+        if days != {day.date()}:
+            raise SystemExit(f"Fișierul trebuie să conțină doar ședința din {day:%d.%m.%Y}; are: {sorted(map(str, days))}")
+    else:   # ordinele active pot fi introduse și în zilele dinainte, dar nu după ședință
+        late = [r for r in rows if moment(r["Effective Time"]).date() > day.date()]
+        if late:
+            raise SystemExit(f"Ordine introduse după {day:%d.%m.%Y}: {len(late)}; verificați data din numele fișierului")
     chrome = find_chrome()
     if not chrome:
         raise SystemExit("Chrome nu a fost găsit; e necesar pentru PDF")
     OUT.mkdir(parents=True, exist_ok=True)
-    pdf = OUT / f"Raport_zilnic_{day:%d.%m.%Y}.pdf"
+    pdf = OUT / f"{KINDS[kind][2]}_{day:%d.%m.%Y}.pdf"
     with tempfile.TemporaryDirectory() as tmp:
         src = Path(tmp) / "raport.html"
-        src.write_text(page(rows, day), encoding="utf-8")
+        src.write_text(page(kind, rows, day), encoding="utf-8")
         if not print_pdf(chrome, src, pdf):
             raise SystemExit("PDF-ul nu s-a putut genera")
-    print(f"ok {pdf.relative_to(SRC.parent)}: {len(rows)} instrumente")
+    print(f"ok {pdf.relative_to(SRC.parent)}: {len(rows)} rânduri")
 
 
 if __name__ == "__main__":
