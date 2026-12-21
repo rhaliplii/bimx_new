@@ -1420,6 +1420,11 @@ header.site-header .header_content .center nav ul.menu-wrapper li.menu-item-has-
 /* punctul stării pieței (html[data-market], pus de LAUNCH_JS): verde și cu puls când piața e deschisă, gri și fix când e închisă; galben doar înainte de lansare */
 html[data-market="open"] .bx-status-strip .bx-status-dot { background: #22C55E; box-shadow: 0 0 0 3px rgba(34, 197, 94, .25); }
 html[data-market="closed"] .bx-status-strip .bx-status-dot { background: #9AA3B8; box-shadow: none; animation: none; }
+/* textul de lângă stare: fără JS (sau înainte de el) se vede varianta „închis”, care e mereu adevărată */
+.bx-status-strip .bx-when-open, html[data-market="open"] .bx-status-strip .bx-when-closed { display: none !important; }
+html[data-market="open"] .bx-status-strip .bx-when-open { display: inline !important; }
+.bx-status-strip a.bx-strip-link { color: #5BC8F5; text-decoration: underline; text-underline-offset: 3px; }
+.bx-status-strip a.bx-strip-link:hover { color: #fff; }
 @media (prefers-reduced-motion: no-preference) {
   html[data-market="open"] .bx-status-strip .bx-status-dot { animation-name: bx-dot-pulse-open; }
   @keyframes bx-dot-pulse-open { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, .5); } 70%, 100% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); } }
@@ -2907,7 +2912,12 @@ main.site-main .regulamente .documents .items_documents .item:not(:has(> a)):hov
 .bxd-partners > div { background: #fff; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 14px; }
 .bxd-partners > div.is-lead { border-top: 3px solid var(--d-sky); }
 .bxd-logo { height: 56px; display: flex; align-items: center; }
-.bxd-logo img { height: 44px; width: auto; display: block; }
+.bxd-logo img { height: 44px; width: auto; max-width: 100%; display: block; object-fit: contain; object-position: left center; }
+/* 7 parteneri: 4 pe primul rând, 3 (mai late) pe al doilea; ambele rânduri au toată lățimea */
+.bxd-partners.bxd-partners-7 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.bxd-partners.bxd-partners-7 > div { grid-column: span 3; }
+.bxd-partners.bxd-partners-7 > div:nth-child(n+5) { grid-column: span 4; }
+@media (max-width: 1024px) and (min-width: 768px) { .bxd-partners.bxd-partners-7 > div, .bxd-partners.bxd-partners-7 > div:nth-child(n+5) { grid-column: span 6; } .bxd-partners.bxd-partners-7 > div:last-child { grid-column: 4 / span 6; } }
 .bxd-wordmark { font-size: 34px; font-weight: 700; letter-spacing: -1px; line-height: 1; }
 .bxd .bxd-pn { font-size: 17px; font-weight: 600; }
 .bxd-partners p:not(.bxd-pn) { margin-top: 4px; font-size: 14px; color: var(--d-txt); }
@@ -3030,7 +3040,9 @@ main.site-main .regulamente .documents .items_documents .item:not(:has(> a)):hov
   .bxd-partners > div { height: 72px; padding: 8px; align-items: center; justify-content: center; border-top: 0 !important; }
   .bxd-partners > div > div:last-child { display: none; }
   .bxd-logo { height: auto; }
-  .bxd-logo img { max-height: 34px; max-width: 100%; }
+  .bxd-logo img { height: auto; max-height: 34px; max-width: 100%; object-position: center; }
+  .bxd-partners.bxd-partners-7 { display: flex; flex-wrap: wrap; justify-content: center; }
+  .bxd-partners.bxd-partners-7 > div { width: calc((100% - 24px) / 4); flex: none; padding: 6px; }
   .bxd-wordmark { font-size: 24px; }
   .bxd-contact { padding: 24px 20px; }
   .bxd-mcta { display: flex; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 20px calc(10px + env(safe-area-inset-bottom));

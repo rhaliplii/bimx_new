@@ -38,7 +38,7 @@ IDX = {"ro": 0, "en": 1, "ru": 2, "uk": 3}
 T = {
     "ro": {
         "ev_title": "Lansarea Consiliului Diasporei", "ev_when": "vineri, 18 decembrie 2026 · online", "ev_cta": "Înregistrare →", "ev_short": "18 dec",
-        "live": "Piață deschisă", "closed": "Piață închisă", "live_text": "Tranzacționarea la BIMx a început pe 17 decembrie 2026", "prelaunch": "Pre-lansare", "strip_text": "Tranzacționarea începe până la sfârșitul anului 2026", "licence": "Licență CNPF", "register": "vezi în registru", "prelaunch_title": "Tranzacționarea nu a început; platforma ARENA intră în producție la 1 octombrie 2026",
+        "live": "Piață deschisă", "closed": "Piață închisă", "open_text": "Ședința de azi se închide la 14:00, ora Moldovei", "closed_text": "Ședințe de tranzacționare: luni–vineri, 10:00–14:00, ora Moldovei", "last_report": "Ultimul raport →", "prelaunch": "Pre-lansare", "strip_text": "Tranzacționarea începe până la sfârșitul anului 2026", "licence": "Licență CNPF", "register": "vezi în registru", "prelaunch_title": "Tranzacționarea nu a început; platforma ARENA intră în producție la 1 octombrie 2026",
         "lang": "Limba", "close": "Închideți căutarea", "search_hint": "Apăsați Esc pentru a închide",
         "about": "Bursa Internațională a Moldovei (BIMx) — o piață transparentă și reglementată din 2026.",
         "address": "str. Vlaicu Pârcălab 63, MD-2012, Chișinău, Republica Moldova",
@@ -72,7 +72,7 @@ T = {
     },
     "en": {
         "ev_title": "Launch of the Diaspora Council", "ev_when": "Friday, 18 December 2026 · online", "ev_cta": "Register →", "ev_short": "18 Dec",
-        "live": "Market open", "closed": "Market closed", "live_text": "Trading on BIMx began on 17 December 2026", "prelaunch": "Pre-launch", "strip_text": "Trading starts by the end of 2026", "licence": "CNPF licence", "register": "see the register", "prelaunch_title": "Trading has not started; the ARENA platform goes live on 1 October 2026",
+        "live": "Market open", "closed": "Market closed", "open_text": "Today's session closes at 14:00 Moldova time", "closed_text": "Trading sessions: Monday–Friday, 10:00–14:00 Moldova time", "last_report": "Latest report →", "prelaunch": "Pre-launch", "strip_text": "Trading starts by the end of 2026", "licence": "CNPF licence", "register": "see the register", "prelaunch_title": "Trading has not started; the ARENA platform goes live on 1 October 2026",
         "lang": "Language", "close": "Close search", "search_hint": "Press Esc to close",
         "about": "Moldova International Stock Exchange (BIMx) — a transparent, regulated market since 2026.",
         "address": "63 Vlaicu Pârcălab St., MD-2012, Chișinău, Republic of Moldova",
@@ -106,7 +106,7 @@ T = {
     },
     "ru": {
         "ev_title": "Запуск Совета диаспоры", "ev_when": "пятница, 18 декабря 2026 г. · онлайн", "ev_cta": "Регистрация →", "ev_short": "18 дек.",
-        "live": "Рынок открыт", "closed": "Рынок закрыт", "live_text": "Торги на BIMx начались 17 декабря 2026 года", "prelaunch": "Подготовка к запуску", "strip_text": "Торги начнутся до конца 2026 года", "licence": "Лицензия НКФР", "register": "смотреть в реестре", "prelaunch_title": "Торги ещё не начались; платформа ARENA вводится в эксплуатацию 1 октября 2026 г.",
+        "live": "Рынок открыт", "closed": "Рынок закрыт", "open_text": "Сегодняшняя сессия закрывается в 14:00 по времени Молдовы", "closed_text": "Торговые сессии: понедельник–пятница, 10:00–14:00 по времени Молдовы", "last_report": "Последний отчёт →", "prelaunch": "Подготовка к запуску", "strip_text": "Торги начнутся до конца 2026 года", "licence": "Лицензия НКФР", "register": "смотреть в реестре", "prelaunch_title": "Торги ещё не начались; платформа ARENA вводится в эксплуатацию 1 октября 2026 г.",
         "lang": "Язык", "close": "Закрыть поиск", "search_hint": "Нажмите Esc, чтобы закрыть",
         "about": "Международная фондовая биржа Молдовы (BIMx) — прозрачный регулируемый рынок с 2026 года.",
         "address": "ул. Влайку Пыркэлаб, 63, MD-2012, Кишинёв, Республика Молдова",
@@ -140,7 +140,7 @@ T = {
     },
     "uk": {
         "ev_title": "Запуск Ради діаспори", "ev_when": "п’ятниця, 18 грудня 2026 р. · онлайн", "ev_cta": "Реєстрація →", "ev_short": "18 груд.",
-        "live": "Ринок відкрито", "closed": "Ринок закрито", "live_text": "Торги на BIMx розпочалися 17 грудня 2026 року", "prelaunch": "Підготовка до запуску", "strip_text": "Торги розпочнуться до кінця 2026 року", "licence": "Ліцензія НКФР", "register": "переглянути в реєстрі", "prelaunch_title": "Торги ще не розпочалися; платформа ARENA запрацює 1 жовтня 2026 р.",
+        "live": "Ринок відкрито", "closed": "Ринок закрито", "open_text": "Сьогоднішня сесія закривається о 14:00 за часом Молдови", "closed_text": "Торгові сесії: понеділок–пʼятниця, 10:00–14:00 за часом Молдови", "last_report": "Останній звіт →", "prelaunch": "Підготовка до запуску", "strip_text": "Торги розпочнуться до кінця 2026 року", "licence": "Ліцензія НКФР", "register": "переглянути в реєстрі", "prelaunch_title": "Торги ще не розпочалися; платформа ARENA запрацює 1 жовтня 2026 р.",
         "lang": "Мова", "close": "Закрити пошук", "search_hint": "Натисніть Esc, щоб закрити",
         "about": "Міжнародна фондова біржа Молдови (BIMx) — прозорий регульований ринок із 2026 року.",
         "address": "вул. Влайку Пиркелаб, 63, MD-2012, Кишинів, Республіка Молдова",
@@ -233,7 +233,7 @@ LAUNCH = "2026-12-17T10:00:00+02:00"
 LAUNCH_JS = ('<script>(function(){var t=Date.parse("' + LAUNCH + '"),on;'
              'function open(){var p={};new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Chisinau",weekday:"short",hour:"2-digit",hourCycle:"h23"})'
              '.formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});var h=+p.hour;return p.weekday!=="Sat"&&p.weekday!=="Sun"&&h>=10&&h<14}'
-             'function state(){var o=open();document.documentElement.setAttribute("data-market",o?"open":"closed");'
+             'function state(){var o=open(),m=o?"open":"closed",r=document.documentElement;if(r.getAttribute("data-market")!==m){var f=r.hasAttribute("data-market");r.setAttribute("data-market",m);if(f)window.dispatchEvent(new Event("resize"))}'
              '[].forEach.call(document.querySelectorAll("[data-open]"),function(e){var s=e.getAttribute(o?"data-open":"data-closed");'
              'if(e.textContent!==s)e.textContent=s})}'
              'function go(){if(Date.now()<t)return;state();if(!on)on=setInterval(state,15000);'
@@ -262,9 +262,12 @@ def header(text, pg):
     # banda de stare deasupra meniului: pre-lansare (stânga) și licența CNPF cu link spre registru (dreapta)
     lic = f'{t["licence"]} {pick(pg.lang, "nr.", "No.", "№", "№")} {LICENCE_NO}' if LICENCE_NO else t["licence"]
     strip = (f'<div class="bx-status-strip"><div class="container bx-status-inner">'
-             f'<p class="bx-status-left"><span class="bx-status-dot" aria-hidden="true"></span><strong data-open="{t["live"]}" data-closed="{t["closed"]}">{t["prelaunch"]}</strong>'
+             f'<p class="bx-status-left"><span class="bx-status-dot" aria-hidden="true"></span><strong data-open="{t["live"]}" data-closed="{t["closed"]}">{t["closed"]}</strong>'
              f'<span class="bx-strip"><span class="bx-strip-move"><span class="bx-strip-item">'
-             f'<span class="bx-strip-text" data-live="{t["live_text"]}">{t["strip_text"]}</span></span></span></span></p>'
+             # textul de lângă stare: unul cât piața e deschisă, altul (cu linkul spre rapoartele zilnice) cât e închisă; îl alege CSS după html[data-market]
+             f'<span class="bx-strip-text bx-when-open">{t["open_text"]}</span>'
+             f'<span class="bx-strip-text bx-when-closed">{t["closed_text"]} · <a class="bx-strip-link" href="{pg.link("rapoarte/index.html")}#rapoarte-zilnice">{t["last_report"]}</a></span>'
+             f'</span></span></span></p>'
              f'<a class="bx-status-right" href="{CNPF_REGISTER}" target="_blank" rel="noopener">{lic} — {t["register"]} ↗</a>'
              f'</div></div>')
     # banda evenimentului (Consiliul Diasporei, 18.12.2026), deasupra benzii de stare; după data evenimentului se ascunde singură
