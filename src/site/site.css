@@ -2,6 +2,10 @@
    Numerele UI-xx trimit la problemele din audits/ui-ux-audit.html. Transformările făcute direct în CSS-ul
    temei (culoarea textului albastru, mărimea corpului de text) sunt în tools/sitegen/fixes.py. */
 
+/* Safari pe iPhone mărește singur textul de pe rândurile lungi (de ex. textul care defilează în bara de stare);
+   mărimile rămân cele din CSS, iar zoomul cu două degete funcționează în continuare */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
 /* ---------- UI-30: tokenuri comune bimx.md + BIMx Academy (Academy le folosește prin var(--bx-*)) ---------- */
 :root {
   --bx-navy: #1A2266;
