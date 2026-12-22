@@ -342,11 +342,15 @@ main.site-main .second_main_section .breadcrumbs { margin:0; }
 .bx-ins-steps li { counter-increment:st; display:flex; flex-direction:column; gap:6px; font-size:15px; line-height:22px; color:var(--t); }
 .bx-ins-steps li::before { content:counter(st); display:grid; place-items:center; width:32px; height:32px; margin-bottom:6px; border-radius:50%; background:#E8F7FE; color:var(--n2); font-weight:700; }
 .bx-ins .bx-ins-steps b { color:var(--n2); font-size:16px; line-height:22px; font-weight:700; }
-.bx-ins .bx-ins-howc { background:#D3ECFB; border-color:#A8D8F5; }   /* albastru BIMx mai plin: secțiunea iese în evidență */
-.bx-ins .bx-ins-howc .bx-ins-steps li::before { background:#fff; box-shadow:0 0 0 1px #A8D8F5; }
-.bx-ins .bx-ins-howc .bx-ins-ids code { background:#fff; }
-.bx-ins .bx-ins-howc .bx-ins-note { margin:0; padding-top:14px; border-top:1px solid #A8D8F5; }
-.bx-ins-steps a { color:#075E91; font-weight:700; text-decoration:underline; text-underline-offset:3px; }   /* albastru închis: se citește pe fondul albastru */ .bx-ins-steps a:hover { text-decoration:underline; }
+/* bleumarin, ca blocul „Contact pentru admitere” de pe Lista emitenților: secțiunea iese în evidență */
+.bx-ins .bx-ins-howc { background:radial-gradient(120% 140% at 100% 0, #23308A 0, #141A4F 55%); border-color:transparent; }
+.bx-ins .bx-ins-howc .bx-ins-steps li { color:rgba(255,255,255,.75); }
+.bx-ins .bx-ins-howc .bx-ins-steps { margin-bottom:24px; }
+.bx-ins .bx-ins-howc .bx-ins-steps b { color:#fff; }
+.bx-ins .bx-ins-howc .bx-ins-steps li::before { background:rgba(255,255,255,.1); color:#fff; box-shadow:0 0 0 1px rgba(255,255,255,.25); }
+.bx-ins .bx-ins-howc .bx-ins-ids code { background:rgba(255,255,255,.12); color:#fff; }
+.bx-ins .bx-ins-howc .bx-ins-note { margin:0; padding-top:14px; border-top:1px solid rgba(255,255,255,.15); color:rgba(255,255,255,.7); }
+.bx-ins .bx-ins-steps .bxd-btn { align-self:flex-start; margin-top:10px; border-radius:10px; text-decoration:none; }   /* butonul cyan al site-ului */
 .bx-ins-ids { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin-top:2px; font-size:13px; }
 .bx-ins-ids code { padding:2px 8px; border-radius:6px; background:#F1F4FA; color:var(--n2); font:600 13px/20px inherit; font-family:inherit; }
 @media (max-width:767px) { .bx-ins-steps { grid-template-columns:1fr; gap:18px; } }
@@ -773,7 +777,7 @@ def page():
 <h2 class="bx-ins-ph" id="cum-cumpar-h"><!--HOWH--></h2>
 <div class="bx-ins-card bx-ins-howc">
 <ol class="bx-ins-steps">
-<li><b>Alegeți un intermediar licențiat</b><span>Acțiunile se cumpără și se vând doar prin intermediarii admiși la BIMx.</span><a href="../lista-societatilor/">Lista intermediarilor →</a></li>
+<li><b>Alegeți un intermediar licențiat</b><span>Acțiunile se cumpără și se vând doar prin intermediarii admiși la BIMx.</span><a class="bxd-btn" href="../lista-societatilor/">Lista intermediarilor admiși →</a></li>
 <li><b>Deschideți un cont</b><span>Intermediarul vă deschide un cont de instrumente financiare.</span></li>
 <li><b>Transmiteți ordinul</b><span>Indicați simbolul, codul ISIN, cantitatea și prețul.</span><span class="bx-ins-ids"><span>Simbol</span> <code><!--SYM--></code> <span>Cod ISIN</span> <code><!--ISIN--></code></span></li>
 </ol>
