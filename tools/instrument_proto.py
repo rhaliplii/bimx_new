@@ -334,7 +334,10 @@ main.site-main .second_main_section .breadcrumbs { margin:0; }
 .bx-ins-steps li { counter-increment:st; display:flex; flex-direction:column; gap:6px; font-size:15px; line-height:22px; color:var(--t); }
 .bx-ins-steps li::before { content:counter(st); display:grid; place-items:center; width:32px; height:32px; margin-bottom:6px; border-radius:50%; background:#E8F7FE; color:var(--n2); font-weight:700; }
 .bx-ins .bx-ins-steps b { color:var(--n2); font-size:16px; line-height:22px; font-weight:700; }
-.bx-ins .bx-ins-howc .bx-ins-note { margin:0; padding-top:14px; border-top:1px solid var(--l); }
+.bx-ins .bx-ins-howc { background:#EAF6FE; border-color:#C7E8FB; }   /* albastrul deschis BIMx: secțiunea iese în evidență */
+.bx-ins .bx-ins-howc .bx-ins-steps li::before { background:#fff; box-shadow:0 0 0 1px #C7E8FB; }
+.bx-ins .bx-ins-howc .bx-ins-ids code { background:#fff; }
+.bx-ins .bx-ins-howc .bx-ins-note { margin:0; padding-top:14px; border-top:1px solid #C7E8FB; }
 .bx-ins-steps a { color:#1DB0F0; font-weight:600; text-decoration:none; } .bx-ins-steps a:hover { text-decoration:underline; }
 .bx-ins-ids { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin-top:2px; font-size:13px; }
 .bx-ins-ids code { padding:2px 8px; border-radius:6px; background:#F1F4FA; color:var(--n2); font:600 13px/20px inherit; font-family:inherit; }
@@ -675,7 +678,7 @@ def page():
 <span class="bx-ins-mlogo"><img src="../{up}{info['logo']}" alt=""></span><span class="bx-ins-mtx"><b class="bx-ins-msym">{info['symbol']}</b><span class="bx-ins-mrow">
 <span class="bx-ins-mpx" id="bx-ins-mlast"></span><span class="bx-ins-mchg" id="bx-ins-mchg"></span></span></span>
 <span class="bx-ins-micons"><button type="button" tabindex="-1" data-for="bx-ins-alert" title="Alertă" class="bx-ins-ma"><svg class="ic-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.2A6 6 0 0 0 6 9c0 7-3 9-3 9h18s-1.2-.8-2.1-3.5"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="M18 3v6M15 6h6"/></svg><svg class="ic-on" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" fill="none"/></svg></button><button type="button" tabindex="-1" data-for="bx-ins-watch" title="Urmărește" class="bx-ins-mw"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg></button><button type="button" tabindex="-1" data-for="bx-ins-share" title="Distribuie"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button></span>
-</div><div class="container bxd-subnav-in"><div class="bxd-subnav-links"><a href="#sumar">Sumar</a><a href="#tranzactionare">Tranzacționare</a><a href="#cum-cumpar">Cum cumpăr</a><a href="#emitent">Emitent</a><a href="#financiar">Informații financiare</a><a href="#documente">Documente</a><a href="#stiri">Știri</a></div></div></nav>
+</div><div class="container bxd-subnav-in"><div class="bxd-subnav-links"><a href="#sumar">Sumar</a><a href="#tranzactionare">Tranzacționare</a><a href="#emitent">Emitent</a><a href="#financiar">Informații financiare</a><a href="#documente">Documente</a><a href="#stiri">Știri</a><a href="#cum-cumpar">Cum cumpăr</a></div></div></nav>
 <div class="container">
 
 <div class="bx-ins-top">
@@ -703,7 +706,7 @@ def page():
 <div class="bx-ins-trw"><table class="bx-ins-tr"><thead><tr><th scope="col">Data și ora</th><th scope="col">Preț</th><th scope="col">Cantitate</th><th scope="col">Valoare (MDL)</th></tr></thead><tbody id="bx-ins-trades"></tbody></table></div>
 <p class="bx-ins-note"><a href="./#rapoarte-zilnice">Rapoartele zilnice și ordinele active →</a></p></section>
 <section class="bx-ins-card"><h3>Informații emisiune</h3>
-<dl class="bx-ins-info">
+<dl class="bx-ins-info bx-ins-info1">
 <div><dt>Număr total acțiuni</dt><dd>{cap}</dd></div>
 <div><dt>Valoarea nominală</dt><dd>{t(info['nominal'])}</dd></div>
 <div><dt>Capital social</dt><dd>{t(info['capital'])}</dd></div>
@@ -715,18 +718,6 @@ def page():
 <div><dt>Preț de referință</dt><dd id="bx-ins-ref">–</dd></div>
 <div><dt>Tranzacții (ultima ședință)</dt><dd id="bx-ins-ntr">–</dd></div>
 </dl></section>
-</div>
-</section>
-
-<section id="cum-cumpar" class="bx-ins-part" aria-labelledby="cum-cumpar-h">
-<h2 class="bx-ins-ph" id="cum-cumpar-h"><!--HOWH--></h2>
-<div class="bx-ins-card bx-ins-howc">
-<ol class="bx-ins-steps">
-<li><b>Alegeți un intermediar licențiat</b><span>Acțiunile se cumpără și se vând doar prin intermediarii admiși la BIMx.</span><a href="../lista-societatilor/">Lista intermediarilor →</a></li>
-<li><b>Deschideți un cont</b><span>Intermediarul vă deschide un cont de instrumente financiare.</span></li>
-<li><b>Transmiteți ordinul</b><span>Indicați simbolul, codul ISIN, cantitatea și prețul.</span><span class="bx-ins-ids"><span>Simbol</span> <code><!--SYM--></code> <span>Cod ISIN</span> <code><!--ISIN--></code></span></li>
-</ol>
-<p class="bx-ins-note">BIMx nu oferă recomandări de investiții. Tranzacțiile se fac doar prin intermediari licențiați.</p>
 </div>
 </section>
 
@@ -748,6 +739,18 @@ def page():
 <section id="stiri" class="bx-ins-part" aria-labelledby="stiri-h">
 <h2 class="bx-ins-ph" id="stiri-h">Știri și comunicate</h2>
 <div class="bx-ins-card"><ul class="bx-ins-news"><!--NEWS--></ul></div>
+</section>
+
+<section id="cum-cumpar" class="bx-ins-part" aria-labelledby="cum-cumpar-h">
+<h2 class="bx-ins-ph" id="cum-cumpar-h"><!--HOWH--></h2>
+<div class="bx-ins-card bx-ins-howc">
+<ol class="bx-ins-steps">
+<li><b>Alegeți un intermediar licențiat</b><span>Acțiunile se cumpără și se vând doar prin intermediarii admiși la BIMx.</span><a href="../lista-societatilor/">Lista intermediarilor →</a></li>
+<li><b>Deschideți un cont</b><span>Intermediarul vă deschide un cont de instrumente financiare.</span></li>
+<li><b>Transmiteți ordinul</b><span>Indicați simbolul, codul ISIN, cantitatea și prețul.</span><span class="bx-ins-ids"><span>Simbol</span> <code><!--SYM--></code> <span>Cod ISIN</span> <code><!--ISIN--></code></span></li>
+</ol>
+<p class="bx-ins-note">BIMx nu oferă recomandări de investiții. Tranzacțiile se fac doar prin intermediari licențiați.</p>
+</div>
 </section>
 
 <p class="bx-ins-test">Datele provin din rapoartele zilnice ale ședințelor. Prețurile sunt cele de închidere ale fiecărei ședințe.</p>
