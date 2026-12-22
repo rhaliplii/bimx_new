@@ -364,9 +364,10 @@ html.bxd-sub-stuck .bx-ins .bxd-subnav.is-mini .bxd-btn-sm { opacity:1; visibili
 .bx-ins-int-web { font-size:14px; line-height:20px; color:#7DD3FC; text-decoration:none; } .bx-ins-int-web:hover { text-decoration:underline; }
 .bx-ins-int-tel { flex:none; display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:0 14px; border:1px solid rgba(255,255,255,.35); border-radius:10px; background:transparent; color:#fff; font-size:14px; font-weight:600; text-decoration:none; white-space:nowrap; }   /* cu contur: nu concurează cu butonul principal cyan */
 .bx-ins-int-tel:hover { background:rgba(255,255,255,.08); border-color:#fff; }
-.bx-ins-intsall { display:inline-block; margin-top:14px; font-size:15px; font-weight:600; color:#7DD3FC; text-decoration:none; } .bx-ins-intsall:hover { text-decoration:underline; }
+.bx-ins .bx-ins-intsall { margin-top:20px; border-radius:10px; text-decoration:none; }   /* butonul cyan al site-ului */
+.bx-ins-int-call { display:none; }
 @media (max-width:1024px) { .bx-ins-ints ul { grid-template-columns:minmax(0,1fr); } }
-@media (max-width:767px) { .bx-ins-ints li { flex-direction:column; align-items:stretch; gap:10px; } .bx-ins-int-tel { justify-content:center; } }
+@media (max-width:767px) { .bx-ins-ints li { gap:12px; } .bx-ins-int-num { display:none; } .bx-ins-int-call { display:inline; } .bx-ins .bx-ins-intsall { width:100%; } }   /* telefon: „Sunați” în dreapta numelui; butonul pe toată lățimea */
 .bx-ins-ids { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin-top:2px; font-size:13px; }
 .bx-ins-ids code { padding:2px 8px; border-radius:6px; background:#F1F4FA; color:var(--n2); font:600 13px/20px inherit; font-family:inherit; }
 @media (max-width:767px) { .bx-ins-steps { grid-template-columns:1fr; gap:18px; } }
@@ -684,9 +685,12 @@ def ints_block():
     rows = []
     for it in items:
         web, tel = quick(it, LANG, "bx-ins-int")
+        if tel:   # pe telefon butonul scrie „Sunați” (numărul rămâne pentru cititoarele de ecran); pe desktop, numărul
+            tel = tel.replace('class="bx-ins-int-tel"', f'class="bx-ins-int-tel" aria-label="{t("Sunați")} {it["phone"]}"', 1)
+            tel = tel.replace(f'<span>{it["phone"]}</span>', f'<span class="bx-ins-int-num">{it["phone"]}</span><span class="bx-ins-int-call" aria-hidden="true">{t("Sunați")}</span>', 1)
         rows.append(f'<li><span class="bx-ins-intid"><b>{it["name"]}</b>{web}</span>{tel}</li>')
     return (f'<div class="bx-ins-ints"><h3 class="bx-ins-intsh">{title}</h3><ul>' + "".join(rows) + '</ul>'
-            f'<a class="bx-ins-intsall" href="../lista-societatilor/">{t("Detalii despre intermediari →")}</a></div>')
+            f'<a class="bxd-btn bx-ins-intsall" href="../lista-societatilor/">{t("Detalii despre intermediari →")}</a></div>')
 
 
 def page():
