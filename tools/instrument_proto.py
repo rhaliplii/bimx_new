@@ -362,8 +362,8 @@ html.bxd-sub-stuck .bx-ins .bxd-subnav.is-mini .bxd-btn-sm { opacity:1; visibili
 .bx-ins-intid { display:flex; flex-direction:column; gap:2px; min-width:0; }
 .bx-ins-intid b { color:#fff; font-size:16px; line-height:22px; font-weight:600; }
 .bx-ins-int-web { font-size:14px; line-height:20px; color:#7DD3FC; text-decoration:none; } .bx-ins-int-web:hover { text-decoration:underline; }
-.bx-ins-int-tel { flex:none; display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:0 14px; border-radius:10px; background:#1DB0F0; color:#fff; font-size:14px; font-weight:600; text-decoration:none; white-space:nowrap; }
-.bx-ins-int-tel:hover { background:#139BD6; }
+.bx-ins-int-tel { flex:none; display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:0 14px; border:1px solid rgba(255,255,255,.35); border-radius:10px; background:transparent; color:#fff; font-size:14px; font-weight:600; text-decoration:none; white-space:nowrap; }   /* cu contur: nu concurează cu butonul principal cyan */
+.bx-ins-int-tel:hover { background:rgba(255,255,255,.08); border-color:#fff; }
 .bx-ins-intsall { display:inline-block; margin-top:14px; font-size:15px; font-weight:600; color:#7DD3FC; text-decoration:none; } .bx-ins-intsall:hover { text-decoration:underline; }
 @media (max-width:1024px) { .bx-ins-ints ul { grid-template-columns:minmax(0,1fr); } }
 @media (max-width:767px) { .bx-ins-ints li { flex-direction:column; align-items:stretch; gap:10px; } .bx-ins-int-tel { justify-content:center; } }
