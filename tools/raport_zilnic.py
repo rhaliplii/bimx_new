@@ -8,7 +8,8 @@
 Tipul exportului se recunoaște după coloane (foaia își schimbă numele de la o zi la alta).
 
 Scrie în src/bimx-mirror/shared/wp-content/uploads/rapoarte-zilnice/ Raport_zilnic_ZZ.LL.AAAA.pdf, respectiv
-Ordine_active_ZZ.LL.AAAA.pdf; lista de pe /rapoarte/ se face singură la build (sitegen/reports.py), câte un rând pe zi. Valorile sunt exact cele din fișier: fără rotunjiri și fără totaluri adăugate.
+Ordine_active_ZZ.LL.AAAA.pdf; lista de pe /rapoarte/ se face singură la build (sitegen/reports.py), câte un rând pe zi. După fiecare raport se refac
+și datele paginilor de instrument (/cotatii/maib/ …): tools/instrument_data.py --rapoarte. Valorile sunt exact cele din fișier: fără rotunjiri și fără totaluri adăugate.
 Fișierul Excel nu se publică: conține numele autorului și căi de pe calculatorul lui.
 """
 import datetime
@@ -201,3 +202,5 @@ if __name__ == "__main__":
         main(sys.argv[1])
     else:
         raise SystemExit(__doc__)
+    import instrument_data   # paginile instrumentelor: aceleași exporturi, aceleași zile de ședință
+    instrument_data.refresh()

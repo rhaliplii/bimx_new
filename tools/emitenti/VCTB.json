@@ -1,0 +1,66 @@
+{
+  "_sursa": "Memorandumul de admitere la tranzacționare B.C. „Victoriabank” S.A. (03.11.2026): p. 3, 6, 12–13; Raportul anual 2025: p. 3, 23–24, 32, 35–36. Se actualizează manual la fiecare raport nou al emitentului.",
+  "symbol": "VCTB",
+  "instrument": {
+    "symbol": "VCTB",
+    "isin": "MD14VCTB1004",
+    "name": "Banca Comercială „Victoriabank” S.A.",
+    "kind": "Acțiuni ordinare nominative, clasa I",
+    "shares": 25000091,
+    "nominal": "10,00 lei",
+    "admitted": "11.12.2026",
+    "capital": "250.000.910,00 lei",
+    "first_trade": "17.12.2026",
+    "logo": "wp-content/uploads/2026/12/victoriabank.png",
+    "logo_alt": "Victoriabank"
+  },
+  "general": [
+    ["Denumire completă", "Banca Comercială „Victoriabank” Societate pe Acțiuni"],
+    ["Denumire prescurtată", "B.C. „Victoriabank” S.A."],
+    ["Forma juridică", "Societate pe Acțiuni"],
+    ["Numărul înregistrării de stat", "1002600001338"],
+    ["Data înregistrării de stat", "14.06.2001"],
+    ["Sediul social", "MD-2004, mun. Chișinău, str. 31 August 1989, nr. 141"],
+    ["Activitatea principală", "Alte activități de intermedieri monetare (CAEM 64.19); intermediere (brokeraj) a tranzacțiilor financiare (CAEM 66.12)"],
+    ["Grupul", "Grupul Financiar Banca Transilvania"],
+    ["Acțiuni în circulație", "25.000.091"]
+  ],
+  "links": [["victoriabank.md", "https://www.victoriabank.md"]],
+  "holders": {
+    "date": "30 septembrie 2026",
+    "count": "",
+    "rows": [
+      ["VB Investment Holding B.V. (Olanda)", 72.19, "72,19%"],
+      ["Persoane fizice cu dețineri calificate (4 acționari)", 25.36, "25,36%"],
+      ["Alți acționari", 2.45, "2,45%"]
+    ],
+    "note": "VB Investment Holding B.V. este deținută de Banca Transilvania (61,82%) și BERD (38,18%). Lista nominală a acționarilor cu dețineri calificate este în memorandumul de admitere. Rândul „Alți acționari” este diferența până la 100%.",
+    "source": "Memorandumul de admitere, situația la 30.09.2026"
+  },
+  "financials": {
+    "title": "Principalii indicatori ai Grupului Victoriabank; ratele CAR și NPL sunt la nivelul Băncii",
+    "years": ["2024", "2025"],
+    "rows": [
+      ["Total active, mil. MDL", "26.470,9", "37.695,5"],
+      ["Credite clienți, mil. MDL", "9.074,1", "18.519,2"],
+      ["Resurse de la clienți, mil. MDL", "19.111,6", "21.990,3"],
+      ["Capital propriu, mil. MDL", "5.481,4", "6.045,6"],
+      ["Venit operațional, mil. MDL", "1.543,5", "2.112,6"],
+      ["Profit net, mil. MDL", "1.142,3", "849,6"],
+      ["Rentabilitatea capitalului propriu (ROE)", "22,1%", "15,2%"],
+      ["Rata fondurilor proprii totale (CAR), Banca", "39,65%", "29,4%"],
+      ["Rata creditelor neperformante (NPL), Banca", "2,7%", "2,1%"]
+    ],
+    "source": "Raportul anual Victoriabank 2025, la 31 decembrie. ROE și CAR pentru 2024 sunt deduse din variațiile indicate în raport (−6,9 p.p. și −10,25 p.p.)"
+  },
+  "dividends": {
+    "rows": [["2025", "7,49", "187.250.681,59"], ["2024", "11,68", "292.001.062,88"], ["2023", "–", "nu s-au distribuit"], ["2022", "7,23", "180.750.657,93"]],
+    "note": "Pentru 2025: aprobate de AGA extraordinară din 30.09.2026. Pentru 2022, suma pe acțiune este calculată din totalul anunțat și numărul de acțiuni.",
+    "source": "Memorandumul de admitere; Raportul anual 2025"
+  },
+  "news": [
+    ["2026-12-17", "BIMx a lansat tranzacționarea și a înregistrat primele tranzacții", "2026/12/17/bimx-a-lansat-tranzactionarea-si-a-inregistrat-primele-tranzactii/"],
+    ["2026-12-17", "Bursa Internațională a Moldovei deschide prima ședință de tranzacționare", "2026/12/17/bursa-internationala-a-moldovei-deschide-prima-sedinta-de-tranzactionare/"],
+    ["2026-12-15", "BIMx a admis 90 de instrumente financiare pe Piața Reglementată", "2026/12/15/bimx-a-admis-90-de-instrumente-financiare-pe-piata-reglementata/"]
+  ]
+}

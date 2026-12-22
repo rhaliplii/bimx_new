@@ -469,7 +469,7 @@ JS = r"""
     if (!d.test) {
       var tag = document.querySelector('.bx-ins-testtag'); if (tag) tag.style.display = 'none';
       var tn = document.querySelector('.bx-ins-test');
-      if (tn) tn.innerHTML = '<strong>Prototip, nepublicat.</strong> Datele de piață sunt reale: totalurile ședințelor și ordinele active din exporturile ARENA folosite pentru rapoartele zilnice. Exportul nu conține tranzacțiile una câte una, așa că pagina arată istoricul pe ședințe.';
+      if (tn) tn.textContent = 'Datele provin din rapoartele zilnice ale ședințelor. Prețurile sunt cele de închidere ale fiecărei ședințe.';
       $('bx-ins-gen').parentNode.innerHTML = 'Sursa: ' + d.source + '. Actualizat: ' + dt(d.generated_at) + '.';
     }
     if (d.demo) { var tn = document.querySelector('.bx-ins-test');
@@ -668,13 +668,20 @@ def page():
     return s
 
 
-def main():
-    for symbol in sys.argv[1:] or ["MAIB"]:
+def build_pages(symbols=None):
+    """Paginile instrumentelor (/cotatii/<simbol>/), din pagina Rapoarte deja construită; rulat de tools/build.py."""
+    symbols = symbols or sorted(p.stem for p in (Path(__file__).resolve().parent / "emitenti").glob("*.json"))
+    for symbol in symbols:
         load(symbol)
         out = DIST / f"cotatii/{symbol.lower()}/index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page(), encoding="utf-8")
-        print(f"ok {out.relative_to(ROOT)}")
+    return symbols
+
+
+def main():
+    for symbol in build_pages(sys.argv[1:] or None):
+        print(f"ok dist/cotatii/{symbol.lower()}/index.html")
 
 
 if __name__ == "__main__":

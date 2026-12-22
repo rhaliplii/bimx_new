@@ -39,6 +39,7 @@ from sitegen.communique import build_communiques  # noqa: E402
 from sitegen.config import ACADEMY_ASSETS, ACADEMY_SRC, DIST, LANGS, PUBLICATIONS, ROOT, SITE_LANGS, SITE_URL  # noqa: E402
 from sitegen.mirror import build_snapshot, localize_links  # noqa: E402
 from sitegen.shell import write_scoped_css  # noqa: E402
+from instrument_proto import build_pages as build_instruments  # noqa: E402
 
 
 def main():
@@ -70,6 +71,8 @@ def main():
     print(f"PDF-uri pentru ghiduri: {made} din {total}" + ("" if made == total else " (fără Chrome: butonul tipărește pagina)"))
     pages_c, made_c = build_communiques()
     print(f"Comunicate: pagina nouă pe {pages_c} pagini, {made_c} PDF-uri" + ("" if made_c == pages_c else " (fără Chrome: fără butonul PDF)"))
+    syms = build_instruments()   # înainte de căutare, versiuni (cache) și SEO, ca să treacă și ele prin ele
+    print(f"Instrumente: {len(syms)} pagini ({', '.join(syms)}), datele din src/bimx-mirror/shared/date/instrumente/.")
     counts, injected = build_search()
     print("Căutare: " + ", ".join(f"{counts[l]} pagini {l.upper()}" for l in SITE_LANGS) + f" în index; scriptul adăugat pe {injected} pagini.")
     pages_v, files_v = cachebust()
