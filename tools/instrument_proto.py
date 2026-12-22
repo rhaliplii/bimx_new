@@ -331,7 +331,12 @@ main.site-main .second_main_section .breadcrumbs { margin:0; }
 .bx-ins-head .bx-ins-acts { display:grid; grid-template-columns:repeat(3, auto); justify-content:end; gap:8px; }
 .bx-ins-brk { display:none; }
 .bx-ins-head .bx-ins-how { grid-column:1 / -1; justify-self:end; margin-top:8px; }   /* sub Alertă / Urmărește / Distribuie, la dreapta */
-.bx-ins .bx-ins-how { margin:0; }   /* butonul principal al site-ului (.bxd-btn), ca pe pagina Consiliului Diasporei */
+.bx-ins .bx-ins-how { margin:0; }
+/* butonul din bara de secțiuni apare doar după ce antetul (cu butonul lui) iese din ecran, ca pe pagina Consiliului Diasporei */
+.bx-ins .bxd-subnav:not(.is-mini) .bxd-btn-sm { opacity:0; visibility:hidden; pointer-events:none; }
+/* telefon: Alertă / Urmărește / Distribuie pe un rând, dedesubt butonul albastru pe toată lățimea */
+@media (max-width:767px) { .bx-ins-head .bx-ins-acts { grid-template-columns:repeat(3, minmax(0,1fr)); width:100%; }
+  .bx-ins-head .bx-ins-how { justify-self:stretch; justify-content:center; } }   /* butonul principal al site-ului (.bxd-btn), ca pe pagina Consiliului Diasporei */
 .bx-ins .bxd-subnav-in { display:flex; align-items:center; justify-content:space-between; gap:24px; }
 .bx-ins-steps { list-style:none; counter-reset:st; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:24px; margin:0 0 16px; padding:0; }
 .bx-ins-steps li { counter-increment:st; display:flex; flex-direction:column; gap:6px; font-size:15px; line-height:22px; color:var(--t); }
@@ -518,6 +523,24 @@ JS = r"""
     function sync() { mini.querySelector('.bx-ins-mw').setAttribute('aria-pressed', $('bx-ins-watch').getAttribute('aria-pressed')); }
     sync();
   })();
+
+  // bara fixă de jos (telefon), ca pe pagina Consiliului Diasporei: ascunsă cât se vede antetul (are deja butonul),
+  // secțiunea „Cum cumpăr” sau subsolul; apare lin în rest
+  (function () {
+    var bar = document.querySelector('.bx-ins-mcta'), head = document.querySelector('.bx-ins-head'), how = document.getElementById('cum-cumpar');
+    if (!bar || !head || !how || !('IntersectionObserver' in window)) return;
+    var seen = new Map([[head, true]]);
+    bar.classList.add('is-hidden');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { seen.set(e.target, e.isIntersecting); });
+      var hide = false; seen.forEach(function (v) { if (v) hide = true; });
+      bar.classList.toggle('is-hidden', hide);
+      if (hide && bar.contains(document.activeElement)) document.activeElement.blur();
+    });
+    io.observe(head); io.observe(how);
+    var watchFoot = function () { var f = document.querySelector('footer.site-footer'); if (f) io.observe(f); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchFoot); else watchFoot();
+  })();
   fetch(root.getAttribute('data-src'), { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(render)
     .catch(function () { $('bx-ins-last').textContent = 'Datele nu au putut fi încărcate'; });
 
@@ -640,10 +663,10 @@ def page():
     s = s.replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1)
     s = s.replace("</head>", f"<style>{CSS}</style>\n</head>", 1)
     # antetul paginii: firul de navigare și titlul
-    # Acasă › Piață › Cotații în timp real › SIMBOL; săgeata e aceeași iconiță ca în restul firului
+    # Acasă › Piață › Cotații › SIMBOL; săgeata e aceeași iconiță ca în restul firului
     sep = re.search(r'<li aria-hidden="true">\s*<svg.*?</svg>\s*</li>', s, re.S).group(0)
     s = re.sub(r'<li><span aria-current="page">[^<]*</span></li>',
-               lambda m: '<li><a href="../cotatii/">' + t("Cotații în timp real") + '</a></li>\n' + sep
+               lambda m: '<li><a href="../cotatii/">' + t("Cotații") + '</a></li>\n' + sep
                + f'\n<li><span aria-current="page">{info["symbol"]}</span></li>', s, count=1)
     s = re.sub(r'(<h1 class="page_title">)[^<]*(</h1>)', r"\g<1>" + info["symbol"] + r"\g<2>", s, count=1)
     s = re.sub(r'(<div class="page_description">\s*<p[^>]*>)[^<]*(</p>)', r"\g<1>" + t(info["name"]) + r"\g<2>", s, count=1)
@@ -759,6 +782,7 @@ def page():
 
 <p class="bx-ins-test">Datele provin din rapoartele zilnice ale ședințelor. Prețurile sunt cele de închidere ale fiecărei ședințe.</p>
 <p class="bx-ins-src">Sursa: rapoartele zilnice BIMx. Actualizat: <span id="bx-ins-gen">…</span>.</p>
+<div class="bxd-mcta bx-ins-mcta"><a class="bxd-btn" href="#cum-cumpar"><!--HOWBTN--></a></div>
 </div></div>
 <!--JS-->
 """
