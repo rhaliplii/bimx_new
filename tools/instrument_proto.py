@@ -293,6 +293,7 @@ main.site-main .second_main_section .breadcrumbs { margin:0; }
 .bx-ins .bx-ins-note a { color:#1DB0F0; font-weight:600; }
 .bx-ins-sec { margin-top:24px; }
 .bx-ins .bx-iss-dl { padding:0; background:none; }
+.bx-ins .bx-iss-dl .bx-iss-pdf { margin-top:calc((1lh - 24px) / 2); }   /* iconița centrată pe primul rând al titlului, oricât de înalt e rândul */
 .bx-ins .bx-ins-src { margin-top:10px; font-size:13px; line-height:20px; color:var(--t); }
 @media (max-width:1024px) { .bx-ins-grid, .bx-ins-grid.bx-ins-grid2, .bx-ins-top { grid-template-columns:minmax(0,1fr); } .bx-ins-chart { height:340px; }
   .bx-ins-side { background:#fff; border:1px solid var(--l); border-radius:16px; padding:24px; } .bx-ins-side h2 { font-size:22px; line-height:28px; margin-bottom:16px; }
