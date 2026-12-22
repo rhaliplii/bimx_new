@@ -39,8 +39,11 @@ REDIRECTS = {
     "indici": "indicii-bursei",
     "costuri": "tarifele-bursei",       # „Costuri” și „Tarifele Bursei” (PDF) sunt acum o singură pagină
     "procesul-de-listare": "admiterea-emitentilor",   # „Procesul de listare” s-a unit cu „Admiterea emitenților” (11.12.2026)
-    "date-istorice": "cotatii-in-timp-real",   # pagina „Date Istorice” e ascunsă deocamdată (scoasă și din meniu)
+    "date-istorice": "cotatii",   # pagina „Date Istorice” e ascunsă deocamdată (scoasă și din meniu)
+    "cotatii-in-timp-real": "cotatii",   # adresa veche a paginii „Cotații în timp real” (redenumită 21.12.2026)
 }
+# rutele mutate (fără pagină la adresa veche): redirecționarea se creează oricum, ca linkurile vechi să meargă
+RENAMED = {"cotatii-in-timp-real"}
 
 # UI-26: documentele din Centrul de descărcare, în ordinea din pagină (identică în RO și EN); None = fișier inexistent
 DOWNLOADS = [
@@ -812,7 +815,7 @@ STATUS_BLOCKS = {
                 "The list of shares admitted to trading, with reference data and market classification, will be published once the first issuers are admitted. The first listing is planned by the end of 2026.",
                "Список акций, допущенных к торгам, с базовыми данными и распределением по рынкам будет опубликован после допуска первых эмитентов. Первый листинг запланирован до конца 2026 года.",
                "Перелік акцій, допущених до торгів, із довідковими даними та розподілом за ринками буде опубліковано після допуску перших емітентів. Перший лістинг заплановано до кінця 2026 року."),
-    "cotatii-in-timp-real": ("Tabelul de cotații de pe site este în pregătire. Pentru prețurile curente și pentru a cumpăra sau a vinde, contactați unul dintre intermediarii din [[lista-societatilor|Lista intermediarilor]]. Rezultatele fiecărei ședințe se publică după închidere, în secțiunea [[rapoarte|Rapoarte proprii BIMx]].",
+    "cotatii": ("Tabelul de cotații de pe site este în pregătire. Pentru prețurile curente și pentru a cumpăra sau a vinde, contactați unul dintre intermediarii din [[lista-societatilor|Lista intermediarilor]]. Rezultatele fiecărei ședințe se publică după închidere, în secțiunea [[rapoarte|Rapoarte proprii BIMx]].",
         "The quotes table on this website is in preparation. For current prices and to buy or sell, contact one of the intermediaries in the [[lista-societatilor|List of Intermediaries]]. The results of each session are published after the close, in the [[rapoarte|BIMx Reports]] section.",
         "Таблица котировок на сайте находится в подготовке. Чтобы узнать текущие цены, купить или продать, обратитесь к одному из посредников на странице [[lista-societatilor|Список посредников]]. Результаты каждой сессии публикуются после закрытия в разделе [[rapoarte|Собственные отчёты BIMx]].",
         "Таблиця котирувань на сайті перебуває в підготовці. Щоб дізнатися поточні ціни, купити або продати, зверніться до одного з посередників на сторінці [[lista-societatilor|Перелік посередників]]. Результати кожної сесії публікуються після закриття в розділі [[rapoarte|Власні звіти BIMx]]."),
@@ -1518,7 +1521,9 @@ def apply_fixes():
     for lang in SITE_LANGS:
         for src, dst in REDIRECTS.items():
             dest = DIST / (LANG_PREFIX[lang] + src) / "index.html"
-            if dest.exists():
+            if src in RENAMED:              # pagina s-a mutat: la adresa veche rămâne doar redirecționarea
+                dest.parent.mkdir(parents=True, exist_ok=True)
+            if dest.exists() or src in RENAMED:
                 redirect_page(dest, dst, lang)
     old = DIST / NOMENCLATOR_OLD
     if old.exists():

@@ -113,7 +113,7 @@ MENUS = [
                     _l("situatii", PDF_FIN, True), _l("audit", PDF_AUDIT, True), _l("descarcare", "centru-de-descarcare")], (2, 1)),
     ], "f_despre", ("prezentare", "identitate")),
     ("piata", "408", "cols", [
-        ("g_real", [_l("cotatii", "cotatii-in-timp-real"), _l("indici", "indicii-bursei")], (1, 1)),
+        ("g_real", [_l("cotatii", "cotatii"), _l("indici", "indicii-bursei")], (1, 1)),
         ("g_analiza", [_l("rapoarte", "rapoarte"), _l("datepiata", "date-de-piata")], (1, 2)),
         # ascuns temporar (13.12.2026): instrumentele admise se văd pe „Lista emitenților admiși” din meniul Admitere.
         # Pentru a-l repune: se scoate „#” de pe rândul de mai jos, „Tranzacționare” revine la (3, 1), iar --bx-cols la 3 (site.css, .bx-dd-piata).

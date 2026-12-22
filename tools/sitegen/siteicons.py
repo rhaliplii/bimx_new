@@ -95,7 +95,7 @@ CARDS = {
     "compensare-si-decontare": ["cycle"],
     "contacte": ["phone", "mail", "map-pin", "clock"],
     "costuri": ["log-in", "refresh", "arrows-lr", "users", "layers"],
-    "cotatii-in-timp-real": ["calendar"],
+    "cotatii": ["calendar"],
     "fise-detaliate": ["id-card", "bar-chart", "line-chart", "office", "folder", "calendar"],
     "fondatori": ["target", "branch", "plane", "trending", "flag", "store"],
     "identitate": ["banknote", "candles", "flag", "sprout", "shield-check", "eye", "scale", "accessibility", "lightbulb", "gauge"],

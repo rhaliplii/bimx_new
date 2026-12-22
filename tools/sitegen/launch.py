@@ -135,6 +135,6 @@ def apply_launch(text, pg, size):
     if pg.key == "rapoarte":
         from .reports import reports_page
         return reports_page(text, pg, size)
-    if pg.key == "cotatii-in-timp-real":          # sarcina 10: fără „Politica de acces la datele de piață”
+    if pg.key == "cotatii":          # sarcina 10: fără „Politica de acces la datele de piață”
         return drop_div(text, '<div class="main_indicators_wrap">')
     return text
