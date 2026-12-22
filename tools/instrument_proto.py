@@ -326,10 +326,22 @@ main.site-main .second_main_section .breadcrumbs { margin:0; }
 .bx-ins-bkr .ar { text-align:right; }
 .bx-ins-bkl { display:block; font-size:12px; line-height:16px; font-weight:600; text-transform:uppercase; letter-spacing:.04em; color:var(--t); }
 .bx-ins .bx-ins-bkr b { display:block; margin-top:4px; font-size:26px; line-height:32px; font-weight:700; letter-spacing:-.01em; font-variant-numeric:tabular-nums; }
-.bx-ins-bkr b.bid { color:var(--up); } .bx-ins-bkr b.ask { color:var(--dn); }
+.bx-ins-bkr b.bid, .bx-ins-bkr b.ask { color:var(--n2); }   /* prețurile neutre: roșu și verde doar pentru variația zilei */
 .bx-ins-bkr small { font-size:14px; font-weight:600; color:var(--n2); }
-.bx-ins-bkbar { display:flex; height:8px; margin-top:10px; border-radius:3px; overflow:hidden; background:#C64124; }
-.bx-ins-bkbar .b { background:#51B076; } .bx-ins-bkbar .a { flex:1; }
+.bx-ins-how { display:inline-flex; align-items:center; gap:8px; margin-top:16px; min-height:44px; padding:0 18px; border:1.5px solid var(--n2); border-radius:10px; color:var(--n2); font-size:15px; font-weight:600; text-decoration:none; }
+.bx-ins-how:hover, .bx-ins-how:focus-visible { background:var(--n2); color:#fff; }
+.bx-ins-steps { list-style:none; counter-reset:st; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:24px; margin:0 0 16px; padding:0; }
+.bx-ins-steps li { counter-increment:st; display:flex; flex-direction:column; gap:6px; font-size:15px; line-height:22px; color:var(--t); }
+.bx-ins-steps li::before { content:counter(st); display:grid; place-items:center; width:32px; height:32px; margin-bottom:6px; border-radius:50%; background:#E8F7FE; color:var(--n2); font-weight:700; }
+.bx-ins .bx-ins-steps b { color:var(--n2); font-size:16px; line-height:22px; font-weight:700; }
+.bx-ins .bx-ins-howc .bx-ins-note { margin:0; padding-top:14px; border-top:1px solid var(--l); }
+.bx-ins-steps a { color:#1DB0F0; font-weight:600; text-decoration:none; } .bx-ins-steps a:hover { text-decoration:underline; }
+.bx-ins-ids { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin-top:2px; font-size:13px; }
+.bx-ins-ids code { padding:2px 8px; border-radius:6px; background:#F1F4FA; color:var(--n2); font:600 13px/20px inherit; font-family:inherit; }
+@media (max-width:767px) { .bx-ins-steps { grid-template-columns:1fr; gap:18px; } }
+.bx-ins-bkbar { display:flex; height:4px; margin-top:12px; border-radius:2px; overflow:hidden; background:#E6E9F2; }
+.bx-ins-bkbar .b { background:#8FD1A8; } .bx-ins-bkbar .a { flex:1; background:#EFAE9F; }
+.bx-ins-bkbar.is-one span { display:none; }   /* o singură parte cu ordine: doar pista gri, fără bară plină */
 .bx-ins-bk .bx-ins-note { margin-top:8px; }
 .bx-ins-info1 { grid-template-columns:minmax(0,1fr) !important; }
 .bx-ins-info1 div { display:grid; grid-template-columns:minmax(0,180px) minmax(0,1fr); gap:12px; padding:10px 0; }
@@ -529,7 +541,7 @@ JS = r"""
     if (q) {
       $('bx-ins-bid').textContent = px(q.bid); $('bx-ins-bid').classList.toggle('none', !q.bid); $('bx-ins-ask').classList.toggle('none', !q.ask); $('bx-ins-bidq').textContent = q.bid ? nf(q.bid_qty) + ' acț.' : 'niciun ordin';
       $('bx-ins-ask').textContent = px(q.ask); $('bx-ins-askq').textContent = q.ask ? nf(q.ask_qty) + ' acț.' : 'niciun ordin';
-      var tq = +q.bid_qty + +q.ask_qty; $('bx-ins-bkb').style.width = (tq ? q.bid_qty / tq * 100 : 50) + '%';
+      var tq = +q.bid_qty + +q.ask_qty; $('bx-ins-bkb').style.width = (tq ? q.bid_qty / tq * 100 : 50) + '%'; $('bx-ins-bkb').parentNode.classList.toggle('is-one', !(q.bid && q.ask));
       $('bx-ins-qt').textContent = (q.bid && q.ask ? 'Diferență ' + px(q.ask - q.bid) + ' (' + nf((q.ask - q.bid) / q.ask * 100, 2) + '%) · ' : '')
         + (q.time ? (q.time.length > 10 ? 'actualizat ' : 'ordinele active la ') + dt(q.time) : '');
       if (q.reference) $('bx-ins-ref').textContent = px(q.reference) + ' MDL';
@@ -641,6 +653,7 @@ def page():
 <h1 class="bx-ins-title"><!--NAME--></h1></div></div>
 <div class="bx-ins-pxl"><span class="bx-ins-last" id="bx-ins-last">…</span><span class="bx-ins-chg eq" id="bx-ins-chg"></span></div>
 <div class="bx-ins-when" id="bx-ins-when"></div>
+<a class="bx-ins-how" href="#cum-cumpar"><!--HOWBTN--><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
 </div>
 <div class="bx-ins-acts">
 <div class="bx-ins-pop"><button type="button" class="bx-ins-act" id="bx-ins-alert" aria-expanded="false" aria-controls="bx-ins-alertbox"><svg class="ic-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.2A6 6 0 0 0 6 9c0 7-3 9-3 9h18s-1.2-.8-2.1-3.5"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="M18 3v6M15 6h6"/></svg><svg class="ic-on" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" fill="none"/></svg><span id="bx-ins-alabel">Alertă</span></button>
@@ -662,7 +675,7 @@ def page():
 <span class="bx-ins-mlogo"><img src="../{up}{info['logo']}" alt=""></span><span class="bx-ins-mtx"><b class="bx-ins-msym">{info['symbol']}</b><span class="bx-ins-mrow">
 <span class="bx-ins-mpx" id="bx-ins-mlast"></span><span class="bx-ins-mchg" id="bx-ins-mchg"></span></span></span>
 <span class="bx-ins-micons"><button type="button" tabindex="-1" data-for="bx-ins-alert" title="Alertă" class="bx-ins-ma"><svg class="ic-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.2A6 6 0 0 0 6 9c0 7-3 9-3 9h18s-1.2-.8-2.1-3.5"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="M18 3v6M15 6h6"/></svg><svg class="ic-on" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" fill="none"/></svg></button><button type="button" tabindex="-1" data-for="bx-ins-watch" title="Urmărește" class="bx-ins-mw"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg></button><button type="button" tabindex="-1" data-for="bx-ins-share" title="Distribuie"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button></span>
-</div><div class="container bxd-subnav-in"><div class="bxd-subnav-links"><a href="#sumar">Sumar</a><a href="#tranzactionare">Tranzacționare</a><a href="#emitent">Emitent</a><a href="#financiar">Informații financiare</a><a href="#documente">Documente</a><a href="#stiri">Știri</a></div></div></nav>
+</div><div class="container bxd-subnav-in"><div class="bxd-subnav-links"><a href="#sumar">Sumar</a><a href="#tranzactionare">Tranzacționare</a><a href="#cum-cumpar">Cum cumpăr</a><a href="#emitent">Emitent</a><a href="#financiar">Informații financiare</a><a href="#documente">Documente</a><a href="#stiri">Știri</a></div></div></nav>
 <div class="container">
 
 <div class="bx-ins-top">
@@ -705,6 +718,18 @@ def page():
 </div>
 </section>
 
+<section id="cum-cumpar" class="bx-ins-part" aria-labelledby="cum-cumpar-h">
+<h2 class="bx-ins-ph" id="cum-cumpar-h"><!--HOWH--></h2>
+<div class="bx-ins-card bx-ins-howc">
+<ol class="bx-ins-steps">
+<li><b>Alegeți un intermediar licențiat</b><span>Acțiunile se cumpără și se vând doar prin intermediarii admiși la BIMx.</span><a href="../lista-societatilor/">Lista intermediarilor →</a></li>
+<li><b>Deschideți un cont</b><span>Intermediarul vă deschide un cont de instrumente financiare.</span></li>
+<li><b>Transmiteți ordinul</b><span>Indicați simbolul, codul ISIN, cantitatea și prețul.</span><span class="bx-ins-ids"><span>Simbol</span> <code><!--SYM--></code> <span>Cod ISIN</span> <code><!--ISIN--></code></span></li>
+</ol>
+<p class="bx-ins-note">BIMx nu oferă recomandări de investiții. Tranzacțiile se fac doar prin intermediari licențiați.</p>
+</div>
+</section>
+
 <section id="emitent" class="bx-ins-part" aria-labelledby="emitent-h">
 <h2 class="bx-ins-ph" id="emitent-h">Emitent</h2>
 <!--ISS-->
@@ -732,7 +757,9 @@ def page():
 """
     # textele fixe ale paginii se traduc; blocurile deja în limba paginii (fișa emitentului, documentele, știrile) intră după
     blocks = {"<!--ISS-->": issuer_block(), "<!--FIN-->": fin_block(), "<!--DOCS-->": docs_block(), "<!--NEWS-->": news_block(),
-              "<!--NAME-->": t(info['name'])}
+              "<!--NAME-->": t(info['name']), "<!--SYM-->": info['symbol'], "<!--ISIN-->": info['isin'],
+              "<!--HOWBTN-->": t("Cum cumpăr {sym}").replace("{sym}", info['symbol']),
+              "<!--HOWH-->": t("Cum cumpăr acțiuni {sym}").replace("{sym}", info['symbol'])}
     body = localize_html(body)
     for k, v in blocks.items():
         body = body.replace(k, v)

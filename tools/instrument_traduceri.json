@@ -193,7 +193,19 @@
     "Situații financiare 2025, auditate": "Financial statements 2025, audited",
     "Raport semestrial 2026": "Half-year Report 2026",
     "Hotărârile Adunării generale ordinare a acționarilor din 25.06.2026": "Resolutions of the Ordinary General Meeting of Shareholders of 25.06.2026",
-    "Raport anual 2025, cu situațiile financiare auditate și hotărârea AGA": "Annual Report 2025, with the audited financial statements and the General Meeting resolution"
+    "Raport anual 2025, cu situațiile financiare auditate și hotărârea AGA": "Annual Report 2025, with the audited financial statements and the General Meeting resolution",
+    "Cum cumpăr": "How to buy",
+    "Cum cumpăr {sym}": "How to buy {sym}",
+    "Cum cumpăr acțiuni {sym}": "How to buy {sym} shares",
+    "Alegeți un intermediar licențiat": "Choose a licensed intermediary",
+    "Acțiunile se cumpără și se vând doar prin intermediarii admiși la BIMx.": "Shares are bought and sold only through intermediaries admitted to BIMx.",
+    "Lista intermediarilor →": "List of Intermediaries →",
+    "Deschideți un cont": "Open an account",
+    "Intermediarul vă deschide un cont de instrumente financiare.": "The intermediary opens a financial instruments account for you.",
+    "Transmiteți ordinul": "Place your order",
+    "Indicați simbolul, codul ISIN, cantitatea și prețul.": "Give the symbol, the ISIN code, the quantity and the price.",
+    "Simbol": "Symbol",
+    "BIMx nu oferă recomandări de investiții. Tranzacțiile se fac doar prin intermediari licențiați.": "BIMx does not give investment recommendations. Trades are made only through licensed intermediaries."
   },
   "ru": {
     "se deschide într-o filă nouă": "открывается в новой вкладке",
@@ -389,7 +401,19 @@
     "Situații financiare 2025, auditate": "Финансовая отчётность за 2025 год, аудированная",
     "Raport semestrial 2026": "Полугодовой отчёт за 2026 год",
     "Hotărârile Adunării generale ordinare a acționarilor din 25.06.2026": "Решения очередного общего собрания акционеров от 25.06.2026",
-    "Raport anual 2025, cu situațiile financiare auditate și hotărârea AGA": "Годовой отчёт за 2025 год с аудированной финансовой отчётностью и решением общего собрания"
+    "Raport anual 2025, cu situațiile financiare auditate și hotărârea AGA": "Годовой отчёт за 2025 год с аудированной финансовой отчётностью и решением общего собрания",
+    "Cum cumpăr": "Как купить",
+    "Cum cumpăr {sym}": "Как купить {sym}",
+    "Cum cumpăr acțiuni {sym}": "Как купить акции {sym}",
+    "Alegeți un intermediar licențiat": "Выберите лицензированного посредника",
+    "Acțiunile se cumpără și se vând doar prin intermediarii admiși la BIMx.": "Акции покупаются и продаются только через посредников, допущенных на BIMx.",
+    "Lista intermediarilor →": "Список посредников →",
+    "Deschideți un cont": "Откройте счёт",
+    "Intermediarul vă deschide un cont de instrumente financiare.": "Посредник откроет вам счёт финансовых инструментов.",
+    "Transmiteți ordinul": "Подайте заявку",
+    "Indicați simbolul, codul ISIN, cantitatea și prețul.": "Укажите символ, код ISIN, количество и цену.",
+    "Simbol": "Символ",
+    "BIMx nu oferă recomandări de investiții. Tranzacțiile se fac doar prin intermediari licențiați.": "BIMx не даёт инвестиционных рекомендаций. Сделки совершаются только через лицензированных посредников."
   },
   "uk": {
     "se deschide într-o filă nouă": "відкривається в новій вкладці",
@@ -585,6 +609,18 @@
     "Situații financiare 2025, auditate": "Фінансова звітність за 2025 рік, аудована",
     "Raport semestrial 2026": "Піврічний звіт за 2026 рік",
     "Hotărârile Adunării generale ordinare a acționarilor din 25.06.2026": "Рішення чергових загальних зборів акціонерів від 25.06.2026",
-    "Raport anual 2025, cu situațiile financiare auditate și hotărârea AGA": "Річний звіт за 2025 рік з аудованою фінансовою звітністю та рішенням загальних зборів"
+    "Raport anual 2025, cu situațiile financiare auditate și hotărârea AGA": "Річний звіт за 2025 рік з аудованою фінансовою звітністю та рішенням загальних зборів",
+    "Cum cumpăr": "Як купити",
+    "Cum cumpăr {sym}": "Як купити {sym}",
+    "Cum cumpăr acțiuni {sym}": "Як купити акції {sym}",
+    "Alegeți un intermediar licențiat": "Оберіть ліцензованого посередника",
+    "Acțiunile se cumpără și se vând doar prin intermediarii admiși la BIMx.": "Акції купують і продають лише через посередників, допущених на BIMx.",
+    "Lista intermediarilor →": "Перелік посередників →",
+    "Deschideți un cont": "Відкрийте рахунок",
+    "Intermediarul vă deschide un cont de instrumente financiare.": "Посередник відкриє вам рахунок фінансових інструментів.",
+    "Transmiteți ordinul": "Подайте заявку",
+    "Indicați simbolul, codul ISIN, cantitatea și prețul.": "Вкажіть символ, код ISIN, кількість і ціну.",
+    "Simbol": "Символ",
+    "BIMx nu oferă recomandări de investiții. Tranzacțiile se fac doar prin intermediari licențiați.": "BIMx не надає інвестиційних рекомендацій. Угоди здійснюються лише через ліцензованих посередників."
   }
 }
