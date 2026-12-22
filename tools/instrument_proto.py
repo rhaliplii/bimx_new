@@ -349,6 +349,7 @@ main.site-main .second_main_section .breadcrumbs { margin:0; }
 .bx-ins-info1 { grid-template-columns:minmax(0,1fr) !important; }
 .bx-ins-info1 div { display:grid; grid-template-columns:minmax(0,180px) minmax(0,1fr); gap:12px; padding:10px 0; }
 .bx-ins-info1 dd { margin:0; font-size:15px; }
+.bx-ins .bx-ins-info1 dt { font-size:14px; line-height:20px; }   /* etichetele: 14px (erau 13px) */
 .bx-ins-hc { margin:0 0 14px; color:var(--t); } .bx-ins-hc b { color:var(--n2); font-size:18px; }
 .bx-ins-hbar { display:flex; height:14px; border-radius:7px; overflow:hidden; gap:2px; }
 .bx-ins-hbar .s0, .bx-ins-hleg .s0 { background:#1A2266; } .bx-ins-hbar .s1, .bx-ins-hleg .s1 { background:#1DB0F0; } .bx-ins-hbar .s2, .bx-ins-hleg .s2 { background:#9FD9F5; }
