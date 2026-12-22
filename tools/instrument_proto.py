@@ -380,7 +380,7 @@ html.bxd-sub-stuck .bx-ins .bxd-subnav.is-mini .bxd-btn-sm { opacity:1; visibili
 .bx-ins-info1 div { display:grid; grid-template-columns:minmax(0,180px) minmax(0,1fr); gap:12px; padding:10px 0; }
 .bx-ins-info1 dd { margin:0; font-size:15px; }
 .bx-ins .bx-ins-info1 dt { font-size:14px; line-height:20px; }   /* etichetele: 14px (erau 13px) */
-.bx-ins-hc { margin:0 0 14px; color:var(--t); } .bx-ins-hc b { color:var(--n2); font-size:18px; }
+.bx-ins-hc { margin:0 0 14px; color:var(--t); } .bx-ins-hc b { color:var(--n2); font-size:inherit; font-weight:600; }   /* aceeași mărime ca restul frazei */
 .bx-ins-hbar { display:flex; height:14px; border-radius:7px; overflow:hidden; gap:2px; }
 .bx-ins-hbar .s0, .bx-ins-hleg .s0 { background:#1A2266; } .bx-ins-hbar .s1, .bx-ins-hleg .s1 { background:#1DB0F0; } .bx-ins-hbar .s2, .bx-ins-hleg .s2 { background:#9FD9F5; }
 .bx-ins-hleg { list-style:none; margin:14px 0 0; padding:0; }
@@ -407,7 +407,7 @@ html.bxd-sub-stuck .bx-ins .bxd-subnav.is-mini .bxd-btn-sm { opacity:1; visibili
 .bx-ins-news time { flex:none; width:96px; color:var(--t); font-variant-numeric:tabular-nums; }
 .bx-ins-news a { font-weight:600; color:var(--n2); } .bx-ins-news a:hover { color:#1DB0F0; }
 @media (max-width:1024px) { .bx-ins-grid.bx-ins-grid3 { grid-template-columns:minmax(0,1fr); } }
-@media (max-width:767px) { .bx-ins-part { margin-top:36px; } .bx-ins-ph { font-size:22px !important; line-height:28px !important; } .bx-ins-info1 div { grid-template-columns:minmax(0,1fr); gap:2px; } .bx-ins .bx-ins-info1 div { grid-template-columns:fit-content(40%) minmax(0,1fr); gap:16px; align-items:baseline; } .bx-ins .bx-ins-info1 dd { text-align:right; } .bx-ins .bx-ins-infoe div { grid-template-columns:auto minmax(0,1fr); } .bx-ins-news li { flex-direction:column; gap:4px; } }
+@media (max-width:767px) { .bx-ins-part { margin-top:36px; } .bx-ins-ph { font-size:22px !important; line-height:28px !important; } .bx-ins-info1 div { grid-template-columns:minmax(0,1fr); gap:2px; } .bx-ins .bx-ins-infoe div { grid-template-columns:auto minmax(0,1fr); gap:16px; align-items:baseline; } .bx-ins .bx-ins-infoe dd { text-align:right; } .bx-ins-news li { flex-direction:column; gap:4px; } }
 .bx-ins-mini { display:none; align-items:center; gap:10px; padding-top:10px; padding-bottom:2px; }
 .bx-ins .bxd-subnav.is-mini .bx-ins-mini { display:flex; }
 .bx-ins-mlogo { flex:none; width:64px; height:32px; border:1px solid var(--l); border-radius:8px; display:flex; align-items:center; justify-content:center; padding:3px; overflow:hidden; }
