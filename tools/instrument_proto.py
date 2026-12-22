@@ -334,6 +334,7 @@ main.site-main .second_main_section .breadcrumbs { margin:0; }
 .bx-ins .bx-ins-how, .bx-ins .bxd-subnav .bxd-btn-sm, .bx-ins .bx-ins-mcta .bxd-btn { margin:0; border-radius:10px; }   /* aceeași rotunjire ca Alertă / Urmărește / Distribuie */
 /* butonul din bara de secțiuni apare doar după ce antetul (cu butonul lui) iese din ecran, ca pe pagina Consiliului Diasporei */
 .bx-ins .bxd-subnav:not(.is-mini) .bxd-btn-sm { opacity:0; visibility:hidden; pointer-events:none; }
+html.bxd-sub-stuck .bx-ins .bxd-subnav.is-mini .bxd-btn-sm { opacity:1; visibility:visible; pointer-events:auto; }   /* rămâne și la derulare în sus, când coboară meniul site-ului */
 /* telefon: Alertă / Urmărește / Distribuie pe un rând, dedesubt butonul albastru pe toată lățimea */
 @media (max-width:767px) { .bx-ins-head .bx-ins-acts { grid-template-columns:repeat(3, minmax(0,1fr)); width:100%; }
   .bx-ins-head .bx-ins-how { justify-self:stretch; justify-content:center; } }   /* butonul principal al site-ului (.bxd-btn), ca pe pagina Consiliului Diasporei */
