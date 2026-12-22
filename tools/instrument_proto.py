@@ -351,7 +351,22 @@ html.bxd-sub-stuck .bx-ins .bxd-subnav.is-mini .bxd-btn-sm { opacity:1; visibili
 .bx-ins .bx-ins-howc .bx-ins-steps li::before { background:rgba(255,255,255,.1); color:#fff; box-shadow:0 0 0 1px rgba(255,255,255,.25); }
 .bx-ins .bx-ins-howc .bx-ins-ids code { background:rgba(255,255,255,.12); color:#fff; }
 .bx-ins .bx-ins-howc .bx-ins-note { margin:0; padding-top:14px; border-top:1px solid rgba(255,255,255,.15); color:rgba(255,255,255,.7); }
-.bx-ins .bx-ins-steps .bxd-btn { align-self:flex-start; margin-top:10px; border-radius:10px; text-decoration:none; }   /* butonul cyan al site-ului */
+/* Documente și Știri alăturate pe desktop, cardurile de aceeași înălțime; una sub alta sub 1025px */
+@media (min-width:1025px) { .bx-ins-pair { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:24px; align-items:stretch; }
+  .bx-ins-pair > .bx-ins-part { display:flex; flex-direction:column; margin-top:48px; }
+  .bx-ins-pair > .bx-ins-part > .bx-ins-card { flex:1; } }
+.bx-ins-ints { margin:0 0 20px; padding:20px 0 0; border-top:1px solid rgba(255,255,255,.15); }
+.bx-ins .bx-ins-intsh { margin:0 0 8px; font-size:18px; line-height:24px; font-weight:700; color:#fff; }
+.bx-ins-ints ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); column-gap:32px; }
+.bx-ins-ints li { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0; border-bottom:1px solid rgba(255,255,255,.1); }
+.bx-ins-intid { display:flex; flex-direction:column; gap:2px; min-width:0; }
+.bx-ins-intid b { color:#fff; font-size:16px; line-height:22px; font-weight:600; }
+.bx-ins-int-web { font-size:14px; line-height:20px; color:#7DD3FC; text-decoration:none; } .bx-ins-int-web:hover { text-decoration:underline; }
+.bx-ins-int-tel { flex:none; display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:0 14px; border-radius:10px; background:#1DB0F0; color:#fff; font-size:14px; font-weight:600; text-decoration:none; white-space:nowrap; }
+.bx-ins-int-tel:hover { background:#139BD6; }
+.bx-ins-intsall { display:inline-block; margin-top:14px; font-size:15px; font-weight:600; color:#7DD3FC; text-decoration:none; } .bx-ins-intsall:hover { text-decoration:underline; }
+@media (max-width:1024px) { .bx-ins-ints ul { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:767px) { .bx-ins-ints li { flex-direction:column; align-items:stretch; gap:10px; } .bx-ins-int-tel { justify-content:center; } }
 .bx-ins-ids { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin-top:2px; font-size:13px; }
 .bx-ins-ids code { padding:2px 8px; border-radius:6px; background:#F1F4FA; color:var(--n2); font:600 13px/20px inherit; font-family:inherit; }
 @media (max-width:767px) { .bx-ins-steps { grid-template-columns:1fr; gap:18px; } }
@@ -658,6 +673,18 @@ JS = r"""
 """
 
 
+def ints_block():
+    """Intermediarii admiși, din pagina Lista societăților (aceeași limbă): nume, site și buton de apel."""
+    from sitegen.intermediari import read, quick
+    title, items = read(LANGS[LANG])
+    rows = []
+    for it in items:
+        web, tel = quick(it, LANG, "bx-ins-int")
+        rows.append(f'<li><span class="bx-ins-intid"><b>{it["name"]}</b>{web}</span>{tel}</li>')
+    return (f'<div class="bx-ins-ints"><h3 class="bx-ins-intsh">{title}</h3><ul>' + "".join(rows) + '</ul>'
+            f'<a class="bx-ins-intsall" href="../lista-societatilor/">{t("Detalii despre intermediari →")}</a></div>')
+
+
 def page():
     pre = LANGS[LANG]
     s = (DIST / pre / "rapoarte/index.html").read_text(encoding="utf-8")
@@ -764,6 +791,7 @@ def page():
 <!--FIN-->
 </section>
 
+<div class="bx-ins-pair">
 <section id="documente" class="bx-ins-part bx-iss" aria-labelledby="documente-h">
 <h2 class="bx-ins-ph" id="documente-h">Documente</h2>
 <div class="bx-ins-card"><!--DOCS--></div>
@@ -773,15 +801,17 @@ def page():
 <h2 class="bx-ins-ph" id="stiri-h">Știri și comunicate</h2>
 <div class="bx-ins-card"><ul class="bx-ins-news"><!--NEWS--></ul></div>
 </section>
+</div>
 
 <section id="cum-cumpar" class="bx-ins-part" aria-labelledby="cum-cumpar-h">
 <h2 class="bx-ins-ph" id="cum-cumpar-h"><!--HOWH--></h2>
 <div class="bx-ins-card bx-ins-howc">
 <ol class="bx-ins-steps">
-<li><b>Alegeți un intermediar licențiat</b><span>Acțiunile se cumpără și se vând doar prin intermediarii admiși la BIMx.</span><a class="bxd-btn" href="../lista-societatilor/">Lista intermediarilor admiși →</a></li>
+<li><b>Alegeți un intermediar licențiat</b><span>Acțiunile se cumpără și se vând doar prin intermediarii admiși la BIMx.</span></li>
 <li><b>Deschideți un cont</b><span>Intermediarul vă deschide un cont de instrumente financiare.</span></li>
 <li><b>Transmiteți ordinul</b><span>Indicați simbolul, codul ISIN, cantitatea și prețul.</span><span class="bx-ins-ids"><span>Simbol</span> <code><!--SYM--></code> <span>Cod ISIN</span> <code><!--ISIN--></code></span></li>
 </ol>
+<!--INTS-->
 <p class="bx-ins-note">BIMx nu oferă recomandări de investiții. Tranzacțiile se fac doar prin intermediari licențiați.</p>
 </div>
 </section>
@@ -796,7 +826,7 @@ def page():
     blocks = {"<!--ISS-->": issuer_block(), "<!--FIN-->": fin_block(), "<!--DOCS-->": docs_block(), "<!--NEWS-->": news_block(),
               "<!--NAME-->": t(info['name']), "<!--SYM-->": info['symbol'], "<!--ISIN-->": info['isin'],
               "<!--HOWBTN-->": t("Cum cumpăr {sym}").replace("{sym}", info['symbol']),
-              "<!--HOWH-->": t("Cum cumpăr acțiuni {sym}").replace("{sym}", info['symbol'])}
+              "<!--HOWH-->": t("Cum cumpăr acțiuni {sym}").replace("{sym}", info['symbol']), "<!--INTS-->": ints_block()}
     body = localize_html(body)
     for k, v in blocks.items():
         body = body.replace(k, v)
