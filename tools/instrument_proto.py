@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Prototipul paginii unui instrument (doar în română), pus în dist/ după build, fără să intre în site.
+"""Pagina unui instrument (/cotatii/<simbol>/), în cele 4 limbi ale site-ului; făcută de tools/build.py.
 
     python3 tools/instrument_data.py MAIB VCTB=VICB && python3 tools/instrument_proto.py MAIB VCTB
 
@@ -15,8 +15,78 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
-SHELL = DIST / "rapoarte/index.html"
 INFO, ISSUER = {}, {}   # se încarcă din tools/emitenti/<SIMBOL>.json („instrument” = partea fixă, din Lista emitenților)
+
+# limbile: prefixul adresei și formatul numerelor în browser
+LANGS = {"ro": "", "en": "en/", "ru": "ru/", "uk": "uk/"}
+LOCALE = {"ro": "ro-RO", "en": "en-GB", "ru": "ru-RU", "uk": "uk-UA"}
+LANG = "ro"
+# traducerile: textul românesc → EN / RU / UK, pentru interfața paginii și pentru fișele emitenților (tools/emitenti/)
+TR = json.loads((Path(__file__).resolve().parent / "instrument_traduceri.json").read_text(encoding="utf-8"))
+MISSING = set()
+DONE = {}   # textele deja în limba paginii: nu se mai caută în traduceri
+PERIODS = {"1Z", "1L", "3L", "6L", "1A", "Tot"}
+KEEP = {"Facebook", "WhatsApp", "Telegram", "X", "LinkedIn", "E-mail", "MDL", "BIMx", "ISIN", "IDNO", "ROE", "CAR", "NPL", "LCR", "PDF"}
+LETTERS = re.compile(r"[A-Za-zĂÂÎȘȚăâîșț]")
+RO_NUM = re.compile(r"(?<![\d.,])(\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+,\d+)(?![\d])")
+
+
+def fmt_num(s):
+    """„26.470,9” → „26,470.9” (EN) sau „26 470,9” (RU, UK); în română rămâne la fel."""
+    if LANG == "ro":
+        return s
+    def one(m):
+        whole, _, frac = m.group(1).partition(",")
+        whole = whole.replace(".", "," if LANG == "en" else "\u202f")
+        return whole + (("." if LANG == "en" else ",") + frac if frac else "")
+    return RO_NUM.sub(one, s)
+
+
+def t(s):
+    """Textul în limba paginii: din traduceri.json; numerele fără cuvinte doar își schimbă formatul."""
+    if LANG == "ro" or s is None:
+        return s
+    key = str(s).strip()
+    if not key:
+        return s
+    got = TR.get(LANG, {}).get(key)
+    if got is not None:
+        return str(s).replace(key, got)
+    if key in DONE.get(LANG, ()):   # deja tradus (numele emitentului, titlurile comunicatelor, documentele)
+        return s
+    if re.fullmatch(r"PDF, [\d.,\u202f]+ (?:KB|MB)(?: · RO)?", key):   # mărimea fișierului
+        return s
+    if not LETTERS.search(key) or key in KEEP or key in (INFO.get("symbol"), INFO.get("logo_alt"), INFO.get("symbol", "").lower(), INFO.get("isin")):
+        return fmt_num(str(s))
+    MISSING.add(key)
+    return s
+
+
+TEXT = re.compile(r">([^<>]+)<")
+ATTR = re.compile(r'\b(title|aria-label|alt|placeholder)="([^"]*)"')
+JSLIT = re.compile(r"'((?:[^'\\\n]|\\.)*)'")
+
+
+def localize_html(h):
+    """Textele (noduri și atribute title / aria-label / alt) traduse doar la potrivire exactă."""
+    if LANG == "ro":
+        return h
+    h = TEXT.sub(lambda m: ">" + (t(m.group(1)) if LETTERS.search(m.group(1)) else m.group(1)) + "<", h)
+    return ATTR.sub(lambda m: f'{m.group(1)}="{t(m.group(2)) if LETTERS.search(m.group(2)) else m.group(2)}"', h)
+
+
+
+
+def localize_js(js):
+    """În script: textele cunoscute (traduceri.json), doar între ghilimele sau între tag-uri, și formatul numerelor."""
+    if LANG == "ro":
+        return js
+    js = js.replace("'ro-RO'", "'" + LOCALE[LANG] + "'")
+    for k in sorted(TR.get(LANG, {}), key=len, reverse=True):
+        if k in PERIODS:   # codurile perioadelor graficului (data-k) rămân; se traduc doar etichetele butoanelor, în HTML
+            continue
+        js = re.sub(r"(?<=['>\"])(\s*)" + re.escape(k) + r"(\s*)(?=['<\"])", lambda m: m.group(1) + TR[LANG][k] + m.group(2), js)
+    return js
 
 
 def load(symbol):
@@ -25,26 +95,27 @@ def load(symbol):
     INFO = ISSUER["instrument"]
 
 
-NEW_TAB = '<span class="screen-reader-text"> (se deschide într-o filă nouă)</span>'
+def new_tab():
+    return '<span class="screen-reader-text"> (' + t("se deschide într-o filă nouă") + ')</span>'
 
 
 def issuer_block():
     e, esc = ISSUER, html.escape
-    gen = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in e["general"])
-    links = " · ".join(f'<a href="{u}" target="_blank" rel="noopener">{esc(t)} ↗{NEW_TAB}</a>' for t, u in e["links"])
+    gen = "".join(f"<div><dt>{esc(t(k))}</dt><dd>{esc(t(v))}</dd></div>" for k, v in e["general"])
+    links = " · ".join(f'<a href="{u}" target="_blank" rel="noopener">{esc(t(n))} ↗{new_tab()}</a>' for n, u in e["links"])
     h = e["holders"]
     bar = "".join(f'<span class="s{i}" style="width:{w}%"></span>' for i, (_, w, _l) in enumerate(h["rows"]))
-    leg = "".join(f'<li><i class="s{i}"></i><span>{esc(n)}</span><b>{l}</b></li>' for i, (n, _w, l) in enumerate(h["rows"]))
+    leg = "".join(f'<li><i class="s{i}"></i><span>{esc(t(n))}</span><b>{t(l)}</b></li>' for i, (n, _w, l) in enumerate(h["rows"]))
     f = e["financials"]
     th = "".join(f'<th scope="col">{y}</th>' for y in f["years"])
-    rows = "".join("<tr><th scope=\"row\">" + esc(r[0]) + "</th>" + "".join(f"<td>{v}</td>" for v in r[1:]) + "</tr>" for r in f["rows"])
+    rows = "".join("<tr><th scope=\"row\">" + esc(t(r[0])) + "</th>" + "".join(f"<td>{t(v)}</td>" for v in r[1:]) + "</tr>" for r in f["rows"])
     dv = e["dividends"]
-    drows = "".join(f"<tr><th scope=\"row\">{y}</th><td>{a}</td><td>{t}</td></tr>" for y, a, t in dv["rows"])
+    drows = "".join(f"<tr><th scope=\"row\">{y}</th><td>{t(a)}</td><td>{t(v)}</td></tr>" for y, a, v in dv["rows"])
     return f"""<div class="bx-ins-grid bx-ins-grid2">
-<section class="bx-ins-card"><h3>Date generale</h3><dl class="bx-ins-info bx-ins-info1">{gen}<div><dt>Pagina web</dt><dd>{links}</dd></div></dl></section>
-<section class="bx-ins-card"><h3>Acționariat</h3><p class="bx-ins-hc">{f"<b>{h['count']}</b> de acționari, la {h['date']}" if h['count'] else f"Situația la {h['date']}"}</p>
+<section class="bx-ins-card"><h3>{t('Date generale')}</h3><dl class="bx-ins-info bx-ins-info1">{gen}<div><dt>{t('Pagina web')}</dt><dd>{links}</dd></div></dl></section>
+<section class="bx-ins-card"><h3>{t('Acționariat')}</h3><p class="bx-ins-hc">{f"<b>{t(h['count'])}</b> {t('de acționari, la')} {t(h['date'])}" if h['count'] else f"{t('Situația la')} {t(h['date'])}"}</p>
 <div class="bx-ins-hbar" aria-hidden="true">{bar}</div><ul class="bx-ins-hleg">{leg}</ul>
-<p class="bx-ins-note">{esc(h['note'])}</p><p class="bx-ins-src1">Sursa: {esc(h['source'])}</p></section>
+<p class="bx-ins-note">{esc(t(h['note']))}</p><p class="bx-ins-src1">{t('Sursa:')} {esc(t(h['source']))}</p></section>
 </div>"""
 
 
@@ -52,31 +123,40 @@ def fin_block():
     e, esc = ISSUER, html.escape
     f = e["financials"]
     th = "".join(f'<th scope="col">{y}</th>' for y in f["years"])
-    rows = "".join("<tr><th scope=\"row\">" + esc(r[0]) + "</th>" + "".join(f"<td>{v}</td>" for v in r[1:]) + "</tr>" for r in f["rows"])
+    rows = "".join("<tr><th scope=\"row\">" + esc(t(r[0])) + "</th>" + "".join(f"<td>{t(v)}</td>" for v in r[1:]) + "</tr>" for r in f["rows"])
     dv = e["dividends"]
-    drows = "".join(f"<tr><th scope=\"row\">{y}</th><td>{a}</td><td>{t}</td></tr>" for y, a, t in dv["rows"])
+    drows = "".join(f"<tr><th scope=\"row\">{y}</th><td>{t(a)}</td><td>{t(v)}</td></tr>" for y, a, v in dv["rows"])
     return f"""<div class="bx-ins-grid bx-ins-grid3">
-<section class="bx-ins-card"><h3>Indicatori financiari</h3><p class="bx-ins-note">{esc(f['title'])}</p>
-<div class="bx-ins-fw"><table class="bx-ins-fin"><thead><tr><th scope="col"><span class="screen-reader-text">Indicator</span></th>{th}</tr></thead><tbody>{rows}</tbody></table></div>
-<p class="bx-ins-src1">Sursa: {esc(f['source'])}</p></section>
-<section class="bx-ins-card"><h3>Dividende</h3>
-<table class="bx-ins-fin bx-ins-div"><thead><tr><th scope="col">Exercițiul</th><th scope="col">MDL / acțiune</th><th scope="col">Total, MDL</th></tr></thead><tbody>{drows}</tbody></table>
-<p class="bx-ins-note">{esc(dv['note'])}</p><p class="bx-ins-src1">Sursa: {esc(dv['source'])}</p></section>
+<section class="bx-ins-card"><h3>{t('Indicatori financiari')}</h3><p class="bx-ins-note">{esc(t(f['title']))}</p>
+<div class="bx-ins-fw"><table class="bx-ins-fin"><thead><tr><th scope="col"><span class="screen-reader-text">{t('Indicator')}</span></th>{th}</tr></thead><tbody>{rows}</tbody></table></div>
+<p class="bx-ins-src1">{t('Sursa:')} {esc(t(f['source']))}</p></section>
+<section class="bx-ins-card"><h3>{t('Dividende')}</h3>
+<table class="bx-ins-fin bx-ins-div"><thead><tr><th scope="col">{t('Exercițiul')}</th><th scope="col">{t('MDL / acțiune')}</th><th scope="col">{t('Total, MDL')}</th></tr></thead><tbody>{drows}</tbody></table>
+<p class="bx-ins-note">{esc(t(dv['note']))}</p><p class="bx-ins-src1">{t('Sursa:')} {esc(t(dv['source']))}</p></section>
 </div>"""
 
 
 def news_block():
     out = []
-    for d, t, u in ISSUER["news"]:
-        out.append(f'<li><time datetime="{d}">{d[8:10]}.{d[5:7]}.{d[:4]}</time><a href="../{u}">{html.escape(t)}</a></li>')
+    for d, title, u in ISSUER["news"]:
+        page_ = DIST / LANGS[LANG] / u / "index.html"   # titlul comunicatului în limba paginii, din pagina lui
+        m = page_.exists() and re.search(r"<h1[^>]*>([^<]+)</h1>", page_.read_text(encoding="utf-8"))
+        title = html.unescape(m.group(1).strip()) if m else t(title)
+        out.append(f'<li><time datetime="{d}">{d[8:10]}.{d[5:7]}.{d[:4]}</time><a href="../{u}">{html.escape(title)}</a></li>')
     return "".join(out)
 
 
 def docs_block():
-    """Documentele instrumentului, exact ca în Lista emitenților."""
+    """Documentele instrumentului, exact ca în Lista emitenților (doar în română: documentele sunt în română). În celelalte
+    limbi: aceleași fișiere, grupele și titlurile traduse, mărimea în formatul limbii și „· RO” (limba documentului)."""
     s = (DIST / "lista-emitentilor/index.html").read_text(encoding="utf-8")
     m = re.search(r'<tr class="bx-iss-dr" id="doc-%s"><td colspan="\d+">(.*?)</td></tr>' % INFO["isin"], s, flags=re.S)
-    return m.group(1) if m else ""
+    h = m.group(1) if m else ""
+    if LANG == "ro" or not h:
+        return h
+    h = re.sub(r'\b(href|src)="\.\./', lambda m_: f'{m_.group(1)}="../' + "../" * LANGS[LANG].count("/"), h)
+    h = re.sub(r'(<span class="bx-iss-ds">)PDF, ([^<]+)(</span>)', lambda m_: m_.group(1) + "PDF, " + fmt_num(m_.group(2)) + " · RO" + m_.group(3), h)
+    return localize_html(h)
 
 
 CSS = """
@@ -470,7 +550,7 @@ JS = r"""
       var tag = document.querySelector('.bx-ins-testtag'); if (tag) tag.style.display = 'none';
       var tn = document.querySelector('.bx-ins-test');
       if (tn) tn.textContent = 'Datele provin din rapoartele zilnice ale ședințelor. Prețurile sunt cele de închidere ale fiecărei ședințe.';
-      $('bx-ins-gen').parentNode.innerHTML = 'Sursa: ' + d.source + '. Actualizat: ' + dt(d.generated_at) + '.';
+      $('bx-ins-gen').parentNode.innerHTML = 'Sursa: rapoartele zilnice BIMx. Actualizat: ' + dt(d.generated_at) + '.';
     }
     if (d.demo) { var tn = document.querySelector('.bx-ins-test');
       if (tn) tn.insertAdjacentHTML('beforeend', ' <strong>Graficul are și istoric generat pentru demonstrație:</strong> zilele de dinainte de ' + dt(d.demo.before).slice(0, 10) + ' și zilele fără tranzacții nu sunt date reale.'); }
@@ -487,12 +567,12 @@ JS = r"""
         .map(function (b) { return { x: b[0], c: +b[4], v: +b[5], l: dt(b[0]) }; });
     }
     tabs.forEach(function (t) {
-      if (!series(t.textContent).length) t.disabled = true;
-      t.addEventListener('click', function () { tabs.forEach(function (o) { o.setAttribute('aria-pressed', o === t); }); draw(series(t.textContent)); });
+      if (!series(t.getAttribute('data-k')).length) t.disabled = true;
+      t.addEventListener('click', function () { tabs.forEach(function (o) { o.setAttribute('aria-pressed', o === t); }); draw(series(t.getAttribute('data-k'))); });
     });
     var first = tabs.filter(function (t) { return !t.disabled; }).pop() || tabs[0];
-    first.setAttribute('aria-pressed', 'true'); draw(series(first.textContent));
-    window.addEventListener('resize', function () { var a = tabs.filter(function (t) { return t.getAttribute('aria-pressed') === 'true'; })[0]; draw(series(a.textContent)); });
+    first.setAttribute('aria-pressed', 'true'); draw(series(first.getAttribute('data-k')));
+    window.addEventListener('resize', function () { var a = tabs.filter(function (t) { return t.getAttribute('aria-pressed') === 'true'; })[0]; draw(series(a.getAttribute('data-k'))); });
 
     function draw(p) {
       if (!p.length) { box.innerHTML = '<div class="bx-ins-empty">Nu sunt tranzacții în această perioadă</div>'; return; }
@@ -532,9 +612,11 @@ JS = r"""
 
 
 def page():
-    s = SHELL.read_text(encoding="utf-8")
+    pre = LANGS[LANG]
+    s = (DIST / pre / "rapoarte/index.html").read_text(encoding="utf-8")
     info = INFO
-    title = f"{info['symbol']} – {info['name']}"
+    up = "../" * pre.count("/")   # de la /en/rapoarte/ până la rădăcină: imaginile și datele sunt o singură dată, la rădăcină
+    title = f"{info['symbol']} – {t(info['name'])}"
     s = re.sub(r"<title>[^<]*</title>", f"<title>{html.escape(title)} – BIMx</title>", s, count=1)
     s = s.replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1)
     s = s.replace("</head>", f"<style>{CSS}</style>\n</head>", 1)
@@ -542,20 +624,21 @@ def page():
     # Acasă › Piață › Cotații în timp real › SIMBOL; săgeata e aceeași iconiță ca în restul firului
     sep = re.search(r'<li aria-hidden="true">\s*<svg.*?</svg>\s*</li>', s, re.S).group(0)
     s = re.sub(r'<li><span aria-current="page">[^<]*</span></li>',
-               lambda m: '<li><a href="../cotatii/">Cotații în timp real</a></li>\n' + sep
+               lambda m: '<li><a href="../cotatii/">' + t("Cotații în timp real") + '</a></li>\n' + sep
                + f'\n<li><span aria-current="page">{info["symbol"]}</span></li>', s, count=1)
     s = re.sub(r'(<h1 class="page_title">)[^<]*(</h1>)', r"\g<1>" + info["symbol"] + r"\g<2>", s, count=1)
-    s = re.sub(r'(<div class="page_description">\s*<p[^>]*>)[^<]*(</p>)', r"\g<1>" + info["name"] + r"\g<2>", s, count=1)
-    cap = f"{info['shares']:,}".replace(",", ".")
+    s = re.sub(r'(<div class="page_description">\s*<p[^>]*>)[^<]*(</p>)', r"\g<1>" + t(info["name"]) + r"\g<2>", s, count=1)
+    cap = t(f"{info['shares']:,}".replace(",", "."))
+    DONE.setdefault(LANG, set()).update({t(info['nominal']), t(info['capital']), t(info['kind'])} if LANG != "ro" else set())
     body = f"""
-<div class="bxd bx-ins" id="bx-ins" data-src="../date/instrumente/{info['symbol']}.json" data-info='{{"shares":{info["shares"]},"sym":"{info['symbol']}"}}'>
+<div class="bxd bx-ins" id="bx-ins" data-src="../{up}date/instrumente/{info['symbol']}.json" data-info='{{"shares":{info["shares"]},"sym":"{info['symbol']}"}}'>
 <div class="container">
 <section id="sumar" aria-label="Sumar">
 <header class="bx-ins-head">
 <div class="bx-ins-main">
-<div class="bx-ins-id"><span class="bx-ins-logo"><img src="../{info['logo']}" alt="{info['logo_alt']}"></span><div>
-<p class="bx-ins-kick">{info['symbol']}<span class="bx-ins-kmk"> · Piața Reglementată</span> · BIMx <span class="bx-ins-testtag" title="Prototip: prețurile vin din mediul de test ARENA, nu din piața reală">Date de test</span></p>
-<h1 class="bx-ins-title">{info['name']}</h1></div></div>
+<div class="bx-ins-id"><span class="bx-ins-logo"><img src="../{up}{info['logo']}" alt="{info['logo_alt']}"></span><div>
+<p class="bx-ins-kick">{info['symbol']}<span class="bx-ins-kmk"> · Piața Reglementată</span> · BIMx</p>
+<h1 class="bx-ins-title"><!--NAME--></h1></div></div>
 <div class="bx-ins-pxl"><span class="bx-ins-last" id="bx-ins-last">…</span><span class="bx-ins-chg eq" id="bx-ins-chg"></span></div>
 <div class="bx-ins-when" id="bx-ins-when"></div>
 </div>
@@ -576,7 +659,7 @@ def page():
 </section>
 </div>
 <nav class="bxd-subnav" aria-label="Secțiunile paginii"><div class="container bx-ins-mini" aria-hidden="true">
-<span class="bx-ins-mlogo"><img src="../{info['logo']}" alt=""></span><span class="bx-ins-mtx"><b class="bx-ins-msym">{info['symbol']}</b><span class="bx-ins-mrow">
+<span class="bx-ins-mlogo"><img src="../{up}{info['logo']}" alt=""></span><span class="bx-ins-mtx"><b class="bx-ins-msym">{info['symbol']}</b><span class="bx-ins-mrow">
 <span class="bx-ins-mpx" id="bx-ins-mlast"></span><span class="bx-ins-mchg" id="bx-ins-mchg"></span></span></span>
 <span class="bx-ins-micons"><button type="button" tabindex="-1" data-for="bx-ins-alert" title="Alertă" class="bx-ins-ma"><svg class="ic-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.2A6 6 0 0 0 6 9c0 7-3 9-3 9h18s-1.2-.8-2.1-3.5"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="M18 3v6M15 6h6"/></svg><svg class="ic-on" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" fill="none"/></svg></button><button type="button" tabindex="-1" data-for="bx-ins-watch" title="Urmărește" class="bx-ins-mw"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg></button><button type="button" tabindex="-1" data-for="bx-ins-share" title="Distribuie"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button></span>
 </div><div class="container bxd-subnav-in"><div class="bxd-subnav-links"><a href="#sumar">Sumar</a><a href="#tranzactionare">Tranzacționare</a><a href="#emitent">Emitent</a><a href="#financiar">Informații financiare</a><a href="#documente">Documente</a><a href="#stiri">Știri</a></div></div></nav>
@@ -585,7 +668,7 @@ def page():
 <div class="bx-ins-top">
 <section class="bx-ins-chartbox" aria-label="Evoluția prețului">
 <div class="bx-ins-chart" id="bx-ins-chart"></div>
-<div class="bx-ins-ch-bot"><div class="bx-ins-tabs" role="group" aria-label="Perioada"><button type="button">1Z</button><button type="button">1L</button><button type="button">3L</button><button type="button">6L</button><button type="button">1A</button><button type="button">Tot</button></div>
+<div class="bx-ins-ch-bot"><div class="bx-ins-tabs" role="group" aria-label="Perioada"><button type="button" data-k="1Z">1Z</button><button type="button" data-k="1L">1L</button><button type="button" data-k="3L">3L</button><button type="button" data-k="6L">6L</button><button type="button" data-k="1A">1A</button><button type="button" data-k="Tot">Tot</button></div>
 <span class="bx-ins-note">Preț de închidere și volum</span></div>
 </section>
 <aside class="bx-ins-side" aria-label="Date de piață">
@@ -609,12 +692,12 @@ def page():
 <section class="bx-ins-card"><h3>Informații emisiune</h3>
 <dl class="bx-ins-info">
 <div><dt>Număr total acțiuni</dt><dd>{cap}</dd></div>
-<div><dt>Valoarea nominală</dt><dd>{info['nominal']}</dd></div>
-<div><dt>Capital social</dt><dd>{info['capital']}</dd></div>
+<div><dt>Valoarea nominală</dt><dd>{t(info['nominal'])}</dd></div>
+<div><dt>Capital social</dt><dd>{t(info['capital'])}</dd></div>
 <div><dt>Data start tranzacționare</dt><dd>{info['first_trade']}</dd></div>
 <div><dt>Admis din</dt><dd>{info['admitted']}</dd></div>
 <div><dt>Cod ISIN</dt><dd>{info['isin']}</dd></div>
-<div><dt>Instrument</dt><dd>{info['kind']}</dd></div>
+<div><dt>Instrument</dt><dd>{t(info['kind'])}</dd></div>
 <div><dt>Piața · moneda</dt><dd>Piața Reglementată · MDL</dd></div>
 <div><dt>Preț de referință</dt><dd id="bx-ins-ref">–</dd></div>
 <div><dt>Tranzacții (ultima ședință)</dt><dd id="bx-ins-ntr">–</dd></div>
@@ -624,29 +707,36 @@ def page():
 
 <section id="emitent" class="bx-ins-part" aria-labelledby="emitent-h">
 <h2 class="bx-ins-ph" id="emitent-h">Emitent</h2>
-{issuer_block()}
+<!--ISS-->
 </section>
 
 <section id="financiar" class="bx-ins-part" aria-labelledby="financiar-h">
 <h2 class="bx-ins-ph" id="financiar-h">Informații financiare</h2>
-{fin_block()}
+<!--FIN-->
 </section>
 
 <section id="documente" class="bx-ins-part bx-iss" aria-labelledby="documente-h">
 <h2 class="bx-ins-ph" id="documente-h">Documente</h2>
-<div class="bx-ins-card">{docs_block()}</div>
+<div class="bx-ins-card"><!--DOCS--></div>
 </section>
 
 <section id="stiri" class="bx-ins-part" aria-labelledby="stiri-h">
 <h2 class="bx-ins-ph" id="stiri-h">Știri și comunicate</h2>
-<div class="bx-ins-card"><ul class="bx-ins-news">{news_block()}</ul></div>
+<div class="bx-ins-card"><ul class="bx-ins-news"><!--NEWS--></ul></div>
 </section>
 
-<p class="bx-ins-test"><strong>Prototip cu date de test.</strong> Prețurile și tranzacțiile de pe această pagină vin din mediul de test ARENA (mai – noiembrie 2026), nu din piața reală. Pagina nu este publicată.</p>
-<p class="bx-ins-src">Sursa: sistemul de tranzacționare ARENA. Fișier de date generat: <span id="bx-ins-gen">…</span>. În varianta publică, datele vor fi actualizate periodic, cu mențiunea întârzierii.</p>
+<p class="bx-ins-test">Datele provin din rapoartele zilnice ale ședințelor. Prețurile sunt cele de închidere ale fiecărei ședințe.</p>
+<p class="bx-ins-src">Sursa: rapoartele zilnice BIMx. Actualizat: <span id="bx-ins-gen">…</span>.</p>
 </div></div>
-<script>{JS}</script>
+<!--JS-->
 """
+    # textele fixe ale paginii se traduc; blocurile deja în limba paginii (fișa emitentului, documentele, știrile) intră după
+    blocks = {"<!--ISS-->": issuer_block(), "<!--FIN-->": fin_block(), "<!--DOCS-->": docs_block(), "<!--NEWS-->": news_block(),
+              "<!--NAME-->": t(info['name'])}
+    body = localize_html(body)
+    for k, v in blocks.items():
+        body = body.replace(k, v)
+    body = body.replace("<!--JS-->", "<script>" + localize_js(JS) + "</script>")
     # tot ce e între antetul paginii și sfârșitul lui <main> se înlocuiește cu pagina instrumentului
     a = s.index('<div class="bxd bx-rep">')
     b = s.index("</main>")
@@ -663,7 +753,9 @@ def page():
     s = re.sub(r"""\bsrcset=(["'])(.*?)\1""", lambda m: "srcset=" + m.group(1) + m.group(2).replace("../", "../../") + m.group(1), s)
     s = s.replace('"../wp-content/themes/victor/assets/js/polyfills.js"', '"../../wp-content/themes/victor/assets/js/polyfills.js"')
     s = s.replace('href="./#rapoarte-zilnice"', 'href="../../rapoarte/#rapoarte-zilnice"')
-    s = s.replace('href="https://bimx.md/rapoarte/"', f'href="https://bimx.md/cotatii/{info["symbol"].lower()}/"')
+    s = s.replace(f'href="https://bimx.md/{pre}rapoarte/"', f'href="https://bimx.md/{pre}cotatii/{info["symbol"].lower()}/"')
+    # butonul de limbă: aceeași pagină de instrument în cealaltă limbă
+    s = re.sub(r'(<a href="[^"]*?)rapoarte/(?:index\.html)?("[^>]*\bhreflang=)', lambda m: m.group(1) + f'cotatii/{info["symbol"].lower()}/' + m.group(2), s)
     s = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*"\s*/?>\n?', "", s)
     return s
 
@@ -671,11 +763,17 @@ def page():
 def build_pages(symbols=None):
     """Paginile instrumentelor (/cotatii/<simbol>/), din pagina Rapoarte deja construită; rulat de tools/build.py."""
     symbols = symbols or sorted(p.stem for p in (Path(__file__).resolve().parent / "emitenti").glob("*.json"))
-    for symbol in symbols:
-        load(symbol)
-        out = DIST / f"cotatii/{symbol.lower()}/index.html"
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(page(), encoding="utf-8")
+    global LANG
+    for lang, pre in LANGS.items():
+        LANG = lang
+        for symbol in symbols:
+            load(symbol)
+            out = DIST / pre / f"cotatii/{symbol.lower()}/index.html"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(page(), encoding="utf-8")
+    LANG = "ro"
+    if MISSING:
+        raise SystemExit("Fără traducere în tools/instrument_traduceri.json (" + str(len(MISSING)) + "):\n  " + "\n  ".join(sorted(MISSING)))
     return symbols
 
 
