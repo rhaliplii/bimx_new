@@ -328,9 +328,7 @@ main.site-main .second_main_section .breadcrumbs { margin:0; }
 .bx-ins .bx-ins-bkr b { display:block; margin-top:4px; font-size:26px; line-height:32px; font-weight:700; letter-spacing:-.01em; font-variant-numeric:tabular-nums; }
 .bx-ins-bkr b.bid, .bx-ins-bkr b.ask { color:var(--n2); }   /* prețurile neutre: roșu și verde doar pentru variația zilei */
 .bx-ins-bkr small { font-size:14px; font-weight:600; color:var(--n2); }
-.bx-ins-how { display:inline-flex; align-items:center; gap:8px; margin-top:16px; min-height:44px; padding:0 18px; border:1px solid #C7E8FB; border-radius:10px; background:#EAF6FE; color:var(--n2); font-size:16px; font-weight:600; text-decoration:none; transition:background-color .15s ease, border-color .15s ease; }
-.bx-ins-how svg { color:#1DB0F0; }
-.bx-ins-how:hover, .bx-ins-how:focus-visible { background:#D6EFFD; border-color:#9FD9F8; color:var(--n2); }   /* albastrul secțiunii „Cum cumpăr”, puțin mai închis */
+.bx-ins .bx-ins-how { margin-top:16px; }   /* butonul principal al site-ului (.bxd-btn), ca pe pagina Consiliului Diasporei */
 .bx-ins-steps { list-style:none; counter-reset:st; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:24px; margin:0 0 16px; padding:0; }
 .bx-ins-steps li { counter-increment:st; display:flex; flex-direction:column; gap:6px; font-size:15px; line-height:22px; color:var(--t); }
 .bx-ins-steps li::before { content:counter(st); display:grid; place-items:center; width:32px; height:32px; margin-bottom:6px; border-radius:50%; background:#E8F7FE; color:var(--n2); font-weight:700; }
@@ -658,7 +656,7 @@ def page():
 <h1 class="bx-ins-title"><!--NAME--></h1></div></div>
 <div class="bx-ins-pxl"><span class="bx-ins-last" id="bx-ins-last">…</span><span class="bx-ins-chg eq" id="bx-ins-chg"></span></div>
 <div class="bx-ins-when" id="bx-ins-when"></div>
-<a class="bx-ins-how" href="#cum-cumpar"><!--HOWBTN--><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+<a class="bxd-btn bx-ins-how" href="#cum-cumpar"><!--HOWBTN--> →</a>
 </div>
 <div class="bx-ins-acts">
 <div class="bx-ins-pop"><button type="button" class="bx-ins-act" id="bx-ins-alert" aria-expanded="false" aria-controls="bx-ins-alertbox"><svg class="ic-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.2A6 6 0 0 0 6 9c0 7-3 9-3 9h18s-1.2-.8-2.1-3.5"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="M18 3v6M15 6h6"/></svg><svg class="ic-on" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" fill="none"/></svg><span id="bx-ins-alabel">Alertă</span></button>
