@@ -405,7 +405,7 @@ html.bxd-sub-stuck .bx-ins .bxd-subnav.is-mini .bxd-btn-sm { opacity:1; visibili
 .bx-ins-news time { flex:none; width:96px; color:var(--t); font-variant-numeric:tabular-nums; }
 .bx-ins-news a { font-weight:600; color:var(--n2); } .bx-ins-news a:hover { color:#1DB0F0; }
 @media (max-width:1024px) { .bx-ins-grid.bx-ins-grid3 { grid-template-columns:minmax(0,1fr); } }
-@media (max-width:767px) { .bx-ins-part { margin-top:36px; } .bx-ins-ph { font-size:22px !important; line-height:28px !important; } .bx-ins-info1 div { grid-template-columns:minmax(0,1fr); gap:2px; } .bx-ins .bx-ins-infoe div { grid-template-columns:auto minmax(0,1fr); gap:16px; align-items:baseline; } .bx-ins .bx-ins-infoe dd { text-align:right; } .bx-ins-news li { flex-direction:column; gap:4px; } }
+@media (max-width:767px) { .bx-ins-part { margin-top:36px; } .bx-ins-ph { font-size:22px !important; line-height:28px !important; } .bx-ins-info1 div { grid-template-columns:minmax(0,1fr); gap:2px; } .bx-ins .bx-ins-info1 div { grid-template-columns:auto minmax(0,1fr); gap:16px; align-items:baseline; } .bx-ins .bx-ins-info1 dd { text-align:right; } .bx-ins .bx-ins-info1 div.is-long { grid-template-columns:minmax(0,1fr); gap:2px; } .bx-ins .bx-ins-info1 div.is-long dd { text-align:left; } .bx-ins-news li { flex-direction:column; gap:4px; } }
 .bx-ins-mini { display:none; align-items:center; gap:10px; padding-top:10px; padding-bottom:2px; }
 .bx-ins .bxd-subnav.is-mini .bx-ins-mini { display:flex; }
 .bx-ins-mlogo { flex:none; width:64px; height:32px; border:1px solid var(--l); border-radius:8px; display:flex; align-items:center; justify-content:center; padding:3px; overflow:hidden; }
@@ -523,6 +523,10 @@ JS = r"""
       open(false); mark(true); toast('Alerta a fost salvată: ' + ($('bx-ins-adir').value === 'up' ? 'peste ' : 'sub ') + px(v) + ' MDL'); });
   })();
 
+  // telefon: rândurile cu valoare lungă (adrese, denumiri) pun eticheta deasupra, restul rămân pe un rând
+  [].forEach.call(document.querySelectorAll('.bx-ins-info1 > div'), function (r) {
+    var dd = r.querySelector('dd'); if (dd && dd.textContent.trim().length > 26) r.classList.add('is-long'); });
+
   // bara lipită: după ce antetul instrumentului iese din ecran, arată logo, simbol, preț și iconițele
   (function () {
     var nav = document.querySelector('.bx-ins .bxd-subnav'), head = document.querySelector('.bx-ins-head'), mini = document.querySelector('.bx-ins-mini');
@@ -585,7 +589,7 @@ JS = r"""
       ['Capitalizare (MDL)', last && nf(Math.round(last.price * INFO.shares))]];
     $('bx-ins-stats').innerHTML = stats.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + (x[1] || '–') + '</dd></div>'; }).join('');
     $('bx-ins-day').textContent = s ? 'Ședința din ' + dt(s[0]).slice(0, 10) : 'Ședința';
-    $('bx-ins-ntr').innerHTML = s ? s[7] + ' <small>pe ' + dt(s[0]).slice(0, 10) + '</small>' : '–';
+    $('bx-ins-ntr').textContent = s ? s[7] : '–';
     // cea mai bună cerere și ofertă
     var q = d.quote;
     if (q) {
