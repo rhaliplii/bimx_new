@@ -71,7 +71,7 @@
       }
     });
 
-    // titlurile de grup din panoul meniului („Dezvăluirea informației”, „Piață în timp real” …) sunt doar
+    // titlurile de grup din panoul meniului („Dezvăluirea informației”, „Prețuri și indici” …) sunt doar
     // etichete: clicul nu mai pornește handlerele temei (slideToggle / clasa active), care stricau panoul
     document.addEventListener('click', function (e) {
       var label = e.target.closest && e.target.closest('#primary-menu-list .not_click > a');

@@ -89,7 +89,7 @@
                     "<strong>Named users</strong>: each exchange trader receives their own ARENA user ID after certification. User IDs are not shared between colleagues.",
                     "<strong>Access security</strong>: the initial password arrives through a secure channel and must be changed and kept in line with the rules on credential management.",
                     "<strong>Own connectivity</strong>: the broker is responsible for the workstations and the connection used to access the platform.",
-                    "<strong>Real-time market data</strong>: brokers get undelayed data by subscription, directly in ARENA; the public sees data with a 15-minute delay."
+                    "<strong>Real-time market data</strong>: brokers get undelayed data by subscription, directly in ARENA; the public sees closing prices, updated after each session."
                   ]
                 },
                 {

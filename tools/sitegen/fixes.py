@@ -752,6 +752,11 @@ IDNO = "1025600073907"                        # confirmat de BIMx (24.09.2026)
 # admiterea brokerilor și a emitenților din 28.09.2026, ARENA în producție la 1.10.2026, prima listare până la sfârșitul
 # anului 2026, fără transfer automat al emitenților de la BVM. „28 septembrie” nu e data primei ședințe de tranzacționare.
 TEXT_FIXES = [
+    # Date de piață: „Cotații” arată prețurile de închidere, nu date cu întârziere de 15 minute (23.12.2026)
+    ("la datele de piață cu întârziere de 15 minute (secțiunea „Cotații în timp real”) și la datele consolidate",
+     "la prețurile de închidere, actualizate după fiecare ședință (secțiunea „Cotații”), și la datele consolidate",
+     "to market data delayed by 15 minutes (the “Real-Time Quotes” section) and to consolidated",
+     "to closing prices, updated after each session (the “Quotes” section), and to consolidated"),
     ("Începând cu 28 septembrie 2026, Bursa Internațională a Moldovei publică datele de piață pentru toate instrumentele admise la tranzacționare",
      "După începerea tranzacționării, Bursa Internațională a Moldovei va publica datele de piață pentru toate instrumentele admise la tranzacționare",
      "From 28 September 2026, the Moldova International Stock Exchange will publish market data for all instruments admitted to trading",

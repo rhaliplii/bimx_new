@@ -589,7 +589,7 @@
                     "<strong>Trading platform</strong>: ARENA Trading, developed by the Bucharest Stock Exchange (BVB) and used on a SaaS basis.",
                     "<strong>Settlement</strong>: through the Single Central Securities Depository (DCU), on a T+2 basis, in Moldovan lei (MDL).",
                     "<strong>Investor access</strong>: exclusively through brokers, that is, investment firms licensed by the CNPF and admitted as exchange members.",
-                    "<strong>Market data</strong>: public, with a 15-minute delay, on bimx.md."
+                    "<strong>Market data</strong>: closing prices, updated after each session, are public on bimx.md."
                   ]
                 },
                 {

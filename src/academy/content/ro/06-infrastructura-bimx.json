@@ -89,7 +89,7 @@
                     "<strong>Utilizatori nominali</strong>: fiecare agent de bursă primește propriul cod de utilizator ARENA, după atestare. Codurile nu se împart între colegi.",
                     "<strong>Securitatea accesului</strong>: parola inițială vine pe un canal securizat și trebuie schimbată și păstrată conform regulilor privind gestionarea credențialelor.",
                     "<strong>Conectivitate proprie</strong>: brokerul răspunde de stațiile de lucru și de conexiunea prin care accesează platforma.",
-                    "<strong>Date de piață în timp real</strong>: brokerii au acces la date fără întârziere, prin abonament, direct din ARENA; publicul vede datele cu o întârziere de 15 minute."
+                    "<strong>Date de piață în timp real</strong>: brokerii au acces la date fără întârziere, prin abonament, direct din ARENA; publicul vede prețurile de închidere, actualizate după fiecare ședință."
                   ]
                 },
                 {

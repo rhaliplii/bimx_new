@@ -589,7 +589,7 @@
                     "<strong>Platforma de tranzacționare</strong>: ARENA Trading, dezvoltată de Bursa de Valori București (BVB) și folosită în regim SaaS.",
                     "<strong>Decontarea</strong>: prin Depozitarul Central Unic (DCU), în regim T+2, în lei moldovenești.",
                     "<strong>Accesul investitorilor</strong>: exclusiv prin brokeri, adică societăți de investiții licențiate de CNPF și admise ca membri ai bursei.",
-                    "<strong>Datele de piață</strong>: publice, cu o întârziere de 15 minute, pe bimx.md."
+                    "<strong>Datele de piață</strong>: prețurile de închidere, actualizate după fiecare ședință, sunt publice pe bimx.md."
                   ]
                 },
                 {

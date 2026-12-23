@@ -27,7 +27,7 @@ L = {   # eticheta: (RO, EN, RU, UK)
     "g_interm": ("Pentru intermediari", "For intermediaries", "Для посредников", "Для посередників"),
     "g_costuri": ("Costuri și reguli", "Fees and rules", "Тарифы и правила", "Тарифи та правила"),
     "noutati": ("Noutăți", "News", "Новости", "Новини"),
-    "g_real": ("Piață în timp real", "Real-Time Market", "Рынок в реальном времени", "Ринок у реальному часі"),
+    "g_real": ("Prețuri și indici", "Prices and Indices", "Цены и индексы", "Ціни та індекси"),
     "g_analiza": ("Analiză și date", "Analysis and Data", "Аналитика и данные", "Аналітика та дані"),
     "g_instr": ("Instrumente listate", "Listed Instruments", "Котируемые инструменты", "Інструменти в лістингу"),
     "g_tranz": ("Tranzacționare", "Trading", "Торги", "Торги"),
