@@ -54,7 +54,7 @@ def t(s):
         return str(s).replace(key, got)
     if key in DONE.get(LANG, ()):   # deja tradus (numele emitentului, titlurile comunicatelor, documentele)
         return s
-    if re.fullmatch(r"PDF, [\d.,\u202f]+ (?:KB|MB)(?: · RO)?", key):   # mărimea fișierului
+    if re.fullmatch(r"PDF, [\d.,\u202f]+ (?:KB|MB)(?: · (?:RO|EN))?", key):   # mărimea fișierului
         return s
     if not LETTERS.search(key) or key in KEEP or key in (INFO.get("symbol"), INFO.get("logo_alt"), INFO.get("symbol", "").lower(), INFO.get("isin")):
         return fmt_num(str(s))
@@ -93,6 +93,12 @@ def load(symbol):
     global INFO, ISSUER
     ISSUER = json.loads((Path(__file__).resolve().parent / "emitenti" / f"{symbol}.json").read_text(encoding="utf-8"))
     INFO = ISSUER["instrument"]
+
+
+def title_html(name):
+    """Numele lung (MAIB): pe telefon, literă puțin mai mică și partea dintre ghilimele + „S.A.” pe un singur rând → 2 rânduri, nu 3."""
+    m = re.fullmatch(r'(.+?) ([„“«].{15,})', name)
+    return f'<span class="bx-ins-long">{m.group(1)} <span>{m.group(2)}</span></span>' if m and "-" in m.group(2) else name
 
 
 def new_tab():
@@ -148,7 +154,7 @@ def news_block():
 
 def docs_block():
     """Documentele instrumentului, exact ca în Lista emitenților (doar în română: documentele sunt în română). În celelalte
-    limbi: aceleași fișiere, grupele și titlurile traduse, mărimea în formatul limbii și „· RO” (limba documentului)."""
+    limbi: aceleași fișiere, grupele și titlurile traduse, mărimea în formatul limbii și limba documentului: „· RO” sau, la fișierele *_EN.pdf, „· EN”."""
     s = (DIST / "lista-emitentilor/index.html").read_text(encoding="utf-8")
     m = re.search(r'<tr class="bx-iss-dr" id="doc-%s"><td colspan="\d+">(.*?)</td></tr>' % INFO["isin"], s, flags=re.S)
     h = m.group(1) if m else ""
@@ -156,6 +162,7 @@ def docs_block():
         return h
     h = re.sub(r'\b(href|src)="\.\./', lambda m_: f'{m_.group(1)}="../' + "../" * LANGS[LANG].count("/"), h)
     h = re.sub(r'(<span class="bx-iss-ds">)PDF, ([^<]+)(</span>)', lambda m_: m_.group(1) + "PDF, " + fmt_num(m_.group(2)) + " · RO" + m_.group(3), h)
+    h = re.sub(r'(_EN\.pdf"(?:(?!</li>).)*?) · RO</span>', r"\1 · EN</span>", h, flags=re.S)
     return localize_html(h)
 
 
@@ -290,7 +297,7 @@ main.site-main .second_main_section .breadcrumbs { margin:0; }
 .bx-ins-info dd { margin:2px 0 0; font-size:16px; font-weight:600; color:var(--n2); }
 .bx-ins-info a { color:#1DB0F0; }
 .bx-ins-info dd small { font-size:13px; font-weight:400; color:var(--t); }
-.bx-ins .bx-ins-note a { color:#1DB0F0; font-weight:600; }
+.bx-ins .bx-ins-note a { color:#1DB0F0; font-size:15px; line-height:24px; font-weight:600; }
 .bx-ins-sec { margin-top:24px; }
 .bx-ins .bx-iss-dl { padding:0; background:none; }
 .bx-ins .bx-iss-dl .bx-iss-pdf { margin-top:calc((1lh - 24px) / 2); }   /* iconița centrată pe primul rând al titlului, oricât de înalt e rândul */
@@ -435,6 +442,7 @@ html.bxd-sub-stuck .bx-ins .bxd-subnav.is-mini .bxd-btn-sm { opacity:1; visibili
   .bx-ins-micons button { width:34px; height:34px; }
 }
 @media (max-width:339px) { .bx-ins-mchg { display:none; } }
+@media (min-width:350px) and (max-width:767px) { .bx-ins-long { font-size:clamp(15px, calc(7.3vw - 10.6px), 20px); } .bx-ins-long:is(:lang(ru), :lang(uk)) { font-size:clamp(14px, calc(6.75vw - 9.8px), 20px); } .bx-ins-long span { white-space:nowrap; } }
 .bx-ins .bxd-subnav-links a { color:var(--t); font-weight:500; }
 .bx-ins .bxd-subnav-links a:hover { color:var(--n2); }
 .bx-ins .bxd-subnav-links a.is-active { color:var(--n2); text-shadow:.35px 0 0 currentColor, -.35px 0 0 currentColor; }
@@ -829,7 +837,7 @@ def page():
 """
     # textele fixe ale paginii se traduc; blocurile deja în limba paginii (fișa emitentului, documentele, știrile) intră după
     blocks = {"<!--ISS-->": issuer_block(), "<!--FIN-->": fin_block(), "<!--DOCS-->": docs_block(), "<!--NEWS-->": news_block(),
-              "<!--NAME-->": t(info['name']), "<!--SYM-->": info['symbol'], "<!--ISIN-->": info['isin'],
+              "<!--NAME-->": title_html(t(info['name'])), "<!--SYM-->": info['symbol'], "<!--ISIN-->": info['isin'],
               "<!--HOWBTN-->": t("Cum cumpăr {sym}").replace("{sym}", info['symbol']),
               "<!--HOWH-->": t("Cum cumpăr acțiuni {sym}").replace("{sym}", info['symbol']), "<!--INTS-->": ints_block()}
     body = localize_html(body)

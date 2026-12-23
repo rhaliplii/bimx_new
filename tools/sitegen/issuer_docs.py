@@ -29,7 +29,9 @@ def _prospect(file, label="Prospectul de ofertă publică (document de admitere)
 ANNEX = [
     ("MD14AGIB1008", [
         (ADM, [("Memorandum de admitere la tranzacționare", "MAIB_Memorandum_admitere.pdf")]), MAIB_REPORTS,
-        (CUR, [("Hotărârile Adunării generale ordinare a acționarilor din 25.06.2026", "MAIB_Hotarari_AGOA_25.06.2026.pdf")])]),
+        (CUR, [("Hotărârile Adunării generale ordinare a acționarilor din 25.06.2026", "MAIB_Hotarari_AGOA_25.06.2026.pdf"),
+               ("Comunicat pentru investitori din 23.12.2026", "MAIB_Comunicat_investitori_23.12.2026_RO.pdf"),
+               ("Comunicat pentru investitori din 23.12.2026, în engleză", "MAIB_Comunicat_investitori_23.12.2026_EN.pdf")])]),
     ("MD1004000052 MD1004000060 MD1004000078 MD1004000086 MD1004000094 MD1004000102 MD1004000110 MD1004000128 MD1004000136", _maib("II")),
     ("MD1004000144 MD1004000151 MD1004000169 MD1004000177 MD1004000185 MD1004000193 MD1004000201 MD1004000219 MD1004000227", _maib("III")),
     ("MD1004000235 MD1004000243 MD1004000250 MD1004000268 MD1004000276 MD1004000284 MD1004000292", _maib("IV")),
