@@ -62,6 +62,12 @@ def t(s):
     return s
 
 
+META_DESC = {
+    "ro": "Acțiunile {sym} la BIMx: ultimul preț, istoricul ședințelor, date despre {name}, indicatori financiari și documente.",
+    "en": "{sym} shares on BIMx: last price, session history, information about {name}, financial indicators and documents.",
+    "ru": "Акции {sym} на BIMx: последняя цена, история сессий, сведения об эмитенте {name}, финансовые показатели и документы.",
+    "uk": "Акції {sym} на BIMx: остання ціна, історія сесій, відомості про емітента {name}, фінансові показники та документи.",
+}
 TEXT = re.compile(r">([^<>]+)<")
 ATTR = re.compile(r'\b(title|aria-label|alt|placeholder)="([^"]*)"')
 JSLIT = re.compile(r"'((?:[^'\\\n]|\\.)*)'")
@@ -705,7 +711,16 @@ def page():
     up = "../" * pre.count("/")   # de la /en/rapoarte/ până la rădăcină: imaginile și datele sunt o singură dată, la rădăcină
     title = f"{info['symbol']} – {t(info['name'])}"
     s = re.sub(r"<title>[^<]*</title>", f"<title>{html.escape(title)} – BIMx</title>", s, count=1)
-    s = s.replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1)
+    # descrierea și titlul pentru Google și distribuire (altfel rămân cele ale paginii Rapoarte)
+    desc = html.escape(META_DESC[LANG].format(sym=info["symbol"], name=t(info["name"])), quote=True)
+    share = html.escape(title, quote=True) + " – BIMx"
+    for attr, value in (('name="description"', desc), ('property="og:description"', desc), ('name="twitter:description"', desc),
+                        ('property="og:title"', share), ('name="twitter:title"', share),
+                        ('property="og:url"', f'https://bimx.md/{pre}cotatii/{info["symbol"].lower()}/')):
+        s, n = re.subn(rf'(<meta {attr} content=")[^"]*(")', lambda m: m.group(1) + value + m.group(2), s, count=1)
+        if n != 1:
+            raise ValueError(f"instrument_proto.py: lipsește <meta {attr}> din pagina Rapoarte")
+    s = re.sub(r'(<div class="page_description">)[\s\S]*?(</div>)', lambda m: f"{m.group(1)}<p>{desc}</p>{m.group(2)}", s, count=1)
     s = s.replace("</head>", f"<style>{CSS}</style>\n</head>", 1)
     # antetul paginii: firul de navigare și titlul
     # Acasă › Piață › Cotații › SIMBOL; săgeata e aceeași iconiță ca în restul firului
