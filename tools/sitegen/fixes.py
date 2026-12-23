@@ -831,10 +831,10 @@ STATUS_BLOCKS = {
         "The daily trading report is published after the close of each session.",
         "Ежедневный отчёт о торгах публикуется после закрытия каждой сессии.",
         "Щоденний звіт про торги публікується після закриття кожної сесії."),
-    "valori-mobiliare": ("Datele de tranzacționare vor fi publicate în secțiunea „Cotații în timp real” după începerea tranzacționării.",
-                         "Trading data will be published in the “Real-Time Quotes” section once trading begins.",
-                        "Торговые данные будут публиковаться в разделе «Котировки в режиме реального времени» после начала торгов.",
-                        "Торговельні дані публікуватимуться в розділі «Котирування в реальному часі» після початку торгів."),
+    "valori-mobiliare": ("Datele de tranzacționare vor fi publicate în secțiunea „Cotații” după începerea tranzacționării.",
+                         "Trading data will be published in the “Quotes” section once trading begins.",
+                        "Торговые данные будут публиковаться в разделе «Котировки» после начала торгов.",
+                        "Торговельні дані публікуватимуться в розділі «Котирування» після початку торгів."),
 }
 # pe Procesul de listare data de 28 septembrie e corectă: e data de la care emitenții pot cere admiterea
 LISTING_BLOCK = (("Admiterea emitenților", "Emitenții pot depune cererea de admitere începând cu 28 septembrie 2026. Prima listare este planificată până la sfârșitul anului 2026."),

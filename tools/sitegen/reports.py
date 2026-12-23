@@ -106,6 +106,13 @@ def row(first, icon, name, note, href, new_tab, attrs=""):
             f'<span class="bx-iss-ds">{note}</span><span class="screen-reader-text"> {new_tab}</span></a></li>')
 
 
+def contact_banner(texts, i):
+    """Bannerul de contact din josul paginii (Rapoarte, Cotații): (supratitlu, întrebare, text, subiectul mesajului)."""
+    kicker, title, desc, subject = (c[i] for c in texts)
+    return (f'<div class="at-cta"><div><p class="at-kicker at-kicker-l">{kicker}</p><h2>{title}</h2><p>{desc}</p></div>'
+            f'<a class="at-btn" href="mailto:office@bimx.md?subject={quote(subject)}">{MAIL_ICON}office@bimx.md</a></div>')
+
+
 def reports_page(text, pg, size):
     i, tab = IDX[pg.lang], pg.t["new_tab"]
     days = {}   # data → {tipul: fișierul}
@@ -145,9 +152,7 @@ def reports_page(text, pg, size):
     blocks = "".join(
         f'<section class="bx-daily" id="{key}" aria-labelledby="{key}-h"><div class="bx-daily-t"><div><h2 id="{key}-h">{title[i]}</h2><p>{desc[i]}</p></div>'
         f'{pick if key == "rapoarte-zilnice" else ""}</div>{bodies[key]}</section>' for key, (_, title, desc) in SECTIONS.items())
-    kicker, title, desc, subject = (c[i] for c in CONTACT)
-    contact = (f'<div class="at-cta"><div><p class="at-kicker at-kicker-l">{kicker}</p><h2>{title}</h2><p>{desc}</p></div>'
-               f'<a class="at-btn" href="mailto:office@bimx.md?subject={quote(subject)}">{MAIL_ICON}office@bimx.md</a></div>')
+    contact = contact_banner(CONTACT, i)
     page = (f'<div class="bxd bx-rep"><nav class="bxd-subnav" aria-label="{NAV[i]}"><div class="container bxd-subnav-in"><div class="bxd-subnav-links">{nav}</div></div></nav><div class="container bx-rep-in">{blocks}{contact}</div></div>\n{subnav_js()}\n')
     text = sub1(r'(<h1 class="page_title">)[^<]*(</h1>)', lambda m: m.group(1) + H1[i] + m.group(2), text)
     # tot ce era între antetul paginii și contact: cardurile, blocul „Stare” și tabelul CNPF

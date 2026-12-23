@@ -128,6 +128,8 @@ def overview(text, pg):
 def apply_launch(text, pg, size):
     if pg.academy:
         return text
+    from .quotes import quotes_page, rename
+    text = rename(text, pg)          # „Cotații în timp real” → „Cotații”, în toate paginile
     if pg.key == "program-de-tranzactionare":
         return schedule(text, pg)
     if pg.key == "prezentare-generala":
@@ -135,6 +137,6 @@ def apply_launch(text, pg, size):
     if pg.key == "rapoarte":
         from .reports import reports_page
         return reports_page(text, pg, size)
-    if pg.key == "cotatii":          # sarcina 10: fără „Politica de acces la datele de piață”
-        return drop_div(text, '<div class="main_indicators_wrap">')
+    if pg.key == "cotatii":
+        return quotes_page(text, pg)
     return text

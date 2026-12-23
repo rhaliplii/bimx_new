@@ -33,7 +33,7 @@ L = {   # eticheta: (RO, EN, RU, UK)
     "g_tranz": ("Tranzacționare", "Trading", "Торги", "Торги"),
     "g_comp": ("Compania", "Company", "Компания", "Компанія"),
     "g_dezv": ("Dezvăluirea informației", "Information Disclosure", "Раскрытие информации", "Розкриття інформації"),
-    "cotatii": ("Cotații în timp real", "Real-Time Quotes", "Котировки в режиме реального времени", "Котирування в реальному часі"),
+    "cotatii": ("Cotații", "Quotes", "Котировки", "Котирування"),
     "indici": ("Indicii Bursei", "Exchange Indices", "Биржевые индексы", "Біржові індекси"),
     "istorice": ("Date Istorice", "Historical Data", "Исторические данные", "Історичні дані"),
     "rapoarte": ("Rapoarte proprii BIMx", "BIMx Reports", "Собственные отчёты BIMx", "Власні звіти BIMx"),

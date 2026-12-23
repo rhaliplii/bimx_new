@@ -183,6 +183,23 @@ def from_reports(symbol):
     return out
 
 
+def quotes():
+    """Pagina „Cotații”: ultima ședință cu tranzacții a fiecărui instrument tranzacționat (orice simbol din exporturi, nu doar cele cu pagină)."""
+    import raport_zilnic as R
+    last = {}
+    for f in (ROOT / "docs/transactions").glob("*.xlsx"):
+        kind, rows = R.read(f)
+        for r in rows if kind == "summary" else []:
+            if r.get("Primary", "Yes") == "Yes" and int(r["Trade Count"] or 0):
+                d = R.moment(r["Date"]).date().isoformat()
+                if d > last.get(r["Symbol"], {"date": ""})["date"]:
+                    last[r["Symbol"]] = {"symbol": r["Symbol"], "price": num(r["Close"]), "change_pct": num(r["Close Change(%)"]),
+                                         "volume": num(r["Volume"]), "date": d}
+    pdfs = (ROOT / "src/bimx-mirror/shared/wp-content/uploads/rapoarte-zilnice").glob("Raport_zilnic_*.pdf")
+    session = max(datetime.strptime(p.stem[-10:], "%d.%m.%Y").date().isoformat() for p in pdfs)
+    return {"session": session, "rows": [last[s] for s in sorted(last, key=lambda s: (s not in SYMBOLS, s))]}   # întâi cele cu pagină
+
+
 SYMBOLS = sorted(p.stem for p in (ROOT / "tools/emitenti").glob("*.json"))   # instrumentele cu pagină
 DATA_SRC = ROOT / "src/bimx-mirror/shared/date/instrumente"
 
@@ -196,6 +213,10 @@ def refresh(symbols=None):
         target.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         print(f"ok {target.relative_to(ROOT)} (real): {len(data['sessions'])} ședințe, {len(data['daily'])} cu tranzacții, "
               f"ultimul preț {data['last'] and data['last']['price']}, ofertă {data['quote'] and data['quote']['ask']}")
+    q = quotes()
+    target = DATA_SRC.parent / "cotatii.json"
+    target.write_text(json.dumps(q, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"ok {target.relative_to(ROOT)}: {len(q['rows'])} instrumente tranzacționate, ședința {q['session']}")
 
 
 def main():
