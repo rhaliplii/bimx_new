@@ -71,7 +71,7 @@ def row(x, pg, tr):
             f'<span class="bx-q-p">{number(x["price"], pg.lang, 2)}{unit}</span> '
             f'<span class="bx-q-c {cls}"><span class="screen-reader-text">{change} </span>{"+" if pct > 0 else ""}{number(pct, pg.lang, 2)}%</span> '
             f'<span class="bx-q-v">{label(volume)}{number(x["volume"], pg.lang)}</span> '
-            f'<span class="bx-q-d"><span class="screen-reader-text">{last} </span><time datetime="{x["date"]}">{date(x["date"])}</time></span> '
+            f'<span class="bx-q-d">{label(last)}<time datetime="{x["date"]}">{date(x["date"])}</time></span> '
             f'<span class="bx-q-b">{DETAILS[i]} <span aria-hidden="true">→</span></span></a></li>')
 
 
