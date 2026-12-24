@@ -874,7 +874,15 @@ def page():
     s = re.sub(r"""\b(href|src|data-src)=(["'])\.\./""", r"\1=\2../../", s)
     s = re.sub(r"""\bsrcset=(["'])(.*?)\1""", lambda m: "srcset=" + m.group(1) + m.group(2).replace("../", "../../") + m.group(1), s)
     s = s.replace('"../wp-content/themes/victor/assets/js/polyfills.js"', '"../../wp-content/themes/victor/assets/js/polyfills.js"')
-    s = s.replace('href="./#rapoarte-zilnice"', 'href="../../rapoarte/#rapoarte-zilnice"')
+    # linkurile paginii Rapoarte spre ea însăși (meniul, „Ultimul raport” din bara de sus, legătura din Tranzacționare) duc la Rapoarte;
+    # cele cu hreflang (butonul de limbă, limba curentă) rămân pe pagina instrumentului
+    s = re.sub(r'<a href="(?:\./|index\.html)(#[^"]*)?"(?![^>]*\bhreflang=)', lambda m: f'<a href="../../rapoarte/index.html{m.group(1) or ""}"', s)
+    s = re.sub(r'(<a class="[^"]*" href=")(?:\./|index\.html)(#[^"]*)?"', lambda m: f'{m.group(1)}../../rapoarte/index.html{m.group(2) or ""}"', s)
+    # în meniu e activ „Cotații”, nu „Rapoarte proprii BIMx”
+    s, n = re.subn(r'<li class="menu-item current-menu-item">(<a href="../../rapoarte/index\.html")(?: aria-current="page")?', r'<li class="menu-item">\1', s)
+    s, k = re.subn(r'<li class="menu-item">(<a href="../../cotatii/(?:index\.html)?")', r'<li class="menu-item current-menu-item">\1', s)
+    if (n, k) != (1, 1):
+        raise ValueError(f"instrument_proto.py: meniul s-a schimbat (Rapoarte activ: {n}, Cotații: {k})")
     s = s.replace(f'href="https://bimx.md/{pre}rapoarte/"', f'href="https://bimx.md/{pre}cotatii/{info["symbol"].lower()}/"')
     # butonul de limbă: aceeași pagină de instrument în cealaltă limbă
     s = re.sub(r'(<a href="[^"]*?)rapoarte/(?:index\.html)?("[^>]*\bhreflang=)', lambda m: m.group(1) + f'cotatii/{info["symbol"].lower()}/' + m.group(2), s)
