@@ -1427,6 +1427,9 @@ html[data-market="closed"] .bx-status-strip .bx-status-dot { background: #9AA3B8
 /* textul de lângă stare: fără JS (sau înainte de el) se vede varianta „închis”, care e mereu adevărată */
 .bx-status-strip .bx-when-open, html[data-market="open"] .bx-status-strip .bx-when-closed { display: none !important; }
 html[data-market="open"] .bx-status-strip .bx-when-open { display: inline !important; }
+/* sărbătoare legală (html[data-holiday], zilele din chrome.HOLIDAYS): alt text lângă „Piață închisă” */
+.bx-status-strip .bx-when-holiday, html[data-holiday] .bx-status-strip .bx-when-usual { display: none; }
+html[data-holiday] .bx-status-strip .bx-when-holiday { display: inline; }
 .bx-status-strip a.bx-strip-link { color: #5BC8F5; text-decoration: underline; text-underline-offset: 3px; }
 .bx-status-strip a.bx-strip-link:hover { color: #fff; }
 @media (prefers-reduced-motion: no-preference) {
