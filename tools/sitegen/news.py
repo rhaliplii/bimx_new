@@ -132,8 +132,19 @@ NEWS = [
 # avizele de piață (reguli, comisioane, calendar, membri, instrumente admise sau suspendate), de la cel mai nou; niciunul încă
 NOTICES = []
 
-# anunțurile emitenților: niciunul până la primele listări
-ISSUERS = []
+# anunțurile emitenților, de la cel mai nou: (emitent, dată, titlu RO/EN/RU/UK, rezumat RO/EN/RU/UK, {limba fișierului: PDF})
+# rândul deschide PDF-ul în limba paginii (RU și UK: în engleză)
+ISSUERS = [
+    ("maib", "2026-12-23",
+     ("Comunicat maib pentru investitori", "maib investor relations release",
+      "Сообщение maib для инвесторов", "Повідомлення maib для інвесторів"),
+     ("MD Partners a semnat un acord pentru achiziționarea a 25% din HEIM Partners, care deține 38,69% din acțiunile maib.",
+      "MD Partners has signed an agreement to acquire 25% of HEIM Partners, which owns 38.69% of maib’s shares.",
+      "MD Partners подписала соглашение о приобретении 25 % HEIM Partners, которой принадлежит 38,69 % акций maib.",
+      "MD Partners підписала угоду про придбання 25 % HEIM Partners, якій належить 38,69 % акцій maib."),
+     {"ro": "wp-content/uploads/2026/12/MAIB_Comunicat_investitori_23.12.2026_RO.pdf",
+      "en": "wp-content/uploads/2026/12/MAIB_Comunicat_investitori_23.12.2026_EN.pdf"}),
+]
 
 # taburile: cheie → pagina (calea în interiorul limbii)
 TABS = [("toate", "noutati/index.html"), ("bimx", "category/anunturi-bimx/index.html"),
@@ -174,6 +185,9 @@ T = {
     "tab_avize": ("Avize de piață", "Market notices", "Рыночные уведомления", "Ринкові повідомлення"),
     "tab_issuers": ("Anunțuri ale emitenților", "Issuer announcements", "Объявления эмитентов", "Оголошення емітентів"),
     "type_bimx": ("Anunț BIMx", "BIMx announcement", "Объявление BIMx", "Оголошення BIMx"),
+    "type_emitent": ("Anunț al emitentului", "Issuer announcement", "Объявление эмитента", "Оголошення емітента"),
+    "pdf_ro": ("PDF în română", "PDF in Romanian", "PDF на румынском", "PDF румунською"),
+    "pdf_en": ("PDF în engleză", "PDF in English", "PDF на английском", "PDF англійською"),
     "type_aviz": ("Aviz de piață", "Market notice", "Рыночное уведомление", "Ринкове повідомлення"),
     "cat": ("Categoria", "Category", "Категория", "Категорія"),
     "cat_all": ("Toate categoriile", "All categories", "Все категории", "Усі категорії"),
@@ -271,6 +285,29 @@ ARROW = ('<svg class="bx-n-arr" width="18" height="18" viewBox="0 0 16 16" fill=
          'stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
 
+def issuer_item_html(entry, pg, pos, show_type):
+    """Anunțul unui emitent: tot rândul deschide PDF-ul în limba paginii; sub rezumat, câte un link pentru fiecare limbă."""
+    issuer, iso, titles, excerpts, files = entry
+    i = IDX[pg.lang]
+    _, full = date_parts(iso, pg.lang)
+    d = datetime.date.fromisoformat(iso)
+    abbr = MONTHS[pg.lang][d.month - 1][1]
+    new = f'<span class="bx-n-new" data-date="{iso}" data-days="{NEW_DAYS}">{T["new"][i]}</span>' if pos == 0 else ""
+    kind = f'<span class="bx-n-type">{T["type_emitent"][i]}</span>' if show_type else ""
+    tab = 'target="_blank" rel="noopener"'
+    sr = f'<span class="screen-reader-text"> {pg.t["new_tab"]}</span>'
+    main = files["ro" if pg.lang == "ro" else "en"]
+    pdfs = "".join(f'<a href="{pg.asset(f)}" {tab}>{T["pdf_" + k][i]}{sr}</a>' for k, f in files.items())
+    return (f'<div class="bx-news-item bx-news-doc" data-source="emitent" data-cat="emitent" data-year="{iso[:4]}">'
+            f'<time class="bx-n-date" datetime="{iso}" title="{full}"><span class="bx-n-day">{d.day}</span><span class="bx-n-mon">{abbr}</span></time>'
+            f'<div class="bx-n-body">'
+            f'<span class="bx-n-meta">{kind}<span class="bx-n-cat">{issuer}</span>{new}</span>'
+            f'<h2 class="bx-n-title"><a href="{pg.asset(main)}" {tab}>{titles[i]}{sr}</a></h2>'
+            f'<span class="bx-n-ex">{excerpts[i]}</span>'
+            f'<span class="bx-n-pdfs">{pdfs}</span>'
+            f'</div>{ARROW}</div>')
+
+
 def cat_html(pg, tab):
     """Filtrul pe categorie (doar la „Anunțuri BIMx”), în rândul taburilor, lângă „Anul”."""
     if tab != "bimx":
@@ -338,7 +375,7 @@ def body_html(pg, tab):
     rows = entries(tab)
     # tipul publicației apare doar în „Toate”, unde se amestecă sursele (și doar când există mai multe surse)
     show_type = tab == "toate" and len({src for _, src in rows}) > 1
-    items = "".join(item_html(e, src, pg, n, show_type) for n, (e, src) in enumerate(rows))
+    items = "".join(issuer_item_html(e, pg, n, show_type) if src == "emitent" else item_html(e, src, pg, n, show_type) for n, (e, src) in enumerate(rows))
     listing = (f'<div class="bx-news-list">{items}</div><p class="bx-news-none" hidden>{T["none"][i]}</p>' if rows
                else empty_html(pg, tab))
     press = (f'<section class="bx-news-press" aria-labelledby="bx-news-press-h"><div><h2 id="bx-news-press-h">{T["press_h"][i]}</h2>'
