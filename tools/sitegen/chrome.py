@@ -355,6 +355,7 @@ def footer(text, pg):
                  + "".join(f'<a href="{pg.link(h)}">{label}</a>' for label, h in t["resources"]) + "</nav>")
     # CNPF și Invest Moldova (logo-urile din temă), apoi aceiași parteneri ca pe pagina Parteneri instituționali
     from .fixes import PARTNER_CARDS, IDX as FIDX
+    from . import newsletter
     items = []
     if imgs.get("cnpf"):
         items.append((urls["cnpf"], imgs["cnpf"].group(1), t["partner_names"]["cnpf"]))
@@ -387,6 +388,7 @@ def footer(text, pg):
       </div>
       <div class="bx-f-cols">{cols}</div>
     </div>
+    {newsletter.block(pg, "footer")}
     {resources}
     <div class="bx-f-partners"><h2>{t["partners"]}</h2><div>{partners}</div></div>
     <div class="bx-f-disclaimer bx-f-risk">{ICON_INFO}<p><strong>{t["risk_h"]}:</strong> {t["risk"]}</p></div>

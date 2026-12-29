@@ -15,6 +15,7 @@ import os
 import posixpath
 import re
 
+from . import newsletter
 from .config import DIST, LANG_PREFIX, SITE_LANGS
 
 IDX = {"ro": 0, "en": 1, "ru": 2, "uk": 3}
@@ -381,7 +382,7 @@ def body_html(pg, tab):
     press = (f'<section class="bx-news-press" aria-labelledby="bx-news-press-h"><div><h2 id="bx-news-press-h">{T["press_h"][i]}</h2>'
              f'<p>{T["press_p"][i]}</p></div><div class="bx-news-press-links"><a href="mailto:office@bimx.md">office@bimx.md</a>'
              f'<a href="tel:+37322897700">+373 22 89 77 00</a></div></section>')
-    return f'<div class="container bx-news">{listing}{press}</div>'
+    return f'<div class="container bx-news">{newsletter.block(pg, "news")}{listing}{press}</div>'
 
 
 SEP = ('<li aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5.25 10.5L8.75 7L5.25 3.5" '

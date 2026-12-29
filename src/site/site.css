@@ -3777,3 +3777,35 @@ main.site-main .bx-daily h2 { margin: 0 0 12px; font-size: 40px; line-height: 1.
   .bx-q-b { width: 100%; margin-top: 16px; }
 }
 @media (min-width: 640px) and (max-width: 900px) { .bx-q ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Newsletter (sitegen/newsletter.py): banda din subsol și cartela din Noutăți */
+.bx-nl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 16px 48px; align-items: center; }
+.bx-nl h2 { margin: 0 0 4px !important; font-size: 20px !important; line-height: 28px !important; font-weight: 700 !important; }
+.bx-nl .bx-nl-t p { margin: 0 !important; font-size: 15px !important; line-height: 22px !important; }
+.bx-nl-form { position: relative; margin: 0; }
+.bx-nl-row { display: flex; gap: 10px; }
+.bx-nl-row input[type="email"] { flex: 1 1 auto; min-width: 0; width: auto; height: 48px; box-sizing: border-box; margin: 0; padding: 0 16px; border: 1px solid #8A90B0; border-radius: var(--bx-radius-sm); background: #fff; color: var(--bx-navy); font: 500 16px/24px inherit; font-family: inherit; }
+.bx-nl-row input[type="email"]::placeholder { color: #5B6190; opacity: 1; }
+.bx-nl-row button { flex: 0 0 auto; height: 48px; margin: 0; padding: 0 22px; border: 0; border-radius: var(--bx-radius-sm); background: #1DB0F0; color: #fff; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 700; cursor: pointer; transition: background .15s; }
+.bx-nl-row button:hover { background: #0E9BDA; }
+.bx-nl-trap { position: absolute; left: -5000px; }
+.bx-nl-ok { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; }
+.bx-nl-ok input { flex: 0 0 auto; appearance: auto; width: 18px; height: 18px; margin: 1px 0 0; accent-color: #1DB0F0; cursor: pointer; }
+.bx-nl .bx-nl-ok p { margin: 0 !important; font-size: 13px !important; line-height: 20px !important; }
+.bx-nl-ok label { display: inline; margin: 0; font: inherit; color: inherit; cursor: pointer; }
+.bx-nl .bx-nl-ok a { display: inline; font: inherit; text-decoration: underline !important; text-underline-offset: 3px; }
+.bx-nl-footer { padding: 28px 0; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.bx-nl-footer h2 { color: #fff !important; }
+.bx-nl-footer p { color: rgba(255, 255, 255, .8) !important; }
+.bx-nl-footer .bx-nl-ok a { color: #fff !important; }
+.bx-nl-news { margin: 24px 0; padding: 24px 28px; border-radius: var(--bx-radius-lg); background: #F3F6FC; }
+.bx-nl-news h2 { color: var(--bx-navy) !important; }
+.bx-nl-news p { color: #4A5080 !important; }
+.bx-nl-news .bx-nl-ok a { color: var(--bx-navy) !important; }
+@media (max-width: 900px) { .bx-nl { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) {
+  .bx-nl-row { flex-direction: column; }
+  .bx-nl-row input[type="email"] { flex: none; width: 100%; }
+  .bx-nl-row button { width: 100%; }
+  .bx-nl-news { padding: 20px; margin: 16px 0; }
+}
