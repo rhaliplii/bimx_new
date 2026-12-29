@@ -59,7 +59,8 @@ DOWNLOADS = [
     f"{UPLOADS}/2026/09/Regulile-MTF-Final.pdf",
     f"{UPLOADS}/2026/12/Regulamentul_de_atestare_a_agentilor_de_bursa_BIMx.pdf",
     f"{UPLOADS}/2026/12/Procedura_de_organizare_a_evaluarii_agentilor_de_bursa_BIMx.pdf",
-    f"{UPLOADS}/2026/12/Decizia-Consiliului-BIMx-nr-69-2026-admiterea-Participantilor.pdf",   # Deciziile Consiliului BIMx (cele mai recente primele)
+    f"{UPLOADS}/2026/12/Deciziile-Consiliului-BIMx-nr-74-75-2026-admiterea-Participantilor-si-actiunilor.pdf",   # Deciziile Consiliului BIMx (cele mai recente primele)
+    f"{UPLOADS}/2026/12/Decizia-Consiliului-BIMx-nr-69-2026-admiterea-Participantilor.pdf",
     TARIFE, NOMENCLATOR,                                     # tarifele în vigoare; nomenclatorul abrogat
     None, None, None, None, None, None, None,                # formulare și contracte
     None, None,                                              # prezentări
