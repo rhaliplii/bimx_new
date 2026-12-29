@@ -7,6 +7,7 @@ fonturile găzduite local; harta Google încărcată doar la clic; un cookie pro
 """
 
 UPDATED = {"ro": "8 octombrie 2026", "en": "8 October 2026", "ru": "8 октября 2026 г.", "uk": "8 жовтня 2026 р."}
+UPDATED_PRIVACY = {"ro": "29 decembrie 2026", "en": "29 December 2026", "ru": "29 декабря 2026 г.", "uk": "29 грудня 2026 р."}   # newsletterul
 
 LEAD = {
     "politica-de-confidentialitate": {
@@ -49,6 +50,14 @@ răspunde solicitării. În versiunea actuală a site-ului formularul nu trimite
 <li><strong>Date tehnice:</strong> furnizorul de găzduire poate înregistra adresa IP și momentul accesării, pentru securitatea
 și funcționarea site-ului.</li>
 </ul>
+<h2>Newsletterul BIMx</h2>
+<p>Dacă vă abonați la newsletter, folosim adresa dumneavoastră de e-mail doar pentru a vi-l trimite, pe baza consimțământului
+dumneavoastră.</p>
+<p>Newsletterul este trimis prin Mailchimp, un serviciu al companiei Intuit din Statele Unite ale Americii. Adresa de e-mail și
+data abonării sunt transmise către Mailchimp și păstrate pe serverele acestuia. Mailchimp poate înregistra dacă newsletterul a
+fost deschis și ce linkuri au fost accesate.</p>
+<p>Păstrăm aceste date cât timp sunteți abonat. Vă puteți dezabona oricând, prin linkul din fiecare newsletter sau scriind la
+{_MAIL}. Tot acolo puteți cere ștergerea datelor.</p>
 <h2>Servicii ale altor companii</h2>
 <ul>
 <li><strong>Fonturile</strong> site-ului sunt găzduite împreună cu site-ul; browserul nu contactează Google Fonts.</li>
@@ -60,7 +69,7 @@ browserul contactează Google, care poate seta cookie-uri conform propriei polit
 <h2>Drepturile dumneavoastră</h2>
 <p>Puteți cere accesul la datele dumneavoastră, corectarea sau ștergerea lor și vă puteți opune prelucrării, scriind la
 {_MAIL}. Aveți dreptul să depuneți o plângere la Centrul Național pentru Protecția Datelor cu Caracter Personal.</p>
-<p class="bx-legal-date">Ultima actualizare: {UPDATED[lang]}</p>"""
+<p class="bx-legal-date">Ultima actualizare: {UPDATED_PRIVACY[lang]}</p>"""
     if lang == "en":
         return f"""
 <h2>Who is responsible for your data</h2>
@@ -74,6 +83,13 @@ In the current version of the website the form does not send any data; please wr
 <li><strong>Technical data:</strong> the hosting provider may log your IP address and the time of access, for the security and
 operation of the website.</li>
 </ul>
+<h2>The BIMx newsletter</h2>
+<p>If you subscribe to the newsletter, we use your email address only to send it to you, on the basis of your consent.</p>
+<p>The newsletter is sent through Mailchimp, a service of Intuit, a company in the United States of America. Your email address and
+the subscription date are transmitted to Mailchimp and stored on its servers. Mailchimp may record whether the newsletter was opened
+and which links were clicked.</p>
+<p>We keep this data for as long as you are subscribed. You can unsubscribe at any time, using the link in each newsletter or by
+writing to {_MAIL}. You can also ask for your data to be deleted at the same address.</p>
 <h2>Services of other companies</h2>
 <ul>
 <li><strong>Fonts</strong> are hosted together with the website; your browser does not contact Google Fonts.</li>
@@ -85,7 +101,7 @@ browser contact Google, which may set cookies under its own policy.</li>
 <h2>Your rights</h2>
 <p>You may request access to your data, its correction or erasure, and object to its processing by writing to {_MAIL}. You have
 the right to lodge a complaint with the National Center for Personal Data Protection of the Republic of Moldova.</p>
-<p class="bx-legal-date">Last updated: {UPDATED[lang]}</p>"""
+<p class="bx-legal-date">Last updated: {UPDATED_PRIVACY[lang]}</p>"""
     if lang == "ru":
         return f"""
 <h2>Кто отвечает за данные</h2>
@@ -99,6 +115,13 @@ Facebook, LinkedIn и X — обычные ссылки; эти платформ
 <li><strong>Технические данные:</strong> хостинг-провайдер может регистрировать IP-адрес и время доступа для безопасности и
 работы сайта.</li>
 </ul>
+<h2>Рассылка BIMx</h2>
+<p>Если вы подписываетесь на рассылку, мы используем ваш адрес электронной почты только для её отправки, на основании вашего согласия.</p>
+<p>Рассылка отправляется через Mailchimp, сервис компании Intuit из Соединённых Штатов Америки. Адрес электронной почты и дата
+подписки передаются в Mailchimp и хранятся на его серверах. Mailchimp может фиксировать, было ли письмо открыто и по каким
+ссылкам были переходы.</p>
+<p>Мы храним эти данные, пока вы подписаны. Вы можете отписаться в любое время по ссылке в каждом письме рассылки или написав на
+{_MAIL}. По этому же адресу можно запросить удаление данных.</p>
 <h2>Сервисы других компаний</h2>
 <ul>
 <li><strong>Шрифты</strong> размещены вместе с сайтом; браузер не обращается к Google Fonts.</li>
@@ -110,7 +133,7 @@ Facebook, LinkedIn и X — обычные ссылки; эти платформ
 <h2>Ваши права</h2>
 <p>Вы можете запросить доступ к своим данным, их исправление или удаление и возразить против их обработки, написав на {_MAIL}.
 Вы вправе подать жалобу в Национальный центр по защите персональных данных Республики Молдова.</p>
-<p class="bx-legal-date">Последнее обновление: {UPDATED[lang]}</p>"""
+<p class="bx-legal-date">Последнее обновление: {UPDATED_PRIVACY[lang]}</p>"""
     return f"""
 <h2>Хто відповідає за дані</h2>
 <p>{c}. З будь-яких питань щодо ваших даних: {_MAIL}, +373 22 89 77 00.</p>
@@ -122,6 +145,13 @@ Facebook, LinkedIn и X — обычные ссылки; эти платформ
 на запит. У поточній версії сайту форма не надсилає даних; пишіть на {_MAIL}.</li>
 <li><strong>Технічні дані:</strong> хостинг-провайдер може реєструвати IP-адресу й час доступу для безпеки та роботи сайту.</li>
 </ul>
+<h2>Розсилка BIMx</h2>
+<p>Якщо ви підписуєтеся на розсилку, ми використовуємо вашу адресу електронної пошти лише для її надсилання, на підставі вашої згоди.</p>
+<p>Розсилка надсилається через Mailchimp, сервіс компанії Intuit зі Сполучених Штатів Америки. Адреса електронної пошти та дата
+підписки передаються до Mailchimp і зберігаються на його серверах. Mailchimp може фіксувати, чи було лист відкрито та за якими
+посиланнями були переходи.</p>
+<p>Ми зберігаємо ці дані, поки ви підписані. Ви можете відписатися будь-коли за посиланням у кожному листі розсилки або написавши на
+{_MAIL}. За цією ж адресою можна попросити видалити дані.</p>
 <h2>Сервіси інших компаній</h2>
 <ul>
 <li><strong>Шрифти</strong> розміщено разом із сайтом; браузер не звертається до Google Fonts.</li>
@@ -133,7 +163,7 @@ Facebook, LinkedIn и X — обычные ссылки; эти платформ
 <h2>Ваші права</h2>
 <p>Ви можете попросити доступ до своїх даних, їх виправлення чи видалення та заперечити проти їх обробки, написавши на {_MAIL}.
 Ви маєте право подати скаргу до Національного центру захисту персональних даних Республіки Молдова.</p>
-<p class="bx-legal-date">Останнє оновлення: {UPDATED[lang]}</p>"""
+<p class="bx-legal-date">Останнє оновлення: {UPDATED_PRIVACY[lang]}</p>"""
 
 
 _TABLE_HEAD = {
