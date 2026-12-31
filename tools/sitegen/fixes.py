@@ -1073,7 +1073,8 @@ def fix_broker_ro(text, pg):
     return "".join(out)
 
 
-BROKER_KEEP = ("prin intermediul brokerului", "Brokeri și intermediari",
+BROKER_KEEP = ("broker.md.sa@gmail.com",   # adresa S.I. „BROKER M-D”
+               "prin intermediul brokerului", "Brokeri și intermediari",
                "rolul brokerului pe o piață de capital", "Ne dorim ca brokerii")   # titlul workshopului și citatul CNPF (comunicatul din 14.12.2026)                      # formulări în care „broker” rămâne, la cererea BIMx
 
 
